@@ -31,6 +31,19 @@
     <string name="eq_enable">Equalizer</string>
     <string name="eq_no_bands">Equalizer bands appear here once SonicLibre is connected to audio.</string>
     <string name="eq_reset">Reset to 0 dB</string>
+    <string name="eq_advanced">Advanced</string>
+    <string name="eq_engine_dynamics">Engine: Dynamics processing</string>
+    <string name="eq_engine_equalizer">Engine: Device equalizer</string>
+    <string name="eq_engine_equalizer_hint">Band count, preamp and limiter need dynamics processing, which is not available here. The bands are those provided by the device.</string>
+    <string name="eq_band_count">Bands</string>
+    <plurals name="eq_band_count_option">
+        <item quantity="one">%1$d band</item>
+        <item quantity="other">%1$d bands</item>
+    </plurals>
+    <string name="eq_preamp">Preamp</string>
+    <string name="eq_preamp_hint">Lower it when boosting bands to avoid distortion</string>
+    <string name="eq_limiter">Limiter</string>
+    <string name="eq_limiter_hint">Prevents clipping when the sound gets too loud</string>
     <string name="effect_bass_boost">Bass Boost</string>
     <string name="effect_bass_boost_unsupported">Not supported on this device</string>
     <string name="effect_virtualizer">Virtualizer</string>
@@ -103,6 +116,15 @@
     <string name="settings_privacy">Privacy</string>
     <string name="settings_privacy_summary">SonicLibre does not collect or send any data. It has no internet access.</string>
     <string name="settings_third_party">Third-party licenses</string>
+
+    <!-- Developer tools (debug builds only, not translated) -->
+    <string name="dev_section" translatable="false">Developer tools</string>
+    <string name="dev_engine" translatable="false">EQ engine</string>
+    <string name="dev_engine_summary" translatable="false">%1$s (active: %2$s)</string>
+    <string name="dev_engine_auto" translatable="false">Automatic</string>
+    <string name="dev_engine_dynamics" translatable="false">DynamicsProcessing</string>
+    <string name="dev_engine_equalizer" translatable="false">Equalizer</string>
+    <string name="dev_engine_none" translatable="false">none</string>
 
     <!-- Content descriptions -->
     <string name="cd_selected">Selected</string>

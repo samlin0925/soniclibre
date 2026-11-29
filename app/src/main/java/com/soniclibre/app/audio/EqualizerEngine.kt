@@ -1,0 +1,73 @@
+package com.soniclibre.app.audio
+
+import android.media.audiofx.Equalizer
+import com.soniclibre.app.domain.model.EffectSettings
+import com.soniclibre.app.domain.model.EqEngineType
+import com.soniclibre.app.domain.model.EqualizerCapabilities
+
+/**
+ * Fallback engine on the legacy [Equalizer] effect (API 26-27, or when `DynamicsProcessing` is
+ * unavailable). Band count, center frequencies and gain range come entirely from the device.
+ * No preamp or limiter.
+ */
+internal class EqualizerEngine(private val newAudioSessionId: () -> Int) : EqEngine {
+    override val type = EqEngineType.Equalizer
+
+    private var probed = false
+    private var cached: EqualizerCapabilities? = null
+
+    override fun probe(bandCount: Int): EqualizerCapabilities? {
+        if (probed) return cached
+        probed = true
+        // Read the band layout from a throwaway equalizer on a fresh, silent session.
+        val probe = Equalizer(PRIORITY, newAudioSessionId())
+        try {
+            cached = readCapabilities(probe)
+        } finally {
+            probe.release()
+        }
+        return cached
+    }
+
+    override fun create(audioSessionId: Int, capabilities: EqualizerCapabilities): EqEffect =
+        EqualizerEffect(Equalizer(PRIORITY, audioSessionId))
+
+    private class EqualizerEffect(private val eq: Equalizer) : AudioEffectEqEffect(eq) {
+        override val capabilities: EqualizerCapabilities = try {
+            readCapabilities(eq)
+        } catch (e: RuntimeException) {
+            eq.release()
+            throw e
+        }
+
+        override fun applyAll(settings: EffectSettings) {
+            settings.bandLevels.forEachIndexed { band, level -> setBandLevel(band, level) }
+            eq.enabled = settings.equalizerEnabled
+        }
+
+        override fun setBandLevel(index: Int, levelMillibel: Int) {
+            eq.setBandLevel(index.toShort(), levelMillibel.toShort())
+        }
+
+        override fun setPreamp(millibel: Int) = Unit
+
+        override fun setLimiterEnabled(enabled: Boolean) = Unit
+    }
+
+    private companion object {
+        const val PRIORITY = 0
+
+        fun readCapabilities(eq: Equalizer): EqualizerCapabilities {
+            val bands = eq.numberOfBands.toInt()
+            val range = eq.bandLevelRange
+            return EqualizerCapabilities(
+                centerFrequenciesHz = (0 until bands).map {
+                    EqualizerCapabilities.milliHertzToHertz(eq.getCenterFreq(it.toShort()))
+                },
+                minLevelMillibel = range[0].toInt(),
+                maxLevelMillibel = range[1].toInt(),
+                engine = EqEngineType.Equalizer,
+            )
+        }
+    }
+}

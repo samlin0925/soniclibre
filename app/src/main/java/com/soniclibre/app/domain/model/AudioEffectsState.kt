@@ -18,7 +18,7 @@ enum class EffectStatus {
     Error,
 }
 
-/** One equalizer band as reported by the device. Levels are in millibels (1 dB = 100 mB). */
+/** One equalizer band of the active engine. Levels are in millibels (1 dB = 100 mB). */
 data class EqualizerBand(
     val centerFrequencyHz: Int,
     val levelMillibel: Int,
@@ -48,6 +48,19 @@ data class AudioEffectsState(
     val selectedPresetId: String?,
     /** True when the band levels were changed by hand after selecting a preset. */
     val isModified: Boolean,
+    /** Engine processing the audio; null when no engine can run on this device. */
+    val engine: EqEngineType?,
+    /** Engines usable on this device, for the debug engine override. */
+    val availableEngines: List<EqEngineType>,
+    /** Debug override of the automatic engine choice; null means automatic. */
+    val preferredEngine: EqEngineType?,
+    /** Band counts the user can choose between; empty when fixed by the device. */
+    val bandCountOptions: List<Int>,
+    val preampMillibel: Int,
+    /** Null when the active engine has no preamp. */
+    val preampRangeMillibel: IntRange?,
+    val limiterSupported: Boolean,
+    val limiterEnabled: Boolean,
 ) {
     companion object {
         val Disconnected = AudioEffectsState(
@@ -60,6 +73,14 @@ data class AudioEffectsState(
             virtualizer = StrengthEffectState.Unavailable,
             selectedPresetId = null,
             isModified = false,
+            engine = null,
+            availableEngines = emptyList(),
+            preferredEngine = null,
+            bandCountOptions = emptyList(),
+            preampMillibel = 0,
+            preampRangeMillibel = null,
+            limiterSupported = false,
+            limiterEnabled = false,
         )
     }
 }

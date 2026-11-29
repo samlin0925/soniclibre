@@ -9,6 +9,8 @@ import org.junit.Test
 class EffectSettingsTest {
 
     private val caps = EqualizerCapabilities(listOf(60, 230, 910, 3_600, 14_000), -1_500, 1_500)
+    private val dp10 = DynamicsProcessingLayout.capabilities(10)
+    private val dp5 = DynamicsProcessingLayout.capabilities(5)
 
     @Test
     fun milliHertzToHertz_rounds() {
@@ -18,26 +20,42 @@ class EffectSettingsTest {
     }
 
     @Test
-    fun fittedTo_padsWithZeroAndKeepsExisting() {
-        val s = EffectSettings(bandLevels = listOf(100, 200)).fittedTo(5)
-        assertEquals(listOf(100, 200, 0, 0, 0), s.bandLevels)
+    fun fittedTo_emptyCurve_isFlatWithEngineFrequencies() {
+        val s = EffectSettings().fittedTo(caps)
+        assertEquals(caps.centerFrequenciesHz, s.bandFrequenciesHz)
+        assertEquals(listOf(0, 0, 0, 0, 0), s.bandLevels)
     }
 
     @Test
-    fun fittedTo_truncatesExtraBands() {
-        val s = EffectSettings(bandLevels = listOf(1, 2, 3, 4, 5, 6)).fittedTo(5)
-        assertEquals(listOf(1, 2, 3, 4, 5), s.bandLevels)
+    fun fittedTo_sameLayout_returnsSameInstance() {
+        val s = EffectSettings().fittedTo(caps)
+        assertSame(s, s.fittedTo(caps))
     }
 
     @Test
-    fun fittedTo_sameSize_returnsSameInstance() {
-        val s = EffectSettings(bandLevels = listOf(0, 0, 0, 0, 0))
-        assertSame(s, s.fittedTo(5))
+    fun fittedTo_differentLayout_remapsCurve() {
+        val tenBand = EffectSettings().fittedTo(dp10).withBandLevel(1, 600, dp10) // 62 Hz
+        val fiveBand = tenBand.fittedTo(dp5)
+        assertEquals(dp5.centerFrequenciesHz, fiveBand.bandFrequenciesHz)
+        assertEquals(listOf(600, 0, 0, 0, 0), fiveBand.bandLevels)
     }
 
     @Test
-    fun withBandLevel_clampsToDeviceRange_andMarksModified() {
-        val s = EffectSettings().fittedTo(5)
+    fun fittedTo_clampsLevelsToNewRange() {
+        val s = EffectSettings().fittedTo(caps).withBandLevel(0, 1_500, caps).fittedTo(dp10)
+        assertTrue(s.bandLevels.all { it in -1_200..1_200 })
+        assertEquals(1_200, s.bandLevels[0])
+    }
+
+    @Test
+    fun fittedTo_keepsPreampWhenEngineHasNone() {
+        val s = EffectSettings().fittedTo(dp10).withPreamp(-300, dp10).fittedTo(caps)
+        assertEquals(-300, s.preampMillibel)
+    }
+
+    @Test
+    fun withBandLevel_clampsToEngineRange_andMarksModified() {
+        val s = EffectSettings().fittedTo(caps)
         val high = s.withBandLevel(2, 9_999, caps)
         assertEquals(1_500, high.bandLevels[2])
         assertTrue(high.isModified)
@@ -46,19 +64,42 @@ class EffectSettingsTest {
 
     @Test
     fun withBandLevel_invalidIndexOrSameValue_isNoOp() {
-        val s = EffectSettings().fittedTo(5)
+        val s = EffectSettings().fittedTo(caps)
         assertSame(s, s.withBandLevel(7, 300, caps))
         assertSame(s, s.withBandLevel(-1, 300, caps))
         assertSame(s, s.withBandLevel(0, 0, caps))
     }
 
     @Test
-    fun withBandsReset_isFlatPreset() {
+    fun withPreamp_clampsAndMarksModified() {
+        val s = EffectSettings().fittedTo(dp10)
+        assertEquals(600, s.withPreamp(5_000, dp10).preampMillibel)
+        assertEquals(-1_200, s.withPreamp(-5_000, dp10).preampMillibel)
+        assertTrue(s.withPreamp(-300, dp10).isModified)
+        assertSame(s, s.withPreamp(0, dp10))
+    }
+
+    @Test
+    fun withPreamp_ignoredWithoutPreampSupport() {
+        val s = EffectSettings().fittedTo(caps)
+        assertSame(s, s.withPreamp(-300, caps))
+    }
+
+    @Test
+    fun withDynamicsBandCount_normalizesUnsupportedCounts() {
+        assertEquals(5, EffectSettings().withDynamicsBandCount(5).dynamicsBandCount)
+        assertEquals(10, EffectSettings().withDynamicsBandCount(7).dynamicsBandCount)
+    }
+
+    @Test
+    fun withBandsReset_isFlatPresetAndResetsPreamp() {
         val s = EffectSettings(selectedPresetId = BuiltInPreset.Rock.id)
-            .fittedTo(5)
-            .withBandLevel(1, 600, caps)
+            .fittedTo(dp10)
+            .withBandLevel(1, 600, dp10)
+            .withPreamp(-400, dp10)
             .withBandsReset()
-        assertEquals(listOf(0, 0, 0, 0, 0), s.bandLevels)
+        assertTrue(s.bandLevels.all { it == 0 })
+        assertEquals(0, s.preampMillibel)
         assertEquals(BuiltInPreset.Flat.id, s.selectedPresetId)
         assertFalse(s.isModified)
     }
@@ -72,7 +113,7 @@ class EffectSettingsTest {
 
     @Test
     fun withPresetSelected_clearsModified() {
-        val s = EffectSettings().fittedTo(5).withBandLevel(0, 300, caps).withPresetSelected(BuiltInPreset.Jazz.id)
+        val s = EffectSettings().fittedTo(caps).withBandLevel(0, 300, caps).withPresetSelected(BuiltInPreset.Jazz.id)
         assertEquals(BuiltInPreset.Jazz.id, s.selectedPresetId)
         assertFalse(s.isModified)
     }

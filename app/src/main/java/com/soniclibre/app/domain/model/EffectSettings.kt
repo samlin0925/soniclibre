@@ -1,27 +1,24 @@
 package com.soniclibre.app.domain.model
 
-/** Capabilities reported by the device equalizer. Levels in millibels, frequencies in Hz. */
-data class EqualizerCapabilities(
-    val centerFrequenciesHz: List<Int>,
-    val minLevelMillibel: Int,
-    val maxLevelMillibel: Int,
-) {
-    val bandCount: Int get() = centerFrequenciesHz.size
-
-    companion object {
-        /** Android reports center frequencies in milliHertz. */
-        fun milliHertzToHertz(milliHertz: Int): Int = (milliHertz + 500) / 1_000
-    }
-}
-
 /**
- * What the user wants the effects to be, independent of any audio session.
+ * What the user wants the effects to be, independent of any audio session or engine.
  * The controller applies this to whichever session is attached, and re-applies it after
  * session changes or when effect control is regained.
+ *
+ * The band curve is stored together with its frequencies ([bandFrequenciesHz] / [bandLevels]),
+ * so it can be remapped when the engine or band count changes (see [fittedTo]).
  */
 data class EffectSettings(
     val equalizerEnabled: Boolean = true,
+    val bandFrequenciesHz: List<Int> = emptyList(),
     val bandLevels: List<Int> = emptyList(),
+    /** Input gain before the EQ, in millibels. Only applied by engines that support it. */
+    val preampMillibel: Int = 0,
+    val limiterEnabled: Boolean = true,
+    /** Band count requested for `DynamicsProcessing`; ignored by the fixed-layout Equalizer engine. */
+    val dynamicsBandCount: Int = DynamicsProcessingLayout.DEFAULT_BAND_COUNT,
+    /** Debug override of the automatic engine choice; null means automatic. */
+    val preferredEngine: EqEngineType? = null,
     val bassBoostEnabled: Boolean = false,
     val bassBoostStrength: Int = 0,
     val virtualizerEnabled: Boolean = false,
@@ -29,11 +26,23 @@ data class EffectSettings(
     val selectedPresetId: String? = BuiltInPreset.Flat.id,
     val isModified: Boolean = false,
 ) {
-    /** Resizes [bandLevels] to the device band count, keeping existing values and padding with 0 dB. */
-    fun fittedTo(bandCount: Int): EffectSettings =
-        if (bandLevels.size == bandCount) this else copy(bandLevels = List(bandCount) { bandLevels.getOrElse(it) { 0 } })
+    /**
+     * Adapts the band curve to [capabilities]: remaps it when the band layout differs, then clamps
+     * every level (and the preamp, when supported) to the engine range. The preamp value is kept
+     * when the engine has no preamp, so switching back restores it.
+     */
+    fun fittedTo(capabilities: EqualizerCapabilities): EffectSettings {
+        val targetHz = capabilities.centerFrequenciesHz
+        val levels = when {
+            bandFrequenciesHz == targetHz && bandLevels.size == targetHz.size -> bandLevels
+            else -> BandCurve.remap(bandFrequenciesHz, bandLevels, targetHz)
+        }.map { it.coerceIn(capabilities.minLevelMillibel, capabilities.maxLevelMillibel) }
+        val preamp = capabilities.preampRangeMillibel?.let { preampMillibel.coerceIn(it) } ?: preampMillibel
+        val fitted = copy(bandFrequenciesHz = targetHz, bandLevels = levels, preampMillibel = preamp)
+        return if (fitted == this) this else fitted
+    }
 
-    /** Sets one band, clamped to the device range. Out-of-range indices are ignored. */
+    /** Sets one band, clamped to the engine range. Out-of-range indices are ignored. */
     fun withBandLevel(index: Int, levelMillibel: Int, capabilities: EqualizerCapabilities): EffectSettings {
         if (index !in bandLevels.indices) return this
         val level = levelMillibel.coerceIn(capabilities.minLevelMillibel, capabilities.maxLevelMillibel)
@@ -41,15 +50,30 @@ data class EffectSettings(
         return copy(bandLevels = bandLevels.toMutableList().also { it[index] = level }, isModified = true)
     }
 
-    /** Resetting to 0 dB is the Flat preset. */
-    fun withBandsReset(): EffectSettings =
-        copy(bandLevels = bandLevels.map { 0 }, selectedPresetId = BuiltInPreset.Flat.id, isModified = false)
+    /** Sets the preamp, clamped to the engine range. Ignored when the engine has no preamp. */
+    fun withPreamp(millibel: Int, capabilities: EqualizerCapabilities): EffectSettings {
+        val range = capabilities.preampRangeMillibel ?: return this
+        val value = millibel.coerceIn(range)
+        if (value == preampMillibel) return this
+        return copy(preampMillibel = value, isModified = true)
+    }
+
+    fun withDynamicsBandCount(bandCount: Int): EffectSettings =
+        copy(dynamicsBandCount = DynamicsProcessingLayout.normalizeBandCount(bandCount))
+
+    /** Resetting bands and preamp to 0 dB is the Flat preset. */
+    fun withBandsReset(): EffectSettings = copy(
+        bandLevels = bandLevels.map { 0 },
+        preampMillibel = 0,
+        selectedPresetId = BuiltInPreset.Flat.id,
+        isModified = false,
+    )
 
     fun withBassBoostStrength(strength: Int): EffectSettings = copy(bassBoostStrength = clampStrength(strength))
 
     fun withVirtualizerStrength(strength: Int): EffectSettings = copy(virtualizerStrength = clampStrength(strength))
 
-    // Preset curves are applied in phase 6; for now selection updates the label only.
+    // Preset curves are applied in phase 7; for now selection updates the label only.
     fun withPresetSelected(presetId: String): EffectSettings = copy(selectedPresetId = presetId, isModified = false)
 
     private fun clampStrength(strength: Int) = strength.coerceIn(0, StrengthEffectState.MAX_STRENGTH)

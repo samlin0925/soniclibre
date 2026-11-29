@@ -85,6 +85,16 @@ class EqualizerViewModel(
         effects.resetBands()
     }
 
+    fun setPreamp(millibel: Int) = effects.setPreamp(millibel)
+
+    fun setLimiterEnabled(enabled: Boolean) = effects.setLimiterEnabled(enabled)
+
+    fun setBandCount(bandCount: Int) {
+        // Band indices change meaning with the layout, so drop any pending drag.
+        dragOverrides.value = emptyMap()
+        effects.setBandCount(bandCount)
+    }
+
     fun setBassBoostEnabled(enabled: Boolean) = effects.setBassBoostEnabled(enabled)
 
     fun setBassBoostStrength(strength: Int) = effects.setBassBoostStrength(strength)

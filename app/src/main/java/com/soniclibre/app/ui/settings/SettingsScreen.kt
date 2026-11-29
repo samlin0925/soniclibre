@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.R
+import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.ui.common.ToggleRow
 import com.soniclibre.app.ui.theme.supportsDynamicColor
@@ -44,7 +45,9 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory),
 ) {
     val settings by viewModel.uiState.collectAsStateWithLifecycle()
+    val effects by viewModel.effectsState.collectAsStateWithLifecycle()
     var showThemeDialog by rememberSaveable { mutableStateOf(false) }
+    var showEngineDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -95,6 +98,27 @@ fun SettingsScreen(
             summary = stringResource(R.string.settings_not_available_yet),
             enabled = false,
         )
+
+        if (BuildConfig.DEBUG) {
+            SectionHeader(R.string.dev_section)
+            SettingsItem(
+                title = stringResource(R.string.dev_engine),
+                summary = engineSummary(effects.preferredEngine, effects.engine),
+                onClick = { showEngineDialog = true },
+            )
+        }
+    }
+
+    if (showEngineDialog) {
+        EngineDialog(
+            current = effects.preferredEngine,
+            available = effects.availableEngines,
+            onSelect = {
+                viewModel.setPreferredEngine(it)
+                showEngineDialog = false
+            },
+            onDismiss = { showEngineDialog = false },
+        )
     }
 
     if (showThemeDialog) {
@@ -116,6 +140,60 @@ private val ThemeMode.labelRes: Int
         ThemeMode.Light -> R.string.theme_light
         ThemeMode.Dark -> R.string.theme_dark
     }
+
+@StringRes
+private fun engineLabelRes(engine: EqEngineType?): Int = when (engine) {
+    null -> R.string.dev_engine_auto
+    EqEngineType.DynamicsProcessing -> R.string.dev_engine_dynamics
+    EqEngineType.Equalizer -> R.string.dev_engine_equalizer
+}
+
+@Composable
+private fun engineSummary(preferred: EqEngineType?, active: EqEngineType?): String =
+    stringResource(
+        R.string.dev_engine_summary,
+        stringResource(engineLabelRes(preferred)),
+        if (active == null) stringResource(R.string.dev_engine_none) else stringResource(engineLabelRes(active)),
+    )
+
+/** Debug-only: force an EQ engine so both can be verified on one device. */
+@Composable
+private fun EngineDialog(
+    current: EqEngineType?,
+    available: List<EqEngineType>,
+    onSelect: (EqEngineType?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.dev_engine)) },
+        text = {
+            Column(modifier = Modifier.selectableGroup()) {
+                (listOf<EqEngineType?>(null) + EqEngineType.entries).forEach { option ->
+                    val enabled = option == null || option in available
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = option == current,
+                                enabled = enabled,
+                                role = Role.RadioButton,
+                                onClick = { onSelect(option) },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = option == current, onClick = null, enabled = enabled)
+                        Text(stringResource(engineLabelRes(option)), modifier = Modifier.padding(start = 16.dp))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
+    )
+}
 
 @Composable
 private fun SectionHeader(@StringRes textRes: Int, showDivider: Boolean = true) {

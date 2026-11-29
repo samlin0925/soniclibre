@@ -1,0 +1,73 @@
+package com.soniclibre.app.audio
+
+import android.media.audiofx.AudioEffect
+import com.soniclibre.app.domain.model.EffectSettings
+import com.soniclibre.app.domain.model.EqEngineType
+import com.soniclibre.app.domain.model.EqualizerCapabilities
+
+/**
+ * An equalizer implementation. [AudioEffectController] only talks to this interface, so it does
+ * not depend on `DynamicsProcessing` or `Equalizer` directly.
+ *
+ * All methods are called on the controller's effect thread.
+ */
+internal interface EqEngine {
+    val type: EqEngineType
+
+    /**
+     * Returns what this engine can do with [bandCount] requested bands (engines with a fixed
+     * layout ignore it), or null when the engine cannot run on this device. May create and
+     * release a throwaway effect on a fresh audio session; results may be cached.
+     */
+    fun probe(bandCount: Int): EqualizerCapabilities?
+
+    /**
+     * Creates the effect on [audioSessionId] with the layout in [capabilities] (from [probe]).
+     * Throws [RuntimeException] when the effect cannot be created.
+     */
+    fun create(audioSessionId: Int, capabilities: EqualizerCapabilities): EqEffect
+}
+
+/** A live equalizer effect attached to one audio session. Any call may throw [RuntimeException]. */
+internal interface EqEffect {
+    /** Layout of this instance. The Equalizer engine re-reads it from the live effect. */
+    val capabilities: EqualizerCapabilities
+
+    fun hasControl(): Boolean
+
+    fun setControlStatusListener(listener: ((controlGranted: Boolean) -> Unit)?)
+
+    /** Applies everything in [settings], which must already be fitted to [capabilities]. */
+    fun applyAll(settings: EffectSettings)
+
+    fun setEnabled(enabled: Boolean)
+
+    fun setBandLevel(index: Int, levelMillibel: Int)
+
+    /** No-op on engines without a preamp. */
+    fun setPreamp(millibel: Int)
+
+    /** No-op on engines without a limiter. */
+    fun setLimiterEnabled(enabled: Boolean)
+
+    fun release()
+}
+
+/** Control, enable and release handling shared by AudioEffect-based engines. */
+internal abstract class AudioEffectEqEffect(private val effect: AudioEffect) : EqEffect {
+    override fun hasControl(): Boolean = effect.hasControl()
+
+    override fun setControlStatusListener(listener: ((controlGranted: Boolean) -> Unit)?) {
+        val wrapped = listener?.let { l -> AudioEffect.OnControlStatusChangeListener { _, granted -> l(granted) } }
+        effect.setControlStatusListener(wrapped)
+    }
+
+    override fun setEnabled(enabled: Boolean) {
+        effect.enabled = enabled
+    }
+
+    override fun release() {
+        runCatching { effect.setControlStatusListener(null) }
+        effect.release()
+    }
+}

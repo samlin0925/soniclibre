@@ -2,6 +2,7 @@ package com.soniclibre.app.domain.repository
 
 import com.soniclibre.app.domain.model.AppSettings
 import com.soniclibre.app.domain.model.AudioEffectsState
+import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.PlayerState
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.ThemeMode
@@ -17,6 +18,17 @@ interface AudioEffectsRepository {
     fun setBandLevel(bandIndex: Int, levelMillibel: Int)
 
     fun resetBands()
+
+    /** [millibel] is clamped to the engine range; ignored when the engine has no preamp. */
+    fun setPreamp(millibel: Int)
+
+    fun setLimiterEnabled(enabled: Boolean)
+
+    /** Band count for `DynamicsProcessing`; the current curve is remapped to the new bands. */
+    fun setBandCount(bandCount: Int)
+
+    /** Debug override of the automatic engine choice; null returns to automatic. */
+    fun setPreferredEngine(engine: EqEngineType?)
 
     fun setBassBoostEnabled(enabled: Boolean)
 
