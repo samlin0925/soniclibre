@@ -33,6 +33,7 @@ class TestSignalPlayerRepository(
 ) : PlayerRepository {
 
     private val audioManager = context.getSystemService(AudioManager::class.java)
+    private val packageName = context.packageName
     private val signals = listOf(
         TestSignal.PinkNoise to Track("test.pink", "Pink noise", ARTIST, LOOP_MS),
         TestSignal.Tone(60.0) to Track("test.60", "Tone 60 Hz", ARTIST, LOOP_MS),
@@ -133,7 +134,7 @@ class TestSignalPlayerRepository(
             ?.also {
                 track = it
                 // Attach effects before audio starts so the very first samples are processed.
-                sessionBinder.attachSession(sessionId)
+                sessionBinder.attachSession(sessionId, packageName)
             }
     }
 

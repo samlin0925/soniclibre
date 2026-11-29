@@ -1,6 +1,7 @@
 package com.soniclibre.app.di
 
 import android.content.Context
+import com.soniclibre.app.audio.AppLabelResolver
 import com.soniclibre.app.audio.AudioEffectController
 import com.soniclibre.app.data.InMemoryPresetRepository
 import com.soniclibre.app.data.InMemorySettingsRepository
@@ -15,15 +16,20 @@ import kotlinx.coroutines.SupervisorJob
 /**
  * Manual dependency-injection container, created once by [com.soniclibre.app.SonicLibreApplication].
  * The audio effect engine is app-scoped (never tied to an Activity). The player implementation
- * depends on the build type (see `VariantRepositories.kt` in the debug and release source sets).
+ * and debug-only tools depend on the build type (see `VariantRepositories.kt` in the debug and
+ * release source sets).
  */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val audioEffectController = AudioEffectController(appContext)
+    private val audioEffectController = AudioEffectController(appContext, AppLabelResolver(appContext))
 
     val settingsRepository: SettingsRepository = InMemorySettingsRepository()
     val presetRepository: PresetRepository = InMemoryPresetRepository()
     val audioEffectsRepository: AudioEffectsRepository = audioEffectController
     val playerRepository: PlayerRepository = createPlayerRepository(appContext, appScope, audioEffectController)
+
+    init {
+        installDebugTools(appContext, audioEffectController)
+    }
 }

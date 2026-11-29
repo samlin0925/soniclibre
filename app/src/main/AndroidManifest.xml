@@ -7,6 +7,16 @@
     <!-- Required to create and control Equalizer / BassBoost / Virtualizer. -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
+    <!-- Android 11+ package visibility: lets SonicLibre show the name of the app whose audio
+         session is connected (e.g. "Spotify" instead of its package name). Limited to apps with
+         a launcher icon; no package list is read, stored or sent anywhere. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:name=".SonicLibreApplication"
         android:allowBackup="true"

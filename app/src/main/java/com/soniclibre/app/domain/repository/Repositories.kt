@@ -42,12 +42,15 @@ interface AudioEffectsRepository {
 }
 
 /**
- * Implemented by the audio effect engine. Whoever owns an audio session (the foreground service,
- * or the debug test-signal source) attaches it here and detaches it before releasing it.
+ * Implemented by the audio effect engine. Session sources (the session broadcast receiver, or the
+ * debug test-signal source) attach sessions here and detach them when they end. Several sessions
+ * from different apps can be attached at once.
  */
 interface AudioSessionBinder {
-    fun attachSession(audioSessionId: Int)
+    /** [packageName] is the app that owns the session, when known. IDs ≤ 0 are ignored. */
+    fun attachSession(audioSessionId: Int, packageName: String?)
 
+    /** Unknown session IDs are ignored. */
     fun detachSession(audioSessionId: Int)
 }
 

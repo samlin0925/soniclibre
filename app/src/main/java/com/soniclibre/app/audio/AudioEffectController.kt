@@ -15,12 +15,16 @@ import android.os.Build
 import android.util.Log
 import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.domain.model.AudioEffectsState
+import com.soniclibre.app.domain.model.ConnectedSession
 import com.soniclibre.app.domain.model.EffectSettings
 import com.soniclibre.app.domain.model.EffectStatus
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.EqualizerBand
 import com.soniclibre.app.domain.model.EqualizerCapabilities
+import com.soniclibre.app.domain.model.SessionRegistry
+import com.soniclibre.app.domain.model.SessionStatus
 import com.soniclibre.app.domain.model.StrengthEffectState
+import com.soniclibre.app.domain.model.aggregateSessionStatus
 import com.soniclibre.app.domain.model.selectEqEngine
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.AudioSessionBinder
@@ -35,22 +39,28 @@ import java.util.UUID
 import java.util.concurrent.Executors
 
 /**
- * Owns the EQ engine effect, BassBoost and Virtualizer for one audio session at a time.
+ * Owns the EQ engine effect, BassBoost and Virtualizer for every attached audio session.
  *
+ * - Several sessions (from different apps) can be attached at once, up to
+ *   [SessionRegistry.MAX_SESSIONS]; each gets its own set of effects and its own control state.
+ *   Every settings change is applied to all of them.
  * - The EQ is reached only through [EqEngine]: `DynamicsProcessing` when available, otherwise the
  *   legacy `Equalizer`. If `DynamicsProcessing` cannot be created, the controller falls back to
- *   `Equalizer` automatically.
+ *   `Equalizer` for all sessions.
  * - The user's desired [EffectSettings] are kept independently of any session and engine, and
  *   re-applied whenever a session is attached, the engine changes or effect control is regained.
  * - Every AudioEffect call runs on a single dedicated thread, so there are no races between UI
  *   changes, session changes and control callbacks.
- * - Engine capabilities are probed once at startup so the UI can show the real bands even
- *   before any audio plays.
  *
- * Created once in the app container (not tied to an Activity). The audio session owner calls
+ * Created once in the app container (not tied to an Activity). Session sources call
  * [attachSession] / [detachSession].
+ *
+ * @param appLabel resolves a package name to a user-visible app name, or null if unknown.
  */
-class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSessionBinder {
+class AudioEffectController(
+    context: Context,
+    private val appLabel: (packageName: String) -> String?,
+) : AudioEffectsRepository, AudioSessionBinder {
 
     private val audioManager = context.getSystemService(AudioManager::class.java)
     private val effectThread = Executors.newSingleThreadExecutor { r -> Thread(r, "SonicLibre-Effects") }
@@ -78,12 +88,26 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
     private var bassBoostAvailable = false
     private var virtualizerAvailable = false
 
-    private var sessionId: Int? = null
-    private var eqEffect: EqEffect? = null
-    private var bassBoost: BassBoost? = null
-    private var virtualizer: Virtualizer? = null
-    private var hasControl = false
-    private var sessionFailed = false
+    private val registry = SessionRegistry()
+
+    /** Effects per attached session, in the same (opening) order as [registry]. */
+    private val sessions = LinkedHashMap<Int, SessionEffects>()
+
+    /** The effects attached to one audio session. */
+    private class SessionEffects(val sessionId: Int, val packageName: String?, val appLabel: String?) {
+        var eq: EqEffect? = null
+        var bassBoost: BassBoost? = null
+        var virtualizer: Virtualizer? = null
+        var hasControl = false
+        var failed = false
+
+        val status: SessionStatus
+            get() = when {
+                eq == null || failed -> SessionStatus.Error
+                !hasControl -> SessionStatus.NoControl
+                else -> SessionStatus.Active
+            }
+    }
 
     init {
         scope.launch {
@@ -95,18 +119,22 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
 
     // ---- AudioSessionBinder ----
 
-    override fun attachSession(audioSessionId: Int) {
+    override fun attachSession(audioSessionId: Int, packageName: String?) {
         scope.launch {
-            if (audioSessionId == sessionId) return@launch
-            releaseSessionEffects()
-            sessionId = null
-            if (audioSessionId <= 0) {
-                // 0 is the deprecated global mix and negative means "unset"; never attach to them.
-                logWarn("Ignoring invalid audio session $audioSessionId")
-            } else {
-                sessionId = audioSessionId
-                createSessionEffects(audioSessionId)
-                applyAll()
+            when (val result = registry.open(audioSessionId, packageName)) {
+                SessionRegistry.OpenResult.Invalid -> logWarn("Ignoring invalid audio session $audioSessionId")
+                SessionRegistry.OpenResult.AlreadyOpen -> return@launch
+                is SessionRegistry.OpenResult.Opened -> {
+                    result.evicted?.let {
+                        logWarn("Session limit reached; dropping oldest session ${it.sessionId}")
+                        sessions.remove(it.sessionId)?.let(::releaseEffects)
+                    }
+                    val label = packageName?.let { runCatching { appLabel(it) }.getOrNull() }
+                    val session = SessionEffects(audioSessionId, packageName, label)
+                    sessions[audioSessionId] = session
+                    createEffects(session)
+                    applyAll(session)
+                }
             }
             publish()
         }
@@ -114,9 +142,8 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
 
     override fun detachSession(audioSessionId: Int) {
         scope.launch {
-            if (audioSessionId != sessionId) return@launch
-            releaseSessionEffects()
-            sessionId = null
+            registry.close(audioSessionId) ?: return@launch
+            sessions.remove(audioSessionId)?.let(::releaseEffects)
             publish()
         }
     }
@@ -124,7 +151,7 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
     // ---- AudioEffectsRepository ----
 
     override fun setEqualizerEnabled(enabled: Boolean) = update({ copy(equalizerEnabled = enabled) }) {
-        eqEffect?.setEnabled(settings.equalizerEnabled)
+        it.eq?.setEnabled(settings.equalizerEnabled)
     }
 
     override fun setBandLevel(bandIndex: Int, levelMillibel: Int) {
@@ -133,13 +160,13 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
             val updated = settings.withBandLevel(bandIndex, levelMillibel, caps)
             if (updated === settings) return@launch
             settings = updated
-            runEffectCall("setBandLevel") { eqEffect?.setBandLevel(bandIndex, settings.bandLevels[bandIndex]) }
+            forEachSession("setBandLevel") { it.eq?.setBandLevel(bandIndex, settings.bandLevels[bandIndex]) }
             publish()
         }
     }
 
     override fun resetBands() = update({ withBandsReset() }) {
-        eqEffect?.applyAll(settings)
+        it.eq?.applyAll(settings)
     }
 
     override fun setPreamp(millibel: Int) {
@@ -148,13 +175,13 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
             val updated = settings.withPreamp(millibel, caps)
             if (updated === settings) return@launch
             settings = updated
-            runEffectCall("setPreamp") { eqEffect?.setPreamp(settings.preampMillibel) }
+            forEachSession("setPreamp") { it.eq?.setPreamp(settings.preampMillibel) }
             publish()
         }
     }
 
     override fun setLimiterEnabled(enabled: Boolean) = update({ copy(limiterEnabled = enabled) }) {
-        eqEffect?.setLimiterEnabled(settings.limiterEnabled)
+        it.eq?.setLimiterEnabled(settings.limiterEnabled)
     }
 
     override fun setBandCount(bandCount: Int) {
@@ -175,32 +202,36 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
     }
 
     override fun setBassBoostEnabled(enabled: Boolean) = update({ copy(bassBoostEnabled = enabled) }) {
-        bassBoost?.enabled = settings.bassBoostEnabled
+        it.bassBoost?.enabled = settings.bassBoostEnabled
     }
 
     override fun setBassBoostStrength(strength: Int) = update({ withBassBoostStrength(strength) }) {
-        bassBoost?.setStrength(settings.bassBoostStrength.toShort())
+        it.bassBoost?.setStrength(settings.bassBoostStrength.toShort())
     }
 
     override fun setVirtualizerEnabled(enabled: Boolean) = update({ copy(virtualizerEnabled = enabled) }) {
-        virtualizer?.enabled = settings.virtualizerEnabled
+        it.virtualizer?.enabled = settings.virtualizerEnabled
     }
 
     override fun setVirtualizerStrength(strength: Int) = update({ withVirtualizerStrength(strength) }) {
-        virtualizer?.setStrength(settings.virtualizerStrength.toShort())
+        it.virtualizer?.setStrength(settings.virtualizerStrength.toShort())
     }
 
     override fun selectPreset(presetId: String) = update({ withPresetSelected(presetId) }) { }
 
     // ---- Internals (effect thread) ----
 
-    /** Updates desired settings, applies the change to the live effect (if any) and publishes state. */
-    private fun update(change: EffectSettings.() -> EffectSettings, apply: () -> Unit) {
+    /** Updates desired settings, applies the change to every session and publishes state. */
+    private fun update(change: EffectSettings.() -> EffectSettings, apply: (SessionEffects) -> Unit) {
         scope.launch {
             settings = settings.change()
-            runEffectCall("update", apply)
+            forEachSession("update", apply)
             publish()
         }
+    }
+
+    private fun forEachSession(what: String, block: (SessionEffects) -> Unit) {
+        sessions.values.forEach { session -> runEffectCall(session, what) { block(session) } }
     }
 
     private fun probeEffects() {
@@ -246,82 +277,101 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
         }
     }
 
-    /** Re-creates the session effects after an engine or band-count change. */
+    /** Re-creates the effects of every session after an engine or band-count change. */
     private fun reconfigure() {
-        val id = sessionId
-        releaseSessionEffects()
+        sessions.values.forEach(::releaseEffects)
         selectEngine()
-        if (id != null) {
-            createSessionEffects(id)
-            applyAll()
+        sessions.values.forEach { session ->
+            createEffects(session)
+            applyAll(session)
         }
     }
 
-    private fun createSessionEffects(id: Int) {
-        sessionFailed = false
-        val eq = createEqEffect(id)
-        if (eq == null) {
-            sessionFailed = true
+    private fun createEffects(session: SessionEffects) {
+        val id = session.sessionId
+        session.failed = false
+        val eq = createEqEffect(session) ?: run {
+            session.failed = true
             return
         }
-        eqEffect = eq
+        session.eq = eq
         setCapabilities(eq.capabilities)
-        hasControl = runCatching { eq.hasControl() }.getOrDefault(false)
+        session.hasControl = runCatching { eq.hasControl() }.getOrDefault(false)
         eq.setControlStatusListener { controlGranted ->
             scope.launch {
-                logDebug("Effect control ${if (controlGranted) "granted" else "lost"}")
-                hasControl = controlGranted
-                if (controlGranted) applyAll()
+                // Ignore callbacks from effects that were released or replaced meanwhile.
+                if (sessions[id] !== session || session.eq !== eq) return@launch
+                logDebug("Session $id: effect control ${if (controlGranted) "granted" else "lost"}")
+                session.hasControl = controlGranted
+                if (controlGranted) applyAll(session)
                 publish()
             }
         }
 
         if (bassBoostAvailable) {
-            bassBoost = runCatching { BassBoost(0, id) }
-                .onFailure { logWarn("BassBoost creation failed", it) }
+            session.bassBoost = runCatching { BassBoost(0, id) }
+                .onFailure { logWarn("BassBoost creation failed for session $id", it) }
                 .getOrNull()
                 ?.takeIf { it.strengthSupported || it.releaseAndFalse() }
         }
         if (virtualizerAvailable) {
-            virtualizer = runCatching { Virtualizer(0, id) }
-                .onFailure { logWarn("Virtualizer creation failed", it) }
+            session.virtualizer = runCatching { Virtualizer(0, id) }
+                .onFailure { logWarn("Virtualizer creation failed for session $id", it) }
                 .getOrNull()
                 ?.takeIf { it.strengthSupported || it.releaseAndFalse() }
         }
         logDebug(
-            "Attached session $id: engine=${engine?.type} control=$hasControl " +
-                "bass=${bassBoost != null} virt=${virtualizer != null}",
+            "Attached session $id (${session.packageName}): engine=${engine?.type} control=${session.hasControl} " +
+                "bass=${session.bassBoost != null} virt=${session.virtualizer != null} total=${sessions.size}",
         )
     }
 
     /**
-     * Creates the EQ effect with the current engine. If `DynamicsProcessing` fails, it is marked
-     * unusable and creation is retried once with the fallback engine.
+     * Creates the EQ effect for [session] with the current engine.
+     *
+     * A failure can be caused by the session itself (for example an ID the audio server does not
+     * accept) rather than the engine, so a failed `DynamicsProcessing` creation is re-checked on a
+     * fresh session first. Only if that also fails is the engine marked unusable and every session
+     * moved to the fallback engine; otherwise just this session is reported as failed.
      */
-    private fun createEqEffect(id: Int): EqEffect? {
-        repeat(2) {
-            val current = engine ?: return null
-            val caps = capabilities ?: return null
-            try {
-                return current.create(id, caps)
-            } catch (e: RuntimeException) {
-                logWarn("${current.type} creation failed for session $id", e)
-                if (current.type != EqEngineType.DynamicsProcessing) return null
-                availableEngines -= current.type
-                selectEngine()
+    private fun createEqEffect(session: SessionEffects): EqEffect? {
+        val current = engine ?: return null
+        val caps = capabilities ?: return null
+        return try {
+            current.create(session.sessionId, caps)
+        } catch (e: RuntimeException) {
+            logWarn("${current.type} creation failed for session ${session.sessionId}", e)
+            if (current.type != EqEngineType.DynamicsProcessing || engineWorksOnFreshSession(current, caps)) {
+                return null
             }
+            logWarn("${current.type} also fails on a fresh session; falling back")
+            availableEngines -= current.type
+            // Other sessions still hold DynamicsProcessing effects; move all of them over.
+            sessions.values.filter { it !== session }.forEach(::releaseEffects)
+            selectEngine()
+            val fallback = engine ?: return null
+            val fallbackCaps = capabilities ?: return null
+            sessions.values.filter { it !== session }.forEach { other ->
+                createEffects(other)
+                applyAll(other)
+            }
+            runCatching { fallback.create(session.sessionId, fallbackCaps) }
+                .onFailure { logWarn("${fallback.type} creation failed for session ${session.sessionId}", it) }
+                .getOrNull()
         }
-        return null
     }
 
-    private fun applyAll() {
-        runEffectCall("applyAll") {
-            eqEffect?.applyAll(settings)
-            bassBoost?.let {
+    private fun engineWorksOnFreshSession(engine: EqEngine, caps: EqualizerCapabilities): Boolean =
+        runCatching { engine.create(audioManager.generateAudioSessionId(), caps).release() }.isSuccess
+
+    private fun applyAll(session: SessionEffects) {
+        runEffectCall(session, "applyAll") {
+            session.eq?.applyAll(settings)
+            session.bassBoost?.let {
                 it.setStrength(settings.bassBoostStrength.toShort())
                 it.enabled = settings.bassBoostEnabled
             }
-            virtualizer?.let {
+            session.virtualizer?.let {
                 it.setStrength(settings.virtualizerStrength.toShort())
                 it.enabled = settings.virtualizerEnabled
             }
@@ -329,33 +379,34 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
     }
 
     /**
-     * Runs an AudioEffect call. Calls fail with UnsupportedOperationException / IllegalStateException
-     * when another app holds control or the effect was released; that must never crash the app.
+     * Runs an AudioEffect call for one session. Calls fail with UnsupportedOperationException /
+     * IllegalStateException when another app holds control or the effect was released; that must
+     * never crash the app or affect other sessions.
      */
-    private fun runEffectCall(what: String, block: () -> Unit) {
+    private fun runEffectCall(session: SessionEffects, what: String, block: () -> Unit) {
         try {
             block()
         } catch (e: RuntimeException) {
-            if (eqEffect != null && !hasControl) {
-                logDebug("$what skipped: no effect control")
+            if (session.eq != null && !session.hasControl) {
+                logDebug("$what skipped for session ${session.sessionId}: no effect control")
             } else {
-                logWarn("$what failed", e)
-                sessionFailed = true
+                logWarn("$what failed for session ${session.sessionId}", e)
+                session.failed = true
             }
         }
     }
 
-    /** Releases the effects of the current session; [sessionId] is left to the caller. */
-    private fun releaseSessionEffects() {
-        eqEffect?.let { runCatching { it.release() } }
-        bassBoost?.let { runCatching { it.release() } }
-        virtualizer?.let { runCatching { it.release() } }
-        if (eqEffect != null) logDebug("Released effects for session $sessionId")
-        eqEffect = null
-        bassBoost = null
-        virtualizer = null
-        hasControl = false
-        sessionFailed = false
+    private fun releaseEffects(session: SessionEffects) {
+        val hadEffects = session.eq != null
+        session.eq?.let { runCatching { it.release() } }
+        session.bassBoost?.let { runCatching { it.release() } }
+        session.virtualizer?.let { runCatching { it.release() } }
+        session.eq = null
+        session.bassBoost = null
+        session.virtualizer = null
+        session.hasControl = false
+        session.failed = false
+        if (hadEffects) logDebug("Released effects for session ${session.sessionId}")
     }
 
     private fun setCapabilities(caps: EqualizerCapabilities) {
@@ -366,14 +417,14 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
 
     private fun publish() {
         val caps = capabilities
-        val attached = sessionId != null
+        val connected = sessions.values.map {
+            ConnectedSession(it.sessionId, it.packageName, it.appLabel, it.status)
+        }
+        val attached = connected.isNotEmpty()
         val status = when {
             !anyEqListed -> EffectStatus.Unsupported
             caps == null -> EffectStatus.Error
-            !attached -> EffectStatus.NotConnected
-            eqEffect == null || sessionFailed -> EffectStatus.Error
-            !hasControl -> EffectStatus.NoControl
-            else -> EffectStatus.Active
+            else -> aggregateSessionStatus(connected.map { it.status }) ?: EffectStatus.NotConnected
         }
         _state.value = AudioEffectsState(
             status = status,
@@ -385,12 +436,12 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
             maxLevelMillibel = caps?.maxLevelMillibel ?: 0,
             // Before a session exists, support is based on the device effect list.
             bassBoost = StrengthEffectState(
-                supported = if (attached) bassBoost != null else bassBoostAvailable,
+                supported = if (attached) sessions.values.any { it.bassBoost != null } else bassBoostAvailable,
                 enabled = settings.bassBoostEnabled,
                 strength = settings.bassBoostStrength,
             ),
             virtualizer = StrengthEffectState(
-                supported = if (attached) virtualizer != null else virtualizerAvailable,
+                supported = if (attached) sessions.values.any { it.virtualizer != null } else virtualizerAvailable,
                 enabled = settings.virtualizerEnabled,
                 strength = settings.virtualizerStrength,
             ),
@@ -404,6 +455,7 @@ class AudioEffectController(context: Context) : AudioEffectsRepository, AudioSes
             preampRangeMillibel = caps?.preampRangeMillibel,
             limiterSupported = caps?.supportsLimiter == true,
             limiterEnabled = settings.limiterEnabled,
+            sessions = connected,
         )
     }
 

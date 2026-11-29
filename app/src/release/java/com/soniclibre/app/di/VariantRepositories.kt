@@ -13,3 +13,8 @@ internal fun createPlayerRepository(
     scope: CoroutineScope,
     sessionBinder: AudioSessionBinder,
 ): PlayerRepository = IdlePlayerRepository()
+
+// Release build: no debug tools. The session broadcast receiver is registered by the
+// foreground service (phase 5).
+@Suppress("UNUSED_PARAMETER")
+internal fun installDebugTools(context: Context, sessionBinder: AudioSessionBinder) = Unit

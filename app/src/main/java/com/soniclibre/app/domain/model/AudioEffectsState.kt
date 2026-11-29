@@ -1,11 +1,11 @@
 package com.soniclibre.app.domain.model
 
-/** Connection / health status of the audio effects attached to the player session. */
+/** Overall connection / health status of the audio effects across all attached sessions. */
 enum class EffectStatus {
-    /** No audio session is available yet (for example, nothing is playing). */
+    /** No audio session is attached (for example, nothing is playing). */
     NotConnected,
 
-    /** Effects are attached to a real audio session and under our control. */
+    /** Effects are attached to at least one audio session and under our control. */
     Active,
 
     /** The device does not provide the equalizer effect. */
@@ -61,6 +61,8 @@ data class AudioEffectsState(
     val preampRangeMillibel: IntRange?,
     val limiterSupported: Boolean,
     val limiterEnabled: Boolean,
+    /** Sessions with effects attached, oldest first. */
+    val sessions: List<ConnectedSession>,
 ) {
     companion object {
         val Disconnected = AudioEffectsState(
@@ -81,6 +83,7 @@ data class AudioEffectsState(
             preampRangeMillibel = null,
             limiterSupported = false,
             limiterEnabled = false,
+            sessions = emptyList(),
         )
     }
 }
