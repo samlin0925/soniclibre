@@ -16,7 +16,7 @@ class SettingsViewModel(
 ) : ViewModel() {
     val uiState: StateFlow<AppSettings> = settings.settings
 
-    /** Only used by the debug-only developer tools. */
+    /** Compatibility mode and the debug-only developer tools. */
     val effectsState: StateFlow<AudioEffectsState> = effects.state
 
     fun setThemeMode(mode: ThemeMode) = settings.setThemeMode(mode)
@@ -24,6 +24,8 @@ class SettingsViewModel(
     fun setDynamicColor(enabled: Boolean) = settings.setDynamicColor(enabled)
 
     fun setPreferredEngine(engine: EqEngineType?) = effects.setPreferredEngine(engine)
+
+    fun setCompatibilityMode(enabled: Boolean) = effects.setCompatibilityMode(enabled)
 
     companion object {
         val Factory = containerViewModelFactory { SettingsViewModel(it.settingsRepository, it.audioEffectsRepository) }

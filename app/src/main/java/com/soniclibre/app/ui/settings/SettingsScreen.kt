@@ -48,6 +48,7 @@ fun SettingsScreen(
     val effects by viewModel.effectsState.collectAsStateWithLifecycle()
     var showThemeDialog by rememberSaveable { mutableStateOf(false) }
     var showEngineDialog by rememberSaveable { mutableStateOf(false) }
+    var showCompatDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -69,6 +70,18 @@ fun SettingsScreen(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
+
+        SectionHeader(R.string.settings_section_audio)
+        ToggleRow(
+            title = stringResource(R.string.settings_compat_mode),
+            supportingText = stringResource(R.string.settings_compat_mode_summary),
+            checked = effects.compatibilityMode,
+            // Turning it on needs an explanation first; turning it off is immediate.
+            onCheckedChange = { enable ->
+                if (enable) showCompatDialog = true else viewModel.setCompatibilityMode(false)
+            },
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        )
 
         SectionHeader(R.string.settings_section_language)
         SettingsItem(
@@ -107,6 +120,25 @@ fun SettingsScreen(
                 onClick = { showEngineDialog = true },
             )
         }
+    }
+
+    if (showCompatDialog) {
+        AlertDialog(
+            onDismissRequest = { showCompatDialog = false },
+            title = { Text(stringResource(R.string.compat_dialog_title)) },
+            text = { Text(stringResource(R.string.compat_dialog_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.setCompatibilityMode(true)
+                        showCompatDialog = false
+                    },
+                ) { Text(stringResource(R.string.compat_dialog_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCompatDialog = false }) { Text(stringResource(R.string.action_cancel)) }
+            },
+        )
     }
 
     if (showEngineDialog) {

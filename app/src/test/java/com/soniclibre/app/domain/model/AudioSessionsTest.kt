@@ -90,4 +90,10 @@ class AudioSessionsTest {
         )
         assertEquals(EffectStatus.Error, aggregateSessionStatus(listOf(SessionStatus.Error)))
     }
+
+    @Test
+    fun aggregateSessionStatus_ignoresBypassedSessions() {
+        assertNull(aggregateSessionStatus(listOf(SessionStatus.Bypassed, SessionStatus.Bypassed)))
+        assertEquals(EffectStatus.Error, aggregateSessionStatus(listOf(SessionStatus.Bypassed, SessionStatus.Error)))
+    }
 }

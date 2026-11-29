@@ -30,6 +30,12 @@ interface AudioEffectsRepository {
     /** Debug override of the automatic engine choice; null returns to automatic. */
     fun setPreferredEngine(engine: EqEngineType?)
 
+    /**
+     * Compatibility mode: when on, effects run on the global output mix (session 0) and app
+     * sessions are left untouched; when off, only app sessions are processed.
+     */
+    fun setCompatibilityMode(enabled: Boolean)
+
     fun setBassBoostEnabled(enabled: Boolean)
 
     fun setBassBoostStrength(strength: Int)

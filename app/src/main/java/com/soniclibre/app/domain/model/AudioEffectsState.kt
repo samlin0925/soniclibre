@@ -61,8 +61,11 @@ data class AudioEffectsState(
     val preampRangeMillibel: IntRange?,
     val limiterSupported: Boolean,
     val limiterEnabled: Boolean,
-    /** Sessions with effects attached, oldest first. */
+    /** App sessions reported by players, oldest first ([SessionStatus.Bypassed] in compatibility mode). */
     val sessions: List<ConnectedSession>,
+    val compatibilityMode: Boolean,
+    /** Status of the global output mix effects; null when compatibility mode is off. */
+    val globalStatus: SessionStatus?,
 ) {
     companion object {
         val Disconnected = AudioEffectsState(
@@ -84,6 +87,8 @@ data class AudioEffectsState(
             limiterSupported = false,
             limiterEnabled = false,
             sessions = emptyList(),
+            compatibilityMode = false,
+            globalStatus = null,
         )
     }
 }

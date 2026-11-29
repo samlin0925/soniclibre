@@ -44,6 +44,9 @@ import java.util.concurrent.Executors
  * - Several sessions (from different apps) can be attached at once, up to
  *   [SessionRegistry.MAX_SESSIONS]; each gets its own set of effects and its own control state.
  *   Every settings change is applied to all of them.
+ * - Compatibility mode instead puts one set of effects on the global output mix (session 0) and
+ *   leaves app sessions untouched (still tracked for the UI). The two never run together, so no
+ *   audio is processed twice.
  * - The EQ is reached only through [EqEngine]: `DynamicsProcessing` when available, otherwise the
  *   legacy `Equalizer`. If `DynamicsProcessing` cannot be created, the controller falls back to
  *   `Equalizer` for all sessions.
@@ -93,6 +96,9 @@ class AudioEffectController(
     /** Effects per attached session, in the same (opening) order as [registry]. */
     private val sessions = LinkedHashMap<Int, SessionEffects>()
 
+    /** Effects on the global output mix; non-null only while compatibility mode is on. */
+    private var globalMix: SessionEffects? = null
+
     /** The effects attached to one audio session. */
     private class SessionEffects(val sessionId: Int, val packageName: String?, val appLabel: String?) {
         var eq: EqEffect? = null
@@ -132,8 +138,11 @@ class AudioEffectController(
                     val label = packageName?.let { runCatching { appLabel(it) }.getOrNull() }
                     val session = SessionEffects(audioSessionId, packageName, label)
                     sessions[audioSessionId] = session
-                    createEffects(session)
-                    applyAll(session)
+                    // In compatibility mode the global mix already processes this app's audio.
+                    if (!settings.compatibilityMode) {
+                        createEffects(session)
+                        applyAll(session)
+                    }
                 }
             }
             publish()
@@ -201,6 +210,23 @@ class AudioEffectController(
         }
     }
 
+    override fun setCompatibilityMode(enabled: Boolean) {
+        scope.launch {
+            if (settings.compatibilityMode == enabled) return@launch
+            // Release the current targets before the flag flips, then attach the new ones.
+            effectTargets().forEach(::releaseEffects)
+            globalMix = null
+            settings = settings.copy(compatibilityMode = enabled)
+            if (enabled) globalMix = SessionEffects(GLOBAL_MIX_SESSION, packageName = null, appLabel = null)
+            logDebug("Compatibility mode ${if (enabled) "on" else "off"}")
+            effectTargets().forEach { target ->
+                createEffects(target)
+                applyAll(target)
+            }
+            publish()
+        }
+    }
+
     override fun setBassBoostEnabled(enabled: Boolean) = update({ copy(bassBoostEnabled = enabled) }) {
         it.bassBoost?.enabled = settings.bassBoostEnabled
     }
@@ -230,8 +256,12 @@ class AudioEffectController(
         }
     }
 
+    /** What currently carries effects: the global mix in compatibility mode, otherwise app sessions. */
+    private fun effectTargets(): List<SessionEffects> =
+        if (settings.compatibilityMode) listOfNotNull(globalMix) else sessions.values.toList()
+
     private fun forEachSession(what: String, block: (SessionEffects) -> Unit) {
-        sessions.values.forEach { session -> runEffectCall(session, what) { block(session) } }
+        effectTargets().forEach { session -> runEffectCall(session, what) { block(session) } }
     }
 
     private fun probeEffects() {
@@ -277,11 +307,11 @@ class AudioEffectController(
         }
     }
 
-    /** Re-creates the effects of every session after an engine or band-count change. */
+    /** Re-creates the effects of every target after an engine or band-count change. */
     private fun reconfigure() {
-        sessions.values.forEach(::releaseEffects)
+        effectTargets().forEach(::releaseEffects)
         selectEngine()
-        sessions.values.forEach { session ->
+        effectTargets().forEach { session ->
             createEffects(session)
             applyAll(session)
         }
@@ -300,7 +330,7 @@ class AudioEffectController(
         eq.setControlStatusListener { controlGranted ->
             scope.launch {
                 // Ignore callbacks from effects that were released or replaced meanwhile.
-                if (sessions[id] !== session || session.eq !== eq) return@launch
+                if (effectTargets().none { it === session } || session.eq !== eq) return@launch
                 logDebug("Session $id: effect control ${if (controlGranted) "granted" else "lost"}")
                 session.hasControl = controlGranted
                 if (controlGranted) applyAll(session)
@@ -321,8 +351,9 @@ class AudioEffectController(
                 ?.takeIf { it.strengthSupported || it.releaseAndFalse() }
         }
         logDebug(
-            "Attached session $id (${session.packageName}): engine=${engine?.type} control=${session.hasControl} " +
-                "bass=${session.bassBoost != null} virt=${session.virtualizer != null} total=${sessions.size}",
+            "Attached session $id (${session.packageName ?: "global mix"}): engine=${engine?.type} " +
+                "control=${session.hasControl} bass=${session.bassBoost != null} " +
+                "virt=${session.virtualizer != null} sessions=${sessions.size}",
         )
     }
 
@@ -346,12 +377,12 @@ class AudioEffectController(
             }
             logWarn("${current.type} also fails on a fresh session; falling back")
             availableEngines -= current.type
-            // Other sessions still hold DynamicsProcessing effects; move all of them over.
-            sessions.values.filter { it !== session }.forEach(::releaseEffects)
+            // Other targets still hold DynamicsProcessing effects; move all of them over.
+            effectTargets().filter { it !== session }.forEach(::releaseEffects)
             selectEngine()
             val fallback = engine ?: return null
             val fallbackCaps = capabilities ?: return null
-            sessions.values.filter { it !== session }.forEach { other ->
+            effectTargets().filter { it !== session }.forEach { other ->
                 createEffects(other)
                 applyAll(other)
             }
@@ -417,13 +448,18 @@ class AudioEffectController(
 
     private fun publish() {
         val caps = capabilities
+        val compatibility = settings.compatibilityMode
         val connected = sessions.values.map {
-            ConnectedSession(it.sessionId, it.packageName, it.appLabel, it.status)
+            val status = if (compatibility) SessionStatus.Bypassed else it.status
+            ConnectedSession(it.sessionId, it.packageName, it.appLabel, status)
         }
-        val attached = connected.isNotEmpty()
+        val targets = effectTargets()
+        val attached = targets.isNotEmpty()
+        val globalStatus = if (compatibility) globalMix?.status ?: SessionStatus.Error else null
         val status = when {
             !anyEqListed -> EffectStatus.Unsupported
             caps == null -> EffectStatus.Error
+            globalStatus != null -> aggregateSessionStatus(listOf(globalStatus)) ?: EffectStatus.Error
             else -> aggregateSessionStatus(connected.map { it.status }) ?: EffectStatus.NotConnected
         }
         _state.value = AudioEffectsState(
@@ -436,12 +472,12 @@ class AudioEffectController(
             maxLevelMillibel = caps?.maxLevelMillibel ?: 0,
             // Before a session exists, support is based on the device effect list.
             bassBoost = StrengthEffectState(
-                supported = if (attached) sessions.values.any { it.bassBoost != null } else bassBoostAvailable,
+                supported = if (attached) targets.any { it.bassBoost != null } else bassBoostAvailable,
                 enabled = settings.bassBoostEnabled,
                 strength = settings.bassBoostStrength,
             ),
             virtualizer = StrengthEffectState(
-                supported = if (attached) sessions.values.any { it.virtualizer != null } else virtualizerAvailable,
+                supported = if (attached) targets.any { it.virtualizer != null } else virtualizerAvailable,
                 enabled = settings.virtualizerEnabled,
                 strength = settings.virtualizerStrength,
             ),
@@ -456,6 +492,8 @@ class AudioEffectController(
             limiterSupported = caps?.supportsLimiter == true,
             limiterEnabled = settings.limiterEnabled,
             sessions = connected,
+            compatibilityMode = compatibility,
+            globalStatus = globalStatus,
         )
     }
 
@@ -474,5 +512,8 @@ class AudioEffectController(
 
     private companion object {
         const val TAG = "SonicLibre"
+
+        /** The global output mix. Deprecated by Android and unreliable on some devices; opt-in only. */
+        const val GLOBAL_MIX_SESSION = 0
     }
 }

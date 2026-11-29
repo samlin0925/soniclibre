@@ -19,6 +19,11 @@ data class EffectSettings(
     val dynamicsBandCount: Int = DynamicsProcessingLayout.DEFAULT_BAND_COUNT,
     /** Debug override of the automatic engine choice; null means automatic. */
     val preferredEngine: EqEngineType? = null,
+    /**
+     * Compatibility mode: process the global output mix (session 0) instead of individual app
+     * sessions. Off by default; the two are never active together, so audio is processed once.
+     */
+    val compatibilityMode: Boolean = false,
     val bassBoostEnabled: Boolean = false,
     val bassBoostStrength: Int = 0,
     val virtualizerEnabled: Boolean = false,

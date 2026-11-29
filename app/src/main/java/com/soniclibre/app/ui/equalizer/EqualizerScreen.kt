@@ -1,12 +1,15 @@
 package com.soniclibre.app.ui.equalizer
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -30,9 +33,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -76,9 +81,9 @@ fun EqualizerScreen(
     ) {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
 
-        EffectStatusBanner(effects.status)
+        EffectStatusBanner(effects.status, effects.compatibilityMode)
 
-        if (effects.sessions.isNotEmpty()) ConnectedSessionsCard(effects.sessions)
+        ConnectionSummary(effects.sessions, effects.compatibilityMode)
 
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -178,52 +183,119 @@ fun EqualizerScreen(
 }
 
 @Composable
-private fun EffectStatusBanner(status: EffectStatus) {
+private fun EffectStatusBanner(status: EffectStatus, compatibilityMode: Boolean) {
     val (messageRes, tone) = when (status) {
         EffectStatus.Active -> return
         EffectStatus.NotConnected -> R.string.status_not_connected to BannerTone.Info
         EffectStatus.Unsupported -> R.string.status_unsupported to BannerTone.Error
-        EffectStatus.NoControl -> R.string.status_no_control to BannerTone.Warning
-        EffectStatus.Error -> R.string.status_error to BannerTone.Error
+        EffectStatus.NoControl ->
+            (if (compatibilityMode) R.string.status_compat_no_control else R.string.status_no_control) to
+                BannerTone.Warning
+        EffectStatus.Error -> (if (compatibilityMode) R.string.status_compat_error else R.string.status_error) to
+            BannerTone.Error
     }
     StatusBanner(message = stringResource(messageRes), tone = tone)
 }
 
-/** Apps whose audio sessions currently have SonicLibre effects attached, with per-session status. */
+/**
+ * One short line saying where the equalizer is applied. Not a main feature: in compatibility mode
+ * it only says "all audio"; otherwise it names the connected apps and can be expanded to show each
+ * app's status, so users can tell whether the app they are listening to is covered. Hidden when
+ * nothing is connected (the status banner already says so).
+ */
 @Composable
-private fun ConnectedSessionsCard(sessions: List<ConnectedSession>) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.sessions_title), style = MaterialTheme.typography.titleMedium)
-            sessions.forEach { session ->
-                val statusRes = when (session.status) {
-                    SessionStatus.Active -> R.string.session_status_active
-                    SessionStatus.NoControl -> R.string.session_status_no_control
-                    SessionStatus.Error -> R.string.session_status_error
-                }
-                val statusColor = when (session.status) {
-                    SessionStatus.Active -> MaterialTheme.colorScheme.primary
-                    SessionStatus.NoControl -> MaterialTheme.colorScheme.onSurfaceVariant
-                    SessionStatus.Error -> MaterialTheme.colorScheme.error
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .semantics(mergeDescendants = true) {},
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        session.appLabel ?: session.packageName ?: stringResource(R.string.session_unknown_app),
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.weight(1f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(stringResource(statusRes), style = MaterialTheme.typography.labelLarge, color = statusColor)
-                }
-            }
+private fun ConnectionSummary(sessions: List<ConnectedSession>, compatibilityMode: Boolean) {
+    if (compatibilityMode) {
+        SummaryText(stringResource(R.string.summary_compat), MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    if (sessions.isEmpty()) return
+
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val unknownApp = stringResource(R.string.session_unknown_app)
+    val names = sessions.map { it.appLabel ?: it.packageName ?: unknownApp }
+    val summary = if (names.size == 1) {
+        stringResource(R.string.summary_one_app, names.first())
+    } else {
+        pluralStringResource(R.plurals.summary_more_apps, names.size - 1, names.first(), names.size - 1)
+    }
+    // Draw attention (without a banner) when some app is not actually processed.
+    val hasIssue = sessions.any { it.status != SessionStatus.Active }
+    val color = if (hasIssue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clickable(
+                    role = Role.Button,
+                    onClickLabel = stringResource(if (expanded) R.string.summary_hide else R.string.summary_details),
+                ) { expanded = !expanded },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                summary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = color,
+                modifier = Modifier.weight(1f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                stringResource(if (expanded) R.string.summary_hide else R.string.summary_details),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
+        if (expanded) {
+            sessions.forEachIndexed { i, session -> SessionRow(names[i], session.status) }
+        }
+    }
+}
+
+@Composable
+private fun SummaryText(text: String, color: Color) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = color,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .wrapContentHeight(Alignment.CenterVertically),
+    )
+}
+
+@Composable
+private fun SessionRow(name: String, status: SessionStatus) {
+    val statusRes = when (status) {
+        SessionStatus.Active -> R.string.session_status_active
+        SessionStatus.NoControl -> R.string.session_status_no_control
+        SessionStatus.Error -> R.string.session_status_error
+        SessionStatus.Bypassed -> R.string.session_status_bypassed
+    }
+    val statusColor = when (status) {
+        SessionStatus.Active -> MaterialTheme.colorScheme.primary
+        SessionStatus.NoControl, SessionStatus.Bypassed -> MaterialTheme.colorScheme.onSurfaceVariant
+        SessionStatus.Error -> MaterialTheme.colorScheme.error
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            name,
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(stringResource(statusRes), style = MaterialTheme.typography.labelLarge, color = statusColor)
     }
 }
 

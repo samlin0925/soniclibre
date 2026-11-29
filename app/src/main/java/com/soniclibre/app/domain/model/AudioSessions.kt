@@ -10,6 +10,12 @@ enum class SessionStatus {
 
     /** Effect creation or an effect call failed for this session. */
     Error,
+
+    /**
+     * No effects on this session because compatibility mode processes the global output mix
+     * instead; attaching here too would apply the EQ twice.
+     */
+    Bypassed,
 }
 
 /** An audio session SonicLibre has attached effects to, for "connected apps" in the UI. */
@@ -23,11 +29,12 @@ data class ConnectedSession(
 )
 
 /**
- * Overall status for a non-empty set of sessions: active if any session is active, otherwise
- * "no control" if any session lost control, otherwise error. Null for no sessions.
+ * Overall status for a set of sessions: active if any session is active, otherwise "no control"
+ * if any session lost control, otherwise error. [SessionStatus.Bypassed] sessions are ignored.
+ * Null when there is no session with effects.
  */
 fun aggregateSessionStatus(statuses: Collection<SessionStatus>): EffectStatus? = when {
-    statuses.isEmpty() -> null
+    statuses.none { it != SessionStatus.Bypassed } -> null
     SessionStatus.Active in statuses -> EffectStatus.Active
     SessionStatus.NoControl in statuses -> EffectStatus.NoControl
     else -> EffectStatus.Error
