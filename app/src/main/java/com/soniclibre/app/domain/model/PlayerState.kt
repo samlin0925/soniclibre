@@ -14,8 +14,8 @@ data class PlayerState(
     val currentIndex: Int,
     val isPlaying: Boolean,
     val positionMs: Long,
-    /** Debug-only simulated playback; no audio is produced. */
-    val isPreview: Boolean,
+    /** Debug-only test-signal source (generated noise and tones), not the real music player. */
+    val isTestSignal: Boolean,
 ) {
     val currentTrack: Track? get() = queue.getOrNull(currentIndex)
 
@@ -26,7 +26,7 @@ data class PlayerState(
             currentIndex = -1,
             isPlaying = false,
             positionMs = 0,
-            isPreview = false,
+            isTestSignal = false,
         )
     }
 }

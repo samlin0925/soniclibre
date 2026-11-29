@@ -16,9 +16,6 @@ enum class EffectStatus {
 
     /** Effect creation or an effect call failed. */
     Error,
-
-    /** Debug-only simulated data; nothing is applied to real audio. */
-    Preview,
 }
 
 /** One equalizer band as reported by the device. Levels are in millibels (1 dB = 100 mB). */

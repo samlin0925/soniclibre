@@ -1,13 +1,15 @@
 package com.soniclibre.app.di
 
-import com.soniclibre.app.data.DisconnectedAudioEffectsRepository
+import android.content.Context
 import com.soniclibre.app.data.IdlePlayerRepository
-import com.soniclibre.app.domain.repository.AudioEffectsRepository
+import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.PlayerRepository
 import kotlinx.coroutines.CoroutineScope
 
-// Release build: never uses preview data.
-internal fun createAudioEffectsRepository(): AudioEffectsRepository = DisconnectedAudioEffectsRepository()
-
+// Release build: no test signals. The player screen is removed in phase 6.
 @Suppress("UNUSED_PARAMETER")
-internal fun createPlayerRepository(scope: CoroutineScope): PlayerRepository = IdlePlayerRepository()
+internal fun createPlayerRepository(
+    context: Context,
+    scope: CoroutineScope,
+    sessionBinder: AudioSessionBinder,
+): PlayerRepository = IdlePlayerRepository()

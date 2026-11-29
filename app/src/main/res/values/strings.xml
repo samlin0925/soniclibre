@@ -22,8 +22,7 @@
     <string name="action_delete">Delete</string>
 
     <!-- Effect status -->
-    <string name="status_preview">Preview data. Changes here are not applied to any audio.</string>
-    <string name="status_not_connected">Not connected to audio. Play music in the SonicLibre player to use the equalizer.</string>
+    <string name="status_not_connected">Not connected to audio. Your settings will be applied when music plays in another app.</string>
     <string name="status_unsupported">This device does not provide an equalizer.</string>
     <string name="status_no_control">Another app is controlling audio effects. SonicLibre will reapply your settings when control returns.</string>
     <string name="status_error">The equalizer could not be started.</string>
@@ -72,8 +71,8 @@
     <string name="preset_podcast">Podcast</string>
 
     <!-- Player -->
-    <string name="player_preview">Preview player. No audio is played.</string>
-    <string name="player_preview_short">Preview</string>
+    <string name="player_test_signal">Debug test signals for checking the equalizer. Start with a low volume.</string>
+    <string name="player_test_signal_short">Test signal</string>
     <string name="player_queue">Queue</string>
     <string name="player_clear_queue">Clear</string>
     <string name="player_empty_title">No music selected</string>

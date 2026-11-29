@@ -4,6 +4,9 @@
     <!-- Permissions are added only when a phase actually needs them.
          SonicLibre must never declare INTERNET. -->
 
+    <!-- Required to create and control Equalizer / BassBoost / Virtualizer. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
     <application
         android:name=".SonicLibreApplication"
         android:allowBackup="true"

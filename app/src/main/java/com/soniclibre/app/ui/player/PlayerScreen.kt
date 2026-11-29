@@ -67,8 +67,8 @@ fun PlayerScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (state.isPreview) {
-            item { StatusBanner(stringResource(R.string.player_preview), BannerTone.Info) }
+        if (state.isTestSignal) {
+            item { StatusBanner(stringResource(R.string.player_test_signal), BannerTone.Info) }
         }
         item {
             NowPlayingCard(

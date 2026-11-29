@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Placeholder until the Media3 player exists (phase 5): an empty queue that cannot add tracks. */
+/** Release placeholder until the player screen is removed (phase 6): an empty queue that cannot add tracks. */
 class IdlePlayerRepository : PlayerRepository {
     override val state: StateFlow<PlayerState> = MutableStateFlow(PlayerState.Idle).asStateFlow()
 

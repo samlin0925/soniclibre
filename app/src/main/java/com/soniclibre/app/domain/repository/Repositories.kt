@@ -29,6 +29,16 @@ interface AudioEffectsRepository {
     fun selectPreset(presetId: String)
 }
 
+/**
+ * Implemented by the audio effect engine. Whoever owns an audio session (the foreground service,
+ * or the debug test-signal source) attaches it here and detaches it before releasing it.
+ */
+interface AudioSessionBinder {
+    fun attachSession(audioSessionId: Int)
+
+    fun detachSession(audioSessionId: Int)
+}
+
 interface PresetRepository {
     /** Built-in presets first, then custom presets in creation order. */
     val presets: StateFlow<List<Preset>>

@@ -1,13 +1,15 @@
 package com.soniclibre.app.di
 
-import com.soniclibre.app.data.preview.PreviewAudioEffectsRepository
-import com.soniclibre.app.data.preview.PreviewPlayerRepository
-import com.soniclibre.app.domain.repository.AudioEffectsRepository
+import android.content.Context
+import com.soniclibre.app.debug.TestSignalPlayerRepository
+import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.PlayerRepository
 import kotlinx.coroutines.CoroutineScope
 
-// Debug build: simulated data so screens can be developed before the audio engine exists.
-// The UI labels this data as preview; it is never applied to real audio.
-internal fun createAudioEffectsRepository(): AudioEffectsRepository = PreviewAudioEffectsRepository()
-
-internal fun createPlayerRepository(scope: CoroutineScope): PlayerRepository = PreviewPlayerRepository(scope)
+// Debug build: generated test signals (pink noise, tones) so the real AudioEffect engine can be
+// verified by ear without a streaming app. Labeled as test signals in the UI.
+internal fun createPlayerRepository(
+    context: Context,
+    scope: CoroutineScope,
+    sessionBinder: AudioSessionBinder,
+): PlayerRepository = TestSignalPlayerRepository(context, scope, sessionBinder)

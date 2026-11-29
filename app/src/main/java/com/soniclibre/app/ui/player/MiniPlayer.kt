@@ -46,9 +46,9 @@ fun MiniPlayer(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(track.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (state.isPreview) {
+                    if (state.isTestSignal) {
                         Text(
-                            stringResource(R.string.player_preview_short),
+                            stringResource(R.string.player_test_signal_short),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

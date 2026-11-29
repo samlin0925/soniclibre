@@ -158,7 +158,6 @@ fun EqualizerScreen(
 private fun EffectStatusBanner(status: EffectStatus) {
     val (messageRes, tone) = when (status) {
         EffectStatus.Active -> return
-        EffectStatus.Preview -> R.string.status_preview to BannerTone.Info
         EffectStatus.NotConnected -> R.string.status_not_connected to BannerTone.Info
         EffectStatus.Unsupported -> R.string.status_unsupported to BannerTone.Error
         EffectStatus.NoControl -> R.string.status_no_control to BannerTone.Warning

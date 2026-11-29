@@ -24,10 +24,15 @@ data class EqualizerUiState(
     val presets: List<Preset>,
     val selectedPreset: Preset?,
 ) {
-    /** Effects can be adjusted only when we have bands and control of the effect. */
+    /**
+     * Settings can be edited whenever the device band layout is known. When not connected or
+     * without control, edits are stored and applied once audio is attached / control returns;
+     * the status banner says so.
+     */
     val canAdjust: Boolean
         get() = effects.bands.isNotEmpty() &&
-            (effects.status == EffectStatus.Active || effects.status == EffectStatus.Preview)
+            effects.status != EffectStatus.Unsupported &&
+            effects.status != EffectStatus.Error
 }
 
 class EqualizerViewModel(
