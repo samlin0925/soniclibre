@@ -7,6 +7,7 @@ import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.SettingsRepository
+import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
 import com.soniclibre.app.ui.common.containerViewModelFactory
 import kotlinx.coroutines.flow.StateFlow
@@ -15,6 +16,7 @@ class SettingsViewModel(
     private val settings: SettingsRepository,
     private val effects: AudioEffectsRepository,
     private val serviceLauncher: EqualizerServiceLauncher,
+    private val overlayPermission: OverlayPermission,
 ) : ViewModel() {
     val uiState: StateFlow<AppSettings> = settings.settings
 
@@ -29,6 +31,20 @@ class SettingsViewModel(
 
     fun setCompatibilityMode(enabled: Boolean) = effects.setCompatibilityMode(enabled)
 
+    val overlayPermissionGranted: StateFlow<Boolean> = overlayPermission.granted
+
+    fun refreshOverlayPermission() = overlayPermission.refresh()
+
+    /**
+     * Turns the floating panel on or off. Turning it on without the permission opens the system
+     * screen; the panel appears once the permission is granted. Returns false when the device
+     * has no such screen.
+     */
+    fun setFloatingPanelEnabled(enabled: Boolean): Boolean {
+        settings.setFloatingPanelEnabled(enabled)
+        return !enabled || overlayPermission.granted.value || overlayPermission.openSettings()
+    }
+
     /** Returns false when Android refused to start the service. */
     fun setServiceRunning(running: Boolean): Boolean = if (running) {
         serviceLauncher.start()
@@ -39,7 +55,12 @@ class SettingsViewModel(
 
     companion object {
         val Factory = containerViewModelFactory {
-            SettingsViewModel(it.settingsRepository, it.audioEffectsRepository, it.serviceLauncher)
+            SettingsViewModel(
+                it.settingsRepository,
+                it.audioEffectsRepository,
+                it.serviceLauncher,
+                it.overlayPermission,
+            )
         }
     }
 }

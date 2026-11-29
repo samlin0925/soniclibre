@@ -20,4 +20,8 @@ class InMemorySettingsRepository : SettingsRepository {
     override fun setDynamicColor(enabled: Boolean) {
         _settings.update { it.copy(dynamicColor = enabled) }
     }
+
+    override fun setFloatingPanelEnabled(enabled: Boolean) {
+        _settings.update { it.copy(floatingPanelEnabled = enabled) }
+    }
 }

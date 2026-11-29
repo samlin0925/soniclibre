@@ -11,6 +11,7 @@ import com.soniclibre.app.domain.repository.EffectEngineLifecycle
 import com.soniclibre.app.domain.repository.PlayerRepository
 import com.soniclibre.app.domain.repository.PresetRepository
 import com.soniclibre.app.domain.repository.SettingsRepository
+import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,5 +34,6 @@ class AppContainer(context: Context) {
     val audioSessionBinder: AudioSessionBinder = audioEffectController
     val effectEngineLifecycle: EffectEngineLifecycle = audioEffectController
     val serviceLauncher = EqualizerServiceLauncher(appContext)
+    val overlayPermission = OverlayPermission(appContext)
     val playerRepository: PlayerRepository = createPlayerRepository(appContext, appScope, audioEffectController)
 }

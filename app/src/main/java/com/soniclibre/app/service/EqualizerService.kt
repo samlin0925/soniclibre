@@ -3,6 +3,7 @@ package com.soniclibre.app.service
 import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
@@ -10,12 +11,13 @@ import androidx.core.app.ServiceCompat
 import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.SonicLibreApplication
 import com.soniclibre.app.audio.AudioSessionBroadcastReceiver
+import com.soniclibre.app.overlay.FloatingPanel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -25,7 +27,8 @@ import kotlinx.coroutines.launch
  * - Registers the player session broadcast receiver; implicit broadcasts only reach receivers
  *   registered at runtime, and only while the process is not frozen, which a foreground service
  *   guarantees.
- * - Shows the ongoing notification with quick controls.
+ * - Shows the ongoing notification with quick controls, and the floating panel when the user
+ *   enabled it and granted the overlay permission. Both go away when the service stops.
  * - `START_STICKY`: if the system kills the process, the service is recreated and re-activates.
  */
 class EqualizerService : Service() {
@@ -33,6 +36,7 @@ class EqualizerService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var unregisterReceiver: (() -> Unit)? = null
     private lateinit var notifications: EqualizerNotifications
+    private lateinit var floatingPanel: FloatingPanel
 
     private val container get() = (application as SonicLibreApplication).container
 
@@ -40,16 +44,27 @@ class EqualizerService : Service() {
         super.onCreate()
         notifications = EqualizerNotifications(this)
         notifications.ensureChannel()
-        startInForeground(container.audioEffectsRepository.state.value.let(notifications::content))
+        val initial = notifications.content(container.audioEffectsRepository.state.value, floatingPanelShown = null)
+        startInForeground(initial)
 
         container.effectEngineLifecycle.activate()
         unregisterReceiver = AudioSessionBroadcastReceiver(container.audioSessionBinder).register(this)
 
+        floatingPanel = FloatingPanel(this)
+
         scope.launch {
-            container.audioEffectsRepository.state
-                .map(notifications::content)
+            combine(container.audioEffectsRepository.state, overlayAvailable()) { state, overlay ->
+                notifications.content(state, overlay)
+            }
                 .distinctUntilChanged()
                 .collect(notifications::show)
+        }
+        scope.launch {
+            combine(container.settingsRepository.settings, container.overlayPermission.granted) { settings, granted ->
+                settings.floatingPanelEnabled && granted
+            }
+                .distinctUntilChanged()
+                .collect(::setFloatingPanelShown)
         }
         logDebug("Service created")
     }
@@ -60,6 +75,11 @@ class EqualizerService : Service() {
                 val effects = container.audioEffectsRepository
                 effects.setEqualizerEnabled(!effects.state.value.equalizerEnabled)
             }
+            ACTION_TOGGLE_FLOATING_PANEL -> {
+                container.overlayPermission.refresh()
+                val settings = container.settingsRepository
+                settings.setFloatingPanelEnabled(!settings.settings.value.floatingPanelEnabled)
+            }
             ACTION_STOP -> {
                 container.serviceLauncher.onStoppedByUser()
                 stopSelf()
@@ -68,8 +88,14 @@ class EqualizerService : Service() {
         return START_STICKY
     }
 
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        floatingPanel.onScreenChanged()
+    }
+
     override fun onDestroy() {
         scope.cancel()
+        floatingPanel.hide()
         unregisterReceiver?.invoke()
         unregisterReceiver = null
         container.effectEngineLifecycle.deactivate()
@@ -79,6 +105,26 @@ class EqualizerService : Service() {
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    /** The notification offers the panel toggle only when the permission is granted. */
+    private fun overlayAvailable() =
+        combine(container.settingsRepository.settings, container.overlayPermission.granted) { settings, granted ->
+            if (granted) settings.floatingPanelEnabled else null
+        }
+
+    private fun setFloatingPanelShown(shown: Boolean) {
+        if (!shown) {
+            floatingPanel.hide()
+            return
+        }
+        try {
+            floatingPanel.show()
+        } catch (e: RuntimeException) {
+            // The permission was revoked meanwhile, or the device does not allow overlays.
+            Log.w(TAG, "Could not show the floating panel", e)
+            container.overlayPermission.refresh()
+        }
+    }
 
     private fun startInForeground(content: EqualizerNotifications.Content) {
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -97,5 +143,6 @@ class EqualizerService : Service() {
         private const val TAG = "SonicLibre"
         const val ACTION_TOGGLE_EQUALIZER = "com.soniclibre.app.action.TOGGLE_EQUALIZER"
         const val ACTION_STOP = "com.soniclibre.app.action.STOP"
+        const val ACTION_TOGGLE_FLOATING_PANEL = "com.soniclibre.app.action.TOGGLE_FLOATING_PANEL"
     }
 }

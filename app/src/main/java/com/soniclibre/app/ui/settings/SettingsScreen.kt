@@ -58,11 +58,14 @@ fun SettingsScreen(
     var showEngineDialog by rememberSaveable { mutableStateOf(false) }
     var showCompatDialog by rememberSaveable { mutableStateOf(false) }
     var startFailed by rememberSaveable { mutableStateOf(false) }
+    var overlayUnavailable by rememberSaveable { mutableStateOf(false) }
+    val overlayGranted by viewModel.overlayPermissionGranted.collectAsStateWithLifecycle()
     val context = LocalContext.current
     // Re-checked whenever the screen resumes, e.g. after returning from system settings.
     var notificationsEnabled by remember { mutableStateOf(true) }
     LifecycleResumeEffect(Unit) {
         notificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
+        viewModel.refreshOverlayPermission()
         onPauseOrDispose { }
     }
 
@@ -97,6 +100,24 @@ fun SettingsScreen(
             },
             checked = effects.serviceRunning,
             onCheckedChange = { startFailed = !viewModel.setServiceRunning(it) },
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+        ToggleRow(
+            title = stringResource(R.string.settings_floating_panel),
+            supportingText = stringResource(
+                when {
+                    overlayUnavailable -> R.string.settings_floating_panel_unavailable
+                    settings.floatingPanelEnabled && !overlayGranted -> R.string.settings_floating_panel_needs_permission
+                    settings.floatingPanelEnabled && !effects.serviceRunning -> R.string.settings_floating_panel_needs_service
+                    else -> R.string.settings_floating_panel_summary
+                },
+            ),
+            // On only when it can actually be shown; otherwise the summary says what is missing.
+            checked = settings.floatingPanelEnabled && overlayGranted,
+            onCheckedChange = { enable ->
+                val wantOn = enable || (settings.floatingPanelEnabled && !overlayGranted)
+                overlayUnavailable = !viewModel.setFloatingPanelEnabled(wantOn)
+            },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
         if (!notificationsEnabled) {

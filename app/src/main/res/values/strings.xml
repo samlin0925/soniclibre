@@ -24,7 +24,7 @@
     <!-- Effect status -->
     <string name="status_stopped">SonicLibre is stopped. Your settings are kept and applied when it runs again.</string>
     <string name="action_start">Start</string>
-    <string name="status_not_connected">Not connected to audio. Your settings will be applied when music plays in another app.</string>
+    <string name="status_not_connected">Not connected to any app yet. Your settings are applied when music starts. If music is already playing, pause and play it again.</string>
     <string name="status_unsupported">This device does not provide an equalizer.</string>
     <string name="status_no_control">Another app is controlling audio effects. SonicLibre will reapply your settings when control returns.</string>
     <string name="status_error">The equalizer could not be started.</string>
@@ -123,6 +123,11 @@
     <string name="settings_service_start_failed">Android did not allow SonicLibre to start. Open SonicLibre and try again.</string>
     <string name="settings_notifications_off">Notifications are off, so the quick controls in the notification shade are not shown. The equalizer still works.</string>
     <string name="settings_notifications_open">Notification settings</string>
+    <string name="settings_floating_panel">Floating panel</string>
+    <string name="settings_floating_panel_summary">A button over other apps for quick equalizer changes</string>
+    <string name="settings_floating_panel_needs_permission">Needs permission to display over other apps. Tap to allow.</string>
+    <string name="settings_floating_panel_unavailable">This device does not provide the setting to display over other apps, so the floating panel is not available.</string>
+    <string name="settings_floating_panel_needs_service">Shown while SonicLibre runs in the background</string>
     <string name="settings_compat_mode">Compatibility mode</string>
     <string name="settings_compat_mode_summary">Apply the equalizer to all audio, for apps that do not connect to SonicLibre</string>
     <string name="compat_dialog_title">Turn on compatibility mode?</string>
@@ -155,6 +160,17 @@
     <string name="notification_action_eq_on">Turn on</string>
     <string name="notification_action_eq_off">Turn off</string>
     <string name="notification_action_stop">Stop</string>
+    <string name="notification_action_show_panel">Show panel</string>
+    <string name="notification_action_hide_panel">Hide panel</string>
+
+    <!-- Floating panel -->
+    <string name="overlay_button_on">SonicLibre floating button. Equalizer on</string>
+    <string name="overlay_button_off">SonicLibre floating button. Equalizer off or not applied</string>
+    <string name="overlay_expand">Open quick panel</string>
+    <string name="overlay_collapse">Close quick panel</string>
+    <string name="overlay_advanced">Adjust (dB)</string>
+    <string name="overlay_less">Fewer controls</string>
+    <string name="overlay_hide">Hide button</string>
 
     <!-- Developer tools (debug builds only, not translated) -->
     <string name="dev_section" translatable="false">Developer tools</string>

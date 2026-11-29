@@ -7,7 +7,8 @@ SonicLibre 不收集、不儲存、也不傳送任何個人資料。App 沒有�
 |---|---|
 | `MODIFY_AUDIO_SETTINGS` | 建立並控制等化器、Bass Boost、Virtualizer 等音效。 |
 | `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_SPECIAL_USE` | 以前景服務在背景持續運作，讓你在其他 App 聽音樂時等化器仍然生效。服務執行期間會顯示常駐通知。 |
-| `POST_NOTIFICATIONS`（Android 13 以上） | 顯示常駐通知與快速控制（開關等化器、停止）。可以拒絕；拒絕後等化器仍可運作，只是看不到通知控制。 |
+| `POST_NOTIFICATIONS`（Android 13 以上） | 顯示常駐通知與快速控制（開關等化器、浮動面板、停止）。可以拒絕；拒絕後等化器仍可運作，只是看不到通知控制。 |
+| `SYSTEM_ALERT_WINDOW`（顯示在其他應用程式上層） | 選用的浮動面板，讓你不必切回 SonicLibre 就能調整等化器。需在系統設定中由你手動允許；不允許時只是無法使用浮動面板。面板只顯示 SonicLibre 自己的控制項，不讀取其他 App 的畫面內容。 |
 
 ## 套件可見性（`<queries>`）
 SonicLibre 宣告可查詢「有桌面圖示的 App」，只用於把播放器的套件名稱（例如 `com.spotify.music`）顯示成 App 名稱（例如「Spotify」）。不會讀取、儲存或傳送已安裝 App 的清單。

@@ -16,6 +16,10 @@
          without it. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- "Display over other apps": the optional floating panel. Granted by the user in system
+         settings; without it the panel is simply unavailable. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
     <!-- Android 11+ package visibility: lets SonicLibre show the name of the app whose audio
          session is connected (e.g. "Spotify" instead of its package name). Limited to apps with
          a launcher icon; no package list is read, stored or sent anywhere. -->

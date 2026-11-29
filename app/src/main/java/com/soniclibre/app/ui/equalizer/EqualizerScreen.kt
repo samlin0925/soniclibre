@@ -429,7 +429,7 @@ private fun AdvancedCard(
 
 /** Shown while dragging; written when the drag ends, like the effect strength sliders. */
 @Composable
-private fun PreampSlider(value: Int, range: IntRange, enabled: Boolean, onValueChange: (Int) -> Unit) {
+internal fun PreampSlider(value: Int, range: IntRange, enabled: Boolean, onValueChange: (Int) -> Unit) {
     var dragValue by remember { mutableFloatStateOf(Float.NaN) }
     val shown = if (dragValue.isNaN()) value else snapMillibel(dragValue)
     val title = stringResource(R.string.eq_preamp)
@@ -468,7 +468,7 @@ private fun PreampSlider(value: Int, range: IntRange, enabled: Boolean, onValueC
 private fun snapMillibel(value: Float): Int = (value / 10f).roundToInt() * 10
 
 @Composable
-private fun StrengthEffectCard(
+internal fun StrengthEffectCard(
     title: String,
     unsupportedText: String,
     hint: String?,

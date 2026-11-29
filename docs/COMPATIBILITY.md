@@ -20,5 +20,6 @@ SonicLibre 以兩種方式對其他 App 的音訊套用 EQ：
 | Xiaomi 14T Pro／16（HyperOS 3.0） | ✅ ACTIVE，聆聽確認生效 | ✅ ACTIVE，聆聽確認生效 | DAP（Dolby）開啟、MiSound 關閉；與 SonicLibre 效果並存 | 以暫時的 debug 實驗程式於 2026-11-29 測試（YouTube 播放、喇叭輸出） |
 
 ## 已知限制
+- 播放器只在開始播放時送出 session 廣播。若音樂已在播放時才啟動 SonicLibre，需暫停再播放一次才會套用。
 - 系統只接受已分配的 session ID；以 `adb shell am broadcast` 送出任意 ID 會建立失敗（`Error: -3`）。測試請使用實際播放器。
 - 廣播由前景服務 `EqualizerService` 接收；服務停止時不接收廣播、也不套用任何效果。沒有前景服務時，SonicLibre 在背景約 3 秒即被系統凍結而收不到廣播。

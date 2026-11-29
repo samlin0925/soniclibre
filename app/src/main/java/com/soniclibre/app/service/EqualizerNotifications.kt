@@ -1,6 +1,7 @@
 package com.soniclibre.app.service
 
 import android.annotation.SuppressLint
+import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -16,8 +17,11 @@ import com.soniclibre.app.domain.model.SessionStatus
 /** Builds and updates the ongoing service notification. All text comes from string resources. */
 class EqualizerNotifications(private val context: Context) {
 
-    /** What the notification shows; compared to skip redundant updates (for example while dragging a band). */
-    data class Content(val equalizerEnabled: Boolean, val text: String)
+    /**
+     * What the notification shows; compared to skip redundant updates (for example while dragging
+     * a band). [floatingPanelShown] is null when the panel cannot be offered (no permission).
+     */
+    data class Content(val equalizerEnabled: Boolean, val text: String, val floatingPanelShown: Boolean?)
 
     private val manager = NotificationManagerCompat.from(context)
 
@@ -31,9 +35,10 @@ class EqualizerNotifications(private val context: Context) {
         manager.createNotificationChannel(channel)
     }
 
-    fun content(state: AudioEffectsState): Content = Content(state.equalizerEnabled, statusText(state))
+    fun content(state: AudioEffectsState, floatingPanelShown: Boolean?): Content =
+        Content(state.equalizerEnabled, statusText(state), floatingPanelShown)
 
-    fun build(content: Content) = NotificationCompat.Builder(context, CHANNEL_ID)
+    fun build(content: Content): Notification = NotificationCompat.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_nav_equalizer)
         .setContentTitle(context.getString(R.string.app_name))
         .setContentText(content.text)
@@ -51,6 +56,21 @@ class EqualizerNotifications(private val context: Context) {
             ),
             serviceIntent(EqualizerService.ACTION_TOGGLE_EQUALIZER, REQUEST_TOGGLE),
         )
+        .apply {
+            content.floatingPanelShown?.let { shown ->
+                addAction(
+                    0,
+                    context.getString(
+                        if (shown) {
+                            R.string.notification_action_hide_panel
+                        } else {
+                            R.string.notification_action_show_panel
+                        },
+                    ),
+                    serviceIntent(EqualizerService.ACTION_TOGGLE_FLOATING_PANEL, REQUEST_PANEL),
+                )
+            }
+        }
         .addAction(
             0,
             context.getString(R.string.notification_action_stop),
@@ -107,5 +127,6 @@ class EqualizerNotifications(private val context: Context) {
         private const val REQUEST_OPEN = 0
         private const val REQUEST_TOGGLE = 1
         private const val REQUEST_STOP = 2
+        private const val REQUEST_PANEL = 3
     }
 }

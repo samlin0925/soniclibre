@@ -113,4 +113,6 @@ interface SettingsRepository {
     fun setThemeMode(mode: ThemeMode)
 
     fun setDynamicColor(enabled: Boolean)
+
+    fun setFloatingPanelEnabled(enabled: Boolean)
 }

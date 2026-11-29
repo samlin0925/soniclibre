@@ -58,6 +58,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        // The overlay permission may have changed in system settings while we were away.
+        container.overlayPermission.refresh()
         // Opening the app is a user action, so starting the foreground service here is allowed.
         container.serviceLauncher.startIfWanted()
     }
