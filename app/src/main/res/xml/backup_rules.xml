@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup rules for Android 11 and lower. Settings and presets are user data and may be backed up. -->
+<full-backup-content>
+    <include domain="file" path="datastore/" />
+</full-backup-content>
