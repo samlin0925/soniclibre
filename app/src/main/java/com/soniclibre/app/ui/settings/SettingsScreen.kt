@@ -1,0 +1,172 @@
+package com.soniclibre.app.ui.settings
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.soniclibre.app.BuildConfig
+import com.soniclibre.app.R
+import com.soniclibre.app.domain.model.ThemeMode
+import com.soniclibre.app.ui.common.ToggleRow
+import com.soniclibre.app.ui.theme.supportsDynamicColor
+
+@Composable
+fun SettingsScreen(
+    modifier: Modifier = Modifier,
+    viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory),
+) {
+    val settings by viewModel.uiState.collectAsStateWithLifecycle()
+    var showThemeDialog by rememberSaveable { mutableStateOf(false) }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()),
+    ) {
+        SectionHeader(R.string.settings_section_appearance, showDivider = false)
+        SettingsItem(
+            title = stringResource(R.string.settings_theme),
+            summary = stringResource(settings.themeMode.labelRes),
+            onClick = { showThemeDialog = true },
+        )
+        if (supportsDynamicColor) {
+            ToggleRow(
+                title = stringResource(R.string.settings_dynamic_color),
+                supportingText = stringResource(R.string.settings_dynamic_color_summary),
+                checked = settings.dynamicColor,
+                onCheckedChange = viewModel::setDynamicColor,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
+
+        SectionHeader(R.string.settings_section_language)
+        SettingsItem(
+            title = stringResource(R.string.settings_language),
+            summary = stringResource(R.string.settings_not_available_yet),
+            enabled = false,
+        )
+
+        SectionHeader(R.string.settings_section_backup)
+        SettingsItem(
+            title = stringResource(R.string.settings_export_presets),
+            summary = stringResource(R.string.settings_not_available_yet),
+            enabled = false,
+        )
+        SettingsItem(
+            title = stringResource(R.string.settings_import_presets),
+            summary = stringResource(R.string.settings_not_available_yet),
+            enabled = false,
+        )
+
+        SectionHeader(R.string.settings_section_about)
+        SettingsItem(title = stringResource(R.string.settings_version), summary = BuildConfig.VERSION_NAME)
+        SettingsItem(title = stringResource(R.string.settings_license), summary = stringResource(R.string.settings_license_summary))
+        SettingsItem(title = stringResource(R.string.settings_privacy), summary = stringResource(R.string.settings_privacy_summary))
+        SettingsItem(
+            title = stringResource(R.string.settings_third_party),
+            summary = stringResource(R.string.settings_not_available_yet),
+            enabled = false,
+        )
+    }
+
+    if (showThemeDialog) {
+        ThemeDialog(
+            current = settings.themeMode,
+            onSelect = {
+                viewModel.setThemeMode(it)
+                showThemeDialog = false
+            },
+            onDismiss = { showThemeDialog = false },
+        )
+    }
+}
+
+@get:StringRes
+private val ThemeMode.labelRes: Int
+    get() = when (this) {
+        ThemeMode.System -> R.string.theme_system
+        ThemeMode.Light -> R.string.theme_light
+        ThemeMode.Dark -> R.string.theme_dark
+    }
+
+@Composable
+private fun SectionHeader(@StringRes textRes: Int, showDivider: Boolean = true) {
+    if (showDivider) HorizontalDivider(modifier = Modifier.padding(top = 8.dp))
+    Text(
+        stringResource(textRes),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp)
+            .semantics { heading() },
+    )
+}
+
+@Composable
+private fun SettingsItem(
+    title: String,
+    summary: String,
+    onClick: (() -> Unit)? = null,
+    enabled: Boolean = true,
+) {
+    if (onClick != null) {
+        ListItem(onClick = onClick, enabled = enabled, supportingContent = { Text(summary) }) { Text(title) }
+    } else {
+        ListItem(enabled = enabled, supportingContent = { Text(summary) }) { Text(title) }
+    }
+}
+
+@Composable
+private fun ThemeDialog(current: ThemeMode, onSelect: (ThemeMode) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_theme)) },
+        text = {
+            Column(modifier = Modifier.selectableGroup()) {
+                ThemeMode.entries.forEach { mode ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(selected = mode == current, role = Role.RadioButton, onClick = { onSelect(mode) }),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = mode == current, onClick = null)
+                        Text(stringResource(mode.labelRes), modifier = Modifier.padding(start = 16.dp))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
+    )
+}

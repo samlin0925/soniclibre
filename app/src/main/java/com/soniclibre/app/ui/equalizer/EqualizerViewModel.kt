@@ -1,0 +1,118 @@
+package com.soniclibre.app.ui.equalizer
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.soniclibre.app.domain.model.AudioEffectsState
+import com.soniclibre.app.domain.model.EffectStatus
+import com.soniclibre.app.domain.model.Preset
+import com.soniclibre.app.domain.repository.AudioEffectsRepository
+import com.soniclibre.app.domain.repository.PresetRepository
+import com.soniclibre.app.ui.common.containerViewModelFactory
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class EqualizerUiState(
+    val effects: AudioEffectsState,
+    /** Band levels to display, including values still being dragged. */
+    val displayedLevels: List<Int>,
+    val presets: List<Preset>,
+    val selectedPreset: Preset?,
+) {
+    /** Effects can be adjusted only when we have bands and control of the effect. */
+    val canAdjust: Boolean
+        get() = effects.bands.isNotEmpty() &&
+            (effects.status == EffectStatus.Active || effects.status == EffectStatus.Preview)
+}
+
+class EqualizerViewModel(
+    private val effects: AudioEffectsRepository,
+    private val presetRepository: PresetRepository,
+) : ViewModel() {
+
+    // Levels being dragged: shown immediately, written to the effect at most every WRITE_INTERVAL_MS.
+    private val dragOverrides = MutableStateFlow<Map<Int, Int>>(emptyMap())
+
+    val uiState: StateFlow<EqualizerUiState> =
+        combine(effects.state, presetRepository.presets, dragOverrides, ::buildState)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = buildState(effects.state.value, presetRepository.presets.value, emptyMap()),
+            )
+
+    init {
+        viewModelScope.launch {
+            val written = mutableMapOf<Int, Int>()
+            // StateFlow is conflated, so slow collection naturally throttles the writes.
+            dragOverrides.collect { overrides ->
+                overrides.forEach { (band, level) ->
+                    if (written[band] != level) {
+                        effects.setBandLevel(band, level)
+                        written[band] = level
+                    }
+                }
+                written.keys.retainAll(overrides.keys)
+                delay(WRITE_INTERVAL_MS)
+            }
+        }
+    }
+
+    fun setEqualizerEnabled(enabled: Boolean) = effects.setEqualizerEnabled(enabled)
+
+    fun onBandLevelChange(bandIndex: Int, levelMillibel: Int) {
+        dragOverrides.update { it + (bandIndex to levelMillibel) }
+    }
+
+    fun onBandLevelChangeFinished(bandIndex: Int) {
+        val finalLevel = dragOverrides.value[bandIndex] ?: return
+        effects.setBandLevel(bandIndex, finalLevel)
+        dragOverrides.update { it - bandIndex }
+    }
+
+    fun resetBands() {
+        dragOverrides.value = emptyMap()
+        effects.resetBands()
+    }
+
+    fun setBassBoostEnabled(enabled: Boolean) = effects.setBassBoostEnabled(enabled)
+
+    fun setBassBoostStrength(strength: Int) = effects.setBassBoostStrength(strength)
+
+    fun setVirtualizerEnabled(enabled: Boolean) = effects.setVirtualizerEnabled(enabled)
+
+    fun setVirtualizerStrength(strength: Int) = effects.setVirtualizerStrength(strength)
+
+    fun selectPreset(presetId: String) {
+        dragOverrides.value = emptyMap()
+        effects.selectPreset(presetId)
+    }
+
+    /** Saves the current settings as a new custom preset and selects it. [name] must be validated. */
+    fun saveCurrentAsPreset(name: String) {
+        val preset = presetRepository.createCustom(name)
+        effects.selectPreset(preset.id)
+    }
+
+    private fun buildState(
+        effectsState: AudioEffectsState,
+        presets: List<Preset>,
+        overrides: Map<Int, Int>,
+    ) = EqualizerUiState(
+        effects = effectsState,
+        displayedLevels = effectsState.bands.mapIndexed { i, band -> overrides[i] ?: band.levelMillibel },
+        presets = presets,
+        selectedPreset = presets.firstOrNull { it.id == effectsState.selectedPresetId },
+    )
+
+    companion object {
+        private const val WRITE_INTERVAL_MS = 50L
+
+        val Factory = containerViewModelFactory { EqualizerViewModel(it.audioEffectsRepository, it.presetRepository) }
+    }
+}
