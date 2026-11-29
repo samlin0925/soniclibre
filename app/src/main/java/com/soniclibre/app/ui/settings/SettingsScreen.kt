@@ -1,5 +1,9 @@
 package com.soniclibre.app.ui.settings
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,15 +25,19 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.BuildConfig
@@ -49,6 +57,14 @@ fun SettingsScreen(
     var showThemeDialog by rememberSaveable { mutableStateOf(false) }
     var showEngineDialog by rememberSaveable { mutableStateOf(false) }
     var showCompatDialog by rememberSaveable { mutableStateOf(false) }
+    var startFailed by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    // Re-checked whenever the screen resumes, e.g. after returning from system settings.
+    var notificationsEnabled by remember { mutableStateOf(true) }
+    LifecycleResumeEffect(Unit) {
+        notificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
+        onPauseOrDispose { }
+    }
 
     Column(
         modifier = modifier
@@ -72,6 +88,24 @@ fun SettingsScreen(
         }
 
         SectionHeader(R.string.settings_section_audio)
+        ToggleRow(
+            title = stringResource(R.string.settings_background_service),
+            supportingText = if (startFailed) {
+                stringResource(R.string.settings_service_start_failed)
+            } else {
+                stringResource(R.string.settings_background_service_summary)
+            },
+            checked = effects.serviceRunning,
+            onCheckedChange = { startFailed = !viewModel.setServiceRunning(it) },
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+        if (!notificationsEnabled) {
+            SettingsItem(
+                title = stringResource(R.string.settings_notifications_open),
+                summary = stringResource(R.string.settings_notifications_off),
+                onClick = { openNotificationSettings(context) },
+            )
+        }
         ToggleRow(
             title = stringResource(R.string.settings_compat_mode),
             supportingText = stringResource(R.string.settings_compat_mode_summary),
@@ -172,6 +206,16 @@ private val ThemeMode.labelRes: Int
         ThemeMode.Light -> R.string.theme_light
         ThemeMode.Dark -> R.string.theme_dark
     }
+
+private fun openNotificationSettings(context: Context) {
+    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+    try {
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (_: ActivityNotFoundException) {
+        // Some head units and custom ROMs have no such screen; the summary already explains the situation.
+    }
+}
 
 @StringRes
 private fun engineLabelRes(engine: EqEngineType?): Int = when (engine) {

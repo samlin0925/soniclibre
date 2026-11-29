@@ -6,18 +6,21 @@ import com.soniclibre.app.audio.AudioEffectController
 import com.soniclibre.app.data.InMemoryPresetRepository
 import com.soniclibre.app.data.InMemorySettingsRepository
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
+import com.soniclibre.app.domain.repository.AudioSessionBinder
+import com.soniclibre.app.domain.repository.EffectEngineLifecycle
 import com.soniclibre.app.domain.repository.PlayerRepository
 import com.soniclibre.app.domain.repository.PresetRepository
 import com.soniclibre.app.domain.repository.SettingsRepository
+import com.soniclibre.app.service.EqualizerServiceLauncher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 
 /**
  * Manual dependency-injection container, created once by [com.soniclibre.app.SonicLibreApplication].
- * The audio effect engine is app-scoped (never tied to an Activity). The player implementation
- * and debug-only tools depend on the build type (see `VariantRepositories.kt` in the debug and
- * release source sets).
+ * The audio effect engine is app-scoped (never tied to an Activity); its effects are owned by
+ * [com.soniclibre.app.service.EqualizerService]. The player implementation depends on the build
+ * type (see `VariantRepositories.kt` in the debug and release source sets).
  */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
@@ -27,9 +30,8 @@ class AppContainer(context: Context) {
     val settingsRepository: SettingsRepository = InMemorySettingsRepository()
     val presetRepository: PresetRepository = InMemoryPresetRepository()
     val audioEffectsRepository: AudioEffectsRepository = audioEffectController
+    val audioSessionBinder: AudioSessionBinder = audioEffectController
+    val effectEngineLifecycle: EffectEngineLifecycle = audioEffectController
+    val serviceLauncher = EqualizerServiceLauncher(appContext)
     val playerRepository: PlayerRepository = createPlayerRepository(appContext, appScope, audioEffectController)
-
-    init {
-        installDebugTools(appContext, audioEffectController)
-    }
 }

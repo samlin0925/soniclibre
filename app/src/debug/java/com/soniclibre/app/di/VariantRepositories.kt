@@ -1,7 +1,6 @@
 package com.soniclibre.app.di
 
 import android.content.Context
-import com.soniclibre.app.audio.AudioSessionBroadcastReceiver
 import com.soniclibre.app.debug.TestSignalPlayerRepository
 import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.PlayerRepository
@@ -14,10 +13,3 @@ internal fun createPlayerRepository(
     scope: CoroutineScope,
     sessionBinder: AudioSessionBinder,
 ): PlayerRepository = TestSignalPlayerRepository(context, scope, sessionBinder)
-
-// Debug build: listen for player session broadcasts while the app process is alive, so several
-// sessions from real streaming apps (or `adb shell am broadcast`) can be tested before the
-// foreground service exists. In release builds the receiver is registered by the service (phase 5).
-internal fun installDebugTools(context: Context, sessionBinder: AudioSessionBinder) {
-    AudioSessionBroadcastReceiver(sessionBinder).register(context)
-}

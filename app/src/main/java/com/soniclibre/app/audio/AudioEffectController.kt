@@ -28,6 +28,7 @@ import com.soniclibre.app.domain.model.aggregateSessionStatus
 import com.soniclibre.app.domain.model.selectEqEngine
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.AudioSessionBinder
+import com.soniclibre.app.domain.repository.EffectEngineLifecycle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -55,7 +56,9 @@ import java.util.concurrent.Executors
  * - Every AudioEffect call runs on a single dedicated thread, so there are no races between UI
  *   changes, session changes and control callbacks.
  *
- * Created once in the app container (not tied to an Activity). Session sources call
+ * Created once in the app container (not tied to an Activity). Effects exist only while the
+ * owner (the foreground service) keeps the controller active via [activate] / [deactivate];
+ * settings can be changed at any time and are applied on activation. Session sources call
  * [attachSession] / [detachSession].
  *
  * @param appLabel resolves a package name to a user-visible app name, or null if unknown.
@@ -63,7 +66,7 @@ import java.util.concurrent.Executors
 class AudioEffectController(
     context: Context,
     private val appLabel: (packageName: String) -> String?,
-) : AudioEffectsRepository, AudioSessionBinder {
+) : AudioEffectsRepository, AudioSessionBinder, EffectEngineLifecycle {
 
     private val audioManager = context.getSystemService(AudioManager::class.java)
     private val effectThread = Executors.newSingleThreadExecutor { r -> Thread(r, "SonicLibre-Effects") }
@@ -96,8 +99,11 @@ class AudioEffectController(
     /** Effects per attached session, in the same (opening) order as [registry]. */
     private val sessions = LinkedHashMap<Int, SessionEffects>()
 
-    /** Effects on the global output mix; non-null only while compatibility mode is on. */
+    /** Effects on the global output mix; non-null only while active in compatibility mode. */
     private var globalMix: SessionEffects? = null
+
+    /** True while the owner (foreground service) runs; no effects exist otherwise. */
+    private var active = false
 
     /** The effects attached to one audio session. */
     private class SessionEffects(val sessionId: Int, val packageName: String?, val appLabel: String?) {
@@ -123,10 +129,45 @@ class AudioEffectController(
         }
     }
 
+    // ---- EffectEngineLifecycle ----
+
+    override fun activate() {
+        scope.launch {
+            if (active) return@launch
+            active = true
+            logDebug("Activated")
+            if (settings.compatibilityMode) {
+                globalMix = SessionEffects(GLOBAL_MIX_SESSION, packageName = null, appLabel = null)
+            }
+            effectTargets().forEach { target ->
+                createEffects(target)
+                applyAll(target)
+            }
+            publish()
+        }
+    }
+
+    override fun deactivate() {
+        scope.launch {
+            if (!active) return@launch
+            effectTargets().forEach(::releaseEffects)
+            globalMix = null
+            sessions.clear()
+            registry.clear()
+            active = false
+            logDebug("Deactivated; all effects released")
+            publish()
+        }
+    }
+
     // ---- AudioSessionBinder ----
 
     override fun attachSession(audioSessionId: Int, packageName: String?) {
         scope.launch {
+            if (!active) {
+                logDebug("Ignoring session $audioSessionId: not running")
+                return@launch
+            }
             when (val result = registry.open(audioSessionId, packageName)) {
                 SessionRegistry.OpenResult.Invalid -> logWarn("Ignoring invalid audio session $audioSessionId")
                 SessionRegistry.OpenResult.AlreadyOpen -> return@launch
@@ -217,7 +258,7 @@ class AudioEffectController(
             effectTargets().forEach(::releaseEffects)
             globalMix = null
             settings = settings.copy(compatibilityMode = enabled)
-            if (enabled) globalMix = SessionEffects(GLOBAL_MIX_SESSION, packageName = null, appLabel = null)
+            if (enabled && active) globalMix = SessionEffects(GLOBAL_MIX_SESSION, packageName = null, appLabel = null)
             logDebug("Compatibility mode ${if (enabled) "on" else "off"}")
             effectTargets().forEach { target ->
                 createEffects(target)
@@ -455,10 +496,11 @@ class AudioEffectController(
         }
         val targets = effectTargets()
         val attached = targets.isNotEmpty()
-        val globalStatus = if (compatibility) globalMix?.status ?: SessionStatus.Error else null
+        val globalStatus = if (compatibility && active) globalMix?.status ?: SessionStatus.Error else null
         val status = when {
             !anyEqListed -> EffectStatus.Unsupported
             caps == null -> EffectStatus.Error
+            !active -> EffectStatus.Stopped
             globalStatus != null -> aggregateSessionStatus(listOf(globalStatus)) ?: EffectStatus.Error
             else -> aggregateSessionStatus(connected.map { it.status }) ?: EffectStatus.NotConnected
         }
@@ -494,6 +536,7 @@ class AudioEffectController(
             sessions = connected,
             compatibilityMode = compatibility,
             globalStatus = globalStatus,
+            serviceRunning = active,
         )
     }
 

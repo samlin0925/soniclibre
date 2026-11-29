@@ -1,0 +1,21 @@
+# SonicLibre 隱私說明
+
+SonicLibre 不收集、不儲存、也不傳送任何個人資料。App 沒有網路權限（`INTERNET`），所有功能都在裝置上離線運作，沒有任何分析、追蹤或崩潰回報 SDK，也不需要帳號。
+
+## 權限與用途
+| 權限 | 用途 |
+|---|---|
+| `MODIFY_AUDIO_SETTINGS` | 建立並控制等化器、Bass Boost、Virtualizer 等音效。 |
+| `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_SPECIAL_USE` | 以前景服務在背景持續運作，讓你在其他 App 聽音樂時等化器仍然生效。服務執行期間會顯示常駐通知。 |
+| `POST_NOTIFICATIONS`（Android 13 以上） | 顯示常駐通知與快速控制（開關等化器、停止）。可以拒絕；拒絕後等化器仍可運作，只是看不到通知控制。 |
+
+## 套件可見性（`<queries>`）
+SonicLibre 宣告可查詢「有桌面圖示的 App」，只用於把播放器的套件名稱（例如 `com.spotify.music`）顯示成 App 名稱（例如「Spotify」）。不會讀取、儲存或傳送已安裝 App 的清單。
+
+## 音訊
+- 播放器開始播放時會廣播自己的音訊 session ID 與套件名稱，SonicLibre 只讀取這兩項資訊，用來套用音效及顯示「已套用到哪個 App」。
+- SonicLibre 不讀取、不錄製、不分析、也不上傳任何音訊內容。
+- 不使用 `NotificationListenerService`、`AccessibilityService` 或 `DUMP` 權限偵測播放狀態。
+
+## 資料保存
+設定與自訂預設只存放在裝置上。Android 的自動備份可能會備份這些設定（由系統與你的 Google 帳號設定決定，SonicLibre 本身不上傳任何資料）。

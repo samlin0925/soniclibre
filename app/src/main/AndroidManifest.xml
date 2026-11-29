@@ -7,6 +7,15 @@
     <!-- Required to create and control Equalizer / BassBoost / Virtualizer. -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
+    <!-- The equalizer runs as a foreground service so effects keep working, and player session
+         broadcasts keep arriving, while the user is in other apps. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Android 13+: the ongoing notification with quick controls. Optional; the service works
+         without it. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- Android 11+ package visibility: lets SonicLibre show the name of the app whose audio
          session is connected (e.g. "Spotify" instead of its package name). Limited to apps with
          a launcher icon; no package list is read, stored or sent anywhere. -->
@@ -37,6 +46,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".service.EqualizerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="System-wide audio equalizer: keeps audio effects attached to the audio sessions of other apps (music, podcasts, video) while the user listens in those apps." />
+        </service>
     </application>
 
 </manifest>

@@ -2,6 +2,9 @@ package com.soniclibre.app.domain.model
 
 /** Overall connection / health status of the audio effects across all attached sessions. */
 enum class EffectStatus {
+    /** The background service is not running, so no effects exist (settings can still be edited). */
+    Stopped,
+
     /** No audio session is attached (for example, nothing is playing). */
     NotConnected,
 
@@ -64,12 +67,14 @@ data class AudioEffectsState(
     /** App sessions reported by players, oldest first ([SessionStatus.Bypassed] in compatibility mode). */
     val sessions: List<ConnectedSession>,
     val compatibilityMode: Boolean,
-    /** Status of the global output mix effects; null when compatibility mode is off. */
+    /** Status of the global output mix effects; null when compatibility mode is off or stopped. */
     val globalStatus: SessionStatus?,
+    /** True while the background service owns the effects. */
+    val serviceRunning: Boolean,
 ) {
     companion object {
         val Disconnected = AudioEffectsState(
-            status = EffectStatus.NotConnected,
+            status = EffectStatus.Stopped,
             equalizerEnabled = false,
             bands = emptyList(),
             minLevelMillibel = 0,
@@ -89,6 +94,7 @@ data class AudioEffectsState(
             sessions = emptyList(),
             compatibilityMode = false,
             globalStatus = null,
+            serviceRunning = false,
         )
     }
 }

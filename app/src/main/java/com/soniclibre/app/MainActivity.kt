@@ -1,24 +1,37 @@
 package com.soniclibre.app
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.ui.SonicLibreApp
 import com.soniclibre.app.ui.theme.SonicLibreTheme
 
 class MainActivity : ComponentActivity() {
+
+    private val container get() = (application as SonicLibreApplication).container
+
+    // The result does not matter: the service works either way, and Settings explains what is
+    // missing when notifications are off.
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val settingsRepository = (application as SonicLibreApplication).container.settingsRepository
+        val settingsRepository = container.settingsRepository
+        if (savedInstanceState == null) requestNotificationPermissionIfNeeded()
 
         setContent {
             val settings by settingsRepository.settings.collectAsStateWithLifecycle()
@@ -40,6 +53,20 @@ class MainActivity : ComponentActivity() {
             SonicLibreTheme(darkTheme = darkTheme, dynamicColor = settings.dynamicColor) {
                 SonicLibreApp()
             }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Opening the app is a user action, so starting the foreground service here is allowed.
+        container.serviceLauncher.startIfWanted()
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(permission)
         }
     }
 

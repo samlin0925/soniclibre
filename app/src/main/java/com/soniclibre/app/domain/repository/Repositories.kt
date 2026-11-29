@@ -60,6 +60,16 @@ interface AudioSessionBinder {
     fun detachSession(audioSessionId: Int)
 }
 
+/**
+ * Effects exist only while their owner (the foreground service) is running. The owner activates
+ * the engine when it starts and deactivates it when it stops, which releases every effect.
+ */
+interface EffectEngineLifecycle {
+    fun activate()
+
+    fun deactivate()
+}
+
 interface PresetRepository {
     /** Built-in presets first, then custom presets in creation order. */
     val presets: StateFlow<List<Preset>>

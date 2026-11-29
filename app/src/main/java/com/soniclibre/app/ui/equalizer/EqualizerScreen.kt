@@ -81,7 +81,7 @@ fun EqualizerScreen(
     ) {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
 
-        EffectStatusBanner(effects.status, effects.compatibilityMode)
+        EffectStatusBanner(effects.status, effects.compatibilityMode, onStart = viewModel::startService)
 
         ConnectionSummary(effects.sessions, effects.compatibilityMode)
 
@@ -183,9 +183,18 @@ fun EqualizerScreen(
 }
 
 @Composable
-private fun EffectStatusBanner(status: EffectStatus, compatibilityMode: Boolean) {
+private fun EffectStatusBanner(status: EffectStatus, compatibilityMode: Boolean, onStart: () -> Unit) {
+    if (status == EffectStatus.Stopped) {
+        StatusBanner(
+            message = stringResource(R.string.status_stopped),
+            tone = BannerTone.Info,
+            actionLabel = stringResource(R.string.action_start),
+            onAction = onStart,
+        )
+        return
+    }
     val (messageRes, tone) = when (status) {
-        EffectStatus.Active -> return
+        EffectStatus.Active, EffectStatus.Stopped -> return
         EffectStatus.NotConnected -> R.string.status_not_connected to BannerTone.Info
         EffectStatus.Unsupported -> R.string.status_unsupported to BannerTone.Error
         EffectStatus.NoControl ->

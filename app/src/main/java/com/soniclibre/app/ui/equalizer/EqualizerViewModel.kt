@@ -7,6 +7,7 @@ import com.soniclibre.app.domain.model.EffectStatus
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.PresetRepository
+import com.soniclibre.app.service.EqualizerServiceLauncher
 import com.soniclibre.app.ui.common.containerViewModelFactory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +39,7 @@ data class EqualizerUiState(
 class EqualizerViewModel(
     private val effects: AudioEffectsRepository,
     private val presetRepository: PresetRepository,
+    private val serviceLauncher: EqualizerServiceLauncher,
 ) : ViewModel() {
 
     // Levels being dragged: shown immediately, written to the effect at most every WRITE_INTERVAL_MS.
@@ -69,6 +71,10 @@ class EqualizerViewModel(
     }
 
     fun setEqualizerEnabled(enabled: Boolean) = effects.setEqualizerEnabled(enabled)
+
+    fun startService() {
+        serviceLauncher.start()
+    }
 
     fun onBandLevelChange(bandIndex: Int, levelMillibel: Int) {
         dragOverrides.update { it + (bandIndex to levelMillibel) }
@@ -128,6 +134,8 @@ class EqualizerViewModel(
     companion object {
         private const val WRITE_INTERVAL_MS = 50L
 
-        val Factory = containerViewModelFactory { EqualizerViewModel(it.audioEffectsRepository, it.presetRepository) }
+        val Factory = containerViewModelFactory {
+            EqualizerViewModel(it.audioEffectsRepository, it.presetRepository, it.serviceLauncher)
+        }
     }
 }

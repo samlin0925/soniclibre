@@ -22,6 +22,8 @@
     <string name="action_delete">Delete</string>
 
     <!-- Effect status -->
+    <string name="status_stopped">SonicLibre is stopped. Your settings are kept and applied when it runs again.</string>
+    <string name="action_start">Start</string>
     <string name="status_not_connected">Not connected to audio. Your settings will be applied when music plays in another app.</string>
     <string name="status_unsupported">This device does not provide an equalizer.</string>
     <string name="status_no_control">Another app is controlling audio effects. SonicLibre will reapply your settings when control returns.</string>
@@ -116,6 +118,11 @@
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_section_language">Language</string>
     <string name="settings_section_audio">Audio</string>
+    <string name="settings_background_service">Run in background</string>
+    <string name="settings_background_service_summary">Keeps the equalizer working while you use other apps</string>
+    <string name="settings_service_start_failed">Android did not allow SonicLibre to start. Open SonicLibre and try again.</string>
+    <string name="settings_notifications_off">Notifications are off, so the quick controls in the notification shade are not shown. The equalizer still works.</string>
+    <string name="settings_notifications_open">Notification settings</string>
     <string name="settings_compat_mode">Compatibility mode</string>
     <string name="settings_compat_mode_summary">Apply the equalizer to all audio, for apps that do not connect to SonicLibre</string>
     <string name="compat_dialog_title">Turn on compatibility mode?</string>
@@ -139,6 +146,15 @@
     <string name="settings_privacy">Privacy</string>
     <string name="settings_privacy_summary">SonicLibre does not collect or send any data. It has no internet access.</string>
     <string name="settings_third_party">Third-party licenses</string>
+
+    <!-- Service notification -->
+    <string name="notification_channel_name">Equalizer status</string>
+    <string name="notification_channel_description">Shows that SonicLibre is running, with quick controls</string>
+    <string name="notification_eq_off">Equalizer off</string>
+    <string name="notification_waiting">Waiting for music from a supported app</string>
+    <string name="notification_action_eq_on">Turn on</string>
+    <string name="notification_action_eq_off">Turn off</string>
+    <string name="notification_action_stop">Stop</string>
 
     <!-- Developer tools (debug builds only, not translated) -->
     <string name="dev_section" translatable="false">Developer tools</string>
