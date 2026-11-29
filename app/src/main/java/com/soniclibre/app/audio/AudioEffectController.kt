@@ -284,7 +284,9 @@ class AudioEffectController(
         it.virtualizer?.setStrength(settings.virtualizerStrength.toShort())
     }
 
-    override fun selectPreset(presetId: String) = update({ withPresetSelected(presetId) }) { }
+    override fun selectPreset(presetId: String) = update({ withPresetSelected(presetId, capabilities) }) {
+        it.eq?.applyAll(settings)
+    }
 
     // ---- Internals (effect thread) ----
 

@@ -113,8 +113,53 @@ class EffectSettingsTest {
 
     @Test
     fun withPresetSelected_clearsModified() {
-        val s = EffectSettings().fittedTo(caps).withBandLevel(0, 300, caps).withPresetSelected(BuiltInPreset.Jazz.id)
+        val s = EffectSettings().fittedTo(caps)
+            .withBandLevel(0, 300, caps)
+            .withPresetSelected(BuiltInPreset.Jazz.id, caps)
         assertEquals(BuiltInPreset.Jazz.id, s.selectedPresetId)
         assertFalse(s.isModified)
+    }
+
+    @Test
+    fun withPresetSelected_builtIn_appliesCurveOnTenBands() {
+        val s = EffectSettings().fittedTo(dp10).withPresetSelected(BuiltInPreset.BassBoost.id, dp10)
+        assertEquals(listOf(600, 500, 400, 200, 0, 0, 0, 0, 0, 0), s.bandLevels)
+        assertEquals(dp10.centerFrequenciesHz, s.bandFrequenciesHz)
+    }
+
+    @Test
+    fun withPresetSelected_builtIn_remapsToDeviceBands() {
+        // Device bands 60 / 230 / 910 / 3600 / 14000 Hz, interpolated on the log axis.
+        val s = EffectSettings().fittedTo(caps).withPresetSelected(BuiltInPreset.TrebleBoost.id, caps)
+        assertEquals(caps.centerFrequenciesHz, s.bandFrequenciesHz)
+        assertEquals(0, s.bandLevels[0])
+        assertEquals(0, s.bandLevels[1])
+        assertTrue(s.bandLevels[3] in 300..400)
+        assertTrue(s.bandLevels[4] in 500..600)
+    }
+
+    @Test
+    fun withPresetSelected_keepsPreamp() {
+        val s = EffectSettings().fittedTo(dp10).withPreamp(-300, dp10).withPresetSelected(BuiltInPreset.Rock.id, dp10)
+        assertEquals(-300, s.preampMillibel)
+    }
+
+    @Test
+    fun withPresetSelected_custom_keepsCurve() {
+        val tuned = EffectSettings().fittedTo(dp10).withBandLevel(2, 300, dp10)
+        val s = tuned.withPresetSelected("custom.1", dp10)
+        assertEquals(tuned.bandLevels, s.bandLevels)
+        assertEquals("custom.1", s.selectedPresetId)
+    }
+
+    @Test
+    fun builtInCurves_coverEveryPresetWithinSixDecibels() {
+        BuiltInPreset.entries.forEach { preset ->
+            val levels = BuiltInPresetCurves.levelsMillibel(preset)
+            assertEquals(BuiltInPresetCurves.FREQUENCIES_HZ.size, levels.size)
+            assertTrue(levels.all { it in -1_200..600 })
+        }
+        assertEquals(BuiltInPreset.Normal, builtInPresetFor(BuiltInPreset.Normal.id))
+        assertEquals(null, builtInPresetFor("custom.1"))
     }
 }

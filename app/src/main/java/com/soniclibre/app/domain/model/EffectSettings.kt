@@ -78,8 +78,20 @@ data class EffectSettings(
 
     fun withVirtualizerStrength(strength: Int): EffectSettings = copy(virtualizerStrength = clampStrength(strength))
 
-    // Preset curves are applied in phase 7; for now selection updates the label only.
-    fun withPresetSelected(presetId: String): EffectSettings = copy(selectedPresetId = presetId, isModified = false)
+    /**
+     * Selects a preset. Built-in presets replace the band curve with theirs, remapped and clamped
+     * to [capabilities]; the preamp is kept. Custom presets only update the label until their
+     * curves are stored (phase 7).
+     */
+    fun withPresetSelected(presetId: String, capabilities: EqualizerCapabilities?): EffectSettings {
+        val selected = copy(selectedPresetId = presetId, isModified = false)
+        val builtIn = builtInPresetFor(presetId) ?: return selected
+        val curve = selected.copy(
+            bandFrequenciesHz = BuiltInPresetCurves.FREQUENCIES_HZ,
+            bandLevels = BuiltInPresetCurves.levelsMillibel(builtIn),
+        )
+        return if (capabilities != null) curve.fittedTo(capabilities) else curve
+    }
 
     private fun clampStrength(strength: Int) = strength.coerceIn(0, StrengthEffectState.MAX_STRENGTH)
 }

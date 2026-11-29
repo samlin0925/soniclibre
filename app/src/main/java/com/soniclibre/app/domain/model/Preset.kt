@@ -1,6 +1,6 @@
 package com.soniclibre.app.domain.model
 
-/** Built-in presets. Display names come from string resources; curves are defined in phase 6. */
+/** Built-in presets. Display names come from string resources; curves are in [BuiltInPresetCurves]. */
 enum class BuiltInPreset(val id: String) {
     Flat("builtin.flat"),
     Normal("builtin.normal"),
