@@ -66,11 +66,14 @@ fun SettingsScreen(
     var overlayUnavailable by rememberSaveable { mutableStateOf(false) }
     val overlayGranted by viewModel.overlayPermissionGranted.collectAsStateWithLifecycle()
     val servicePreferences by viewModel.servicePreferences.collectAsStateWithLifecycle()
+    var showBackgroundGuide by rememberSaveable { mutableStateOf(false) }
+    var ignoringBatteryOptimizations by remember { mutableStateOf(true) }
     val context = LocalContext.current
     // Re-checked whenever the screen resumes, e.g. after returning from system settings.
     var notificationsEnabled by remember { mutableStateOf(true) }
     LifecycleResumeEffect(Unit) {
         notificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
+        ignoringBatteryOptimizations = viewModel.isIgnoringBatteryOptimizations()
         viewModel.refreshOverlayPermission()
         onPauseOrDispose { }
     }
@@ -114,6 +117,17 @@ fun SettingsScreen(
             checked = servicePreferences.startOnBoot,
             onCheckedChange = viewModel::setStartOnBoot,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+        SettingsItem(
+            title = stringResource(R.string.settings_background_guide),
+            summary = stringResource(
+                if (ignoringBatteryOptimizations) {
+                    R.string.settings_background_guide_ok
+                } else {
+                    R.string.settings_background_guide_optimized
+                },
+            ),
+            onClick = { showBackgroundGuide = true },
         )
         ToggleRow(
             title = stringResource(R.string.settings_floating_panel),
@@ -197,6 +211,16 @@ fun SettingsScreen(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
+    }
+
+    if (showBackgroundGuide) {
+        BackgroundGuideDialog(
+            batteryOptimized = !ignoringBatteryOptimizations,
+            hasVendorAutostart = viewModel.hasVendorAutostart,
+            onOpenBattery = viewModel::openBatteryOptimizationSettings,
+            onOpenAutostart = viewModel::openAutostartSettings,
+            onDismiss = { showBackgroundGuide = false },
+        )
     }
 
     if (showListeningTest) {

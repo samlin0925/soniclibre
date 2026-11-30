@@ -13,6 +13,7 @@ import com.soniclibre.app.domain.repository.ServicePreferencesStore
 import com.soniclibre.app.domain.repository.SettingsRepository
 import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
+import com.soniclibre.app.service.PowerSettings
 import com.soniclibre.app.ui.common.containerViewModelFactory
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,7 @@ class SettingsViewModel(
     private val serviceLauncher: EqualizerServiceLauncher,
     private val overlayPermission: OverlayPermission,
     servicePreferencesStore: ServicePreferencesStore,
+    private val powerSettings: PowerSettings,
 ) : ViewModel() {
     val uiState: StateFlow<AppSettings> = settings.settings
 
@@ -46,6 +48,16 @@ class SettingsViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ServicePreferences())
 
     fun setStartOnBoot(start: Boolean) = serviceLauncher.setStartOnBoot(start)
+
+    /** Re-read when Settings resumes; Android has no callback for this. */
+    fun isIgnoringBatteryOptimizations(): Boolean = powerSettings.isIgnoringBatteryOptimizations()
+
+    val hasVendorAutostart: Boolean get() = powerSettings.hasVendorAutostart
+
+    /** Both return false when the device has no such screen. */
+    fun openBatteryOptimizationSettings(): Boolean = powerSettings.openBatteryOptimizationSettings()
+
+    fun openAutostartSettings(): Boolean = powerSettings.openAutostartSettings()
 
     fun refreshOverlayPermission() = overlayPermission.refresh()
 
@@ -75,6 +87,7 @@ class SettingsViewModel(
                 it.serviceLauncher,
                 it.overlayPermission,
                 it.servicePreferences,
+                it.powerSettings,
             )
         }
     }

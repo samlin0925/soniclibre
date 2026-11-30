@@ -17,6 +17,7 @@ import com.soniclibre.app.domain.repository.ServicePreferencesStore
 import com.soniclibre.app.domain.repository.SettingsRepository
 import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
+import com.soniclibre.app.service.PowerSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -45,5 +46,6 @@ class AppContainer(context: Context) {
     val servicePreferences: ServicePreferencesStore = DataStoreServicePreferencesStore(appContext)
     val serviceLauncher = EqualizerServiceLauncher(appContext, servicePreferences, appScope)
     val overlayPermission = OverlayPermission(appContext)
+    val powerSettings = PowerSettings(appContext)
     val playerRepository: PlayerRepository = createPlayerRepository(appContext, appScope, audioEffectController)
 }
