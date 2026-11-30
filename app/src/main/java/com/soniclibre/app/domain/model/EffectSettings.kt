@@ -92,5 +92,23 @@ data class EffectSettings(
         return if (capabilities != null) curve.fittedTo(capabilities) else curve
     }
 
+    /**
+     * Applies a custom preset: its curve (remapped and clamped to [capabilities]) and its preamp.
+     * Unlike built-in presets, a custom preset brings its own preamp.
+     */
+    fun withCustomPresetSelected(preset: Preset.Custom, capabilities: EqualizerCapabilities?): EffectSettings {
+        val curve = copy(
+            bandFrequenciesHz = preset.curve.frequenciesHz,
+            bandLevels = preset.curve.levelsMillibel,
+            preampMillibel = preset.curve.preampMillibel,
+            selectedPresetId = preset.id,
+            isModified = false,
+        )
+        return if (capabilities != null) curve.fittedTo(capabilities) else curve
+    }
+
+    /** The current curve and preamp, to save as a custom preset. */
+    fun toPresetCurve(): PresetCurve = PresetCurve(bandFrequenciesHz, bandLevels, preampMillibel)
+
     private fun clampStrength(strength: Int) = strength.coerceIn(0, StrengthEffectState.MAX_STRENGTH)
 }

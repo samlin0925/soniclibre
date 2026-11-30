@@ -52,7 +52,12 @@ class EqualizerService : Service() {
         container.effectEngineLifecycle.activate()
         unregisterReceiver = AudioSessionBroadcastReceiver(container.audioSessionBinder).register(this)
 
-        floatingPanel = FloatingPanel(this, onDismissRequest = ::dismissFloatingPanel)
+        floatingPanel = FloatingPanel(
+            service = this,
+            onDismissRequest = ::dismissFloatingPanel,
+            savedPosition = { container.settingsRepository.settings.value.floatingButtonPosition },
+            onPositionChanged = container.settingsRepository::setFloatingButtonPosition,
+        )
 
         scope.launch {
             combine(container.audioEffectsRepository.state, overlayAvailable()) { state, overlay ->

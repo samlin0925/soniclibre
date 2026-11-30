@@ -6,8 +6,9 @@ import com.soniclibre.app.audio.AppLabelResolver
 import com.soniclibre.app.audio.AudioEffectController
 import com.soniclibre.app.data.DataStoreAudioPreferencesStore
 import com.soniclibre.app.data.DataStoreServicePreferencesStore
-import com.soniclibre.app.data.InMemoryPresetRepository
-import com.soniclibre.app.data.InMemorySettingsRepository
+import com.soniclibre.app.data.DataStoreEffectSettingsStore
+import com.soniclibre.app.data.DataStorePresetRepository
+import com.soniclibre.app.data.DataStoreSettingsRepository
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.EffectEngineLifecycle
@@ -35,11 +36,12 @@ class AppContainer(context: Context) {
         context = appContext,
         appLabel = AppLabelResolver(appContext),
         preferences = DataStoreAudioPreferencesStore(appContext),
+        settingsStore = DataStoreEffectSettingsStore(appContext),
         deviceFingerprint = Build.FINGERPRINT,
     )
 
-    val settingsRepository: SettingsRepository = InMemorySettingsRepository()
-    val presetRepository: PresetRepository = InMemoryPresetRepository()
+    val settingsRepository: SettingsRepository = DataStoreSettingsRepository(appContext, appScope)
+    val presetRepository: PresetRepository = DataStorePresetRepository(appContext, appScope)
     val audioEffectsRepository: AudioEffectsRepository = audioEffectController
     val audioSessionBinder: AudioSessionBinder = audioEffectController
     val effectEngineLifecycle: EffectEngineLifecycle = audioEffectController

@@ -115,6 +115,7 @@ fun PresetsScreen(
                     selected = preset.id == state.selectedPresetId,
                     onClick = { viewModel.select(preset.id) },
                     onRename = { renameTargetId = preset.id },
+                    onUpdate = { viewModel.updateWithCurrent(preset.id) },
                     onDelete = {
                         val deleted = viewModel.delete(preset.id) ?: return@PresetRow
                         scope.launch {
@@ -178,6 +179,7 @@ private fun PresetRow(
     selected: Boolean,
     onClick: () -> Unit,
     onRename: (() -> Unit)? = null,
+    onUpdate: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null,
 ) {
     ListItem(
@@ -195,8 +197,8 @@ private fun PresetRow(
                 }
             }
         },
-        trailingContent = if (onRename != null && onDelete != null) {
-            { PresetMenu(presetName = name, onRename = onRename, onDelete = onDelete) }
+        trailingContent = if (onRename != null && onUpdate != null && onDelete != null) {
+            { PresetMenu(presetName = name, onRename = onRename, onUpdate = onUpdate, onDelete = onDelete) }
         } else {
             null
         },
@@ -206,7 +208,7 @@ private fun PresetRow(
 }
 
 @Composable
-private fun PresetMenu(presetName: String, onRename: () -> Unit, onDelete: () -> Unit) {
+private fun PresetMenu(presetName: String, onRename: () -> Unit, onUpdate: () -> Unit, onDelete: () -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
@@ -218,6 +220,13 @@ private fun PresetMenu(presetName: String, onRename: () -> Unit, onDelete: () ->
                 onClick = {
                     expanded = false
                     onRename()
+                },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.preset_update_current)) },
+                onClick = {
+                    expanded = false
+                    onUpdate()
                 },
             )
             DropdownMenuItem(

@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.soniclibre.app.domain.model.FloatingButtonPosition
 import kotlin.math.roundToInt
 
 /**
@@ -42,6 +43,9 @@ import kotlin.math.roundToInt
 internal class FloatingPanel(
     private val service: Service,
     private val onDismissRequest: () -> Unit,
+    /** Where the user last left the button (saved across restarts); null for the default spot. */
+    private val savedPosition: () -> FloatingButtonPosition?,
+    private val onPositionChanged: (FloatingButtonPosition) -> Unit,
 ) {
 
     private val windowManager = service.getSystemService(WindowManager::class.java)
@@ -225,9 +229,13 @@ internal class FloatingPanel(
         val view = root ?: return
         val screen = screenBounds()
         val x = buttonX ?: 0
-        buttonX = if (x + view.width / 2 < screen.width() / 2) 0 else screen.width() - view.width
+        val onRight = x + view.width / 2 >= screen.width() / 2
+        buttonX = if (onRight) screen.width() - view.width else 0
         clampButton()
         update(collapsedParams())
+        // Same measure as on restore (top edge / screen height), so the button returns where it was.
+        val height = screen.height().coerceAtLeast(1)
+        onPositionChanged(FloatingButtonPosition(onRight, (buttonY.toFloat() / height).coerceIn(0f, 1f)))
     }
 
     private fun clampButton() {
@@ -249,10 +257,15 @@ internal class FloatingPanel(
     ).apply {
         gravity = Gravity.TOP or Gravity.START
         val screen = screenBounds()
-        // First show: right edge, a third of the way down.
-        x = buttonX ?: screen.width()
-        y = if (buttonX == null) screen.height() / 3 else buttonY
-        if (buttonX == null) buttonY = y
+        if (buttonX == null) {
+            // First show in this service: the saved spot, or the right edge a third of the way down.
+            // clampButton() pulls it fully on screen once its size is known.
+            val saved = savedPosition()
+            buttonX = if (saved?.onRight == false) 0 else screen.width()
+            buttonY = ((saved?.yFraction ?: DEFAULT_Y_FRACTION) * screen.height()).roundToInt()
+        }
+        x = buttonX ?: 0
+        y = buttonY
     }
 
     private fun expandedParams() = baseParams(
@@ -280,6 +293,8 @@ internal class FloatingPanel(
     private companion object {
         /** Gap between the dismiss target box and the bottom inset. */
         const val DISMISS_MARGIN_DP = 24
+
+        const val DEFAULT_Y_FRACTION = 1f / 3
     }
 
     /** Collapses the panel on back or on a touch outside it. */

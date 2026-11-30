@@ -39,6 +39,13 @@ data class StrengthEffectState(
     }
 }
 
+/** The curve and preamp shown now, to save as a custom preset. */
+fun AudioEffectsState.toPresetCurve(): PresetCurve = PresetCurve(
+    frequenciesHz = bands.map { it.centerFrequencyHz },
+    levelsMillibel = bands.map { it.levelMillibel },
+    preampMillibel = preampMillibel,
+)
+
 data class AudioEffectsState(
     val status: EffectStatus,
     val equalizerEnabled: Boolean,

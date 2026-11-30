@@ -28,6 +28,7 @@ import com.soniclibre.app.domain.model.GlobalApiCheck
 import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.GlobalVerdict
 import com.soniclibre.app.domain.model.ListeningTest
+import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.SessionRegistry
 import com.soniclibre.app.domain.model.SessionStatus
 import com.soniclibre.app.domain.model.StrengthEffectState
@@ -38,11 +39,14 @@ import com.soniclibre.app.domain.model.heardOn
 import com.soniclibre.app.domain.model.selectEqEngine
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.AudioPreferencesStore
+import com.soniclibre.app.domain.repository.EffectSettingsStore
 import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.EffectEngineLifecycle
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -78,7 +82,8 @@ import java.util.concurrent.Executors
  * [attachSession] / [detachSession].
  *
  * The connection mode and the listening test answer are kept in [preferences]; the answer only
- * counts for the build it was given on ([deviceFingerprint]).
+ * counts for the build it was given on ([deviceFingerprint]). The EQ settings are kept in
+ * [settingsStore]: restored before anything else and saved shortly after every change.
  *
  * @param appLabel resolves a package name to a user-visible app name, or null if unknown.
  */
@@ -86,6 +91,7 @@ class AudioEffectController(
     context: Context,
     private val appLabel: (packageName: String) -> String?,
     private val preferences: AudioPreferencesStore,
+    private val settingsStore: EffectSettingsStore,
     private val deviceFingerprint: String,
 ) : AudioEffectsRepository, AudioSessionBinder, EffectEngineLifecycle {
 
@@ -134,6 +140,10 @@ class AudioEffectController(
 
     /** Listening test phase on the global mix (true = boosted, false = flat); null when not testing. */
     private var testPhase: Boolean? = null
+
+    /** Settings as last written to [settingsStore]; changes are saved after [SAVE_DELAY_MS]. */
+    private var savedSettings: EffectSettings? = null
+    private var saveJob: Job? = null
 
     /** True while the owner (foreground service) runs; no effects exist otherwise. */
     private var active = false
@@ -351,7 +361,14 @@ class AudioEffectController(
         it.virtualizer?.setStrength(settings.virtualizerStrength.toShort())
     }
 
-    override fun selectPreset(presetId: String) = update({ withPresetSelected(presetId, capabilities) }) {
+    override fun selectPreset(preset: Preset) = update(
+        {
+            when (preset) {
+                is Preset.BuiltIn -> withPresetSelected(preset.id, capabilities)
+                is Preset.Custom -> withCustomPresetSelected(preset, capabilities)
+            }
+        },
+    ) {
         it.eq?.applyAll(settings)
     }
 
@@ -378,7 +395,12 @@ class AudioEffectController(
         val saved = runCatching { runBlocking { preferences.load() } }
             .onFailure { logWarn("Restoring audio preferences failed", it) }
             .getOrDefault(AudioPreferences())
-        settings = settings.copy(connectionMode = saved.connectionMode)
+        val savedEq = runCatching { runBlocking { settingsStore.load() } }
+            .onFailure { logWarn("Restoring EQ settings failed", it) }
+            .getOrNull()
+        // The curve is fitted to the engine once its capabilities are probed.
+        settings = (savedEq ?: settings).copy(connectionMode = saved.connectionMode, simulateGlobalUnsupported = false)
+        savedSettings = settings
         globalHeard = saved.globalVerdict.heardOn(deviceFingerprint)
         logDebug("Restored: mode=${saved.connectionMode} heard=$globalHeard")
     }
@@ -698,7 +720,20 @@ class AudioEffectController(
         settings = settings.fittedTo(caps)
     }
 
+    /** Saves the settings shortly after the last change, so dragging a slider writes once. */
+    private fun scheduleSettingsSave() {
+        if (settings == savedSettings) return
+        val snapshot = settings
+        saveJob?.cancel()
+        saveJob = scope.launch {
+            delay(SAVE_DELAY_MS)
+            runCatching { settingsStore.save(snapshot) }.onFailure { logWarn("Saving EQ settings failed", it) }
+            savedSettings = snapshot
+        }
+    }
+
     private fun publish() {
+        scheduleSettingsSave()
         val caps = capabilities
         val target = if (active) effectTarget() else null
         val connected = sessions.values.map {
@@ -770,6 +805,8 @@ class AudioEffectController(
 
     private companion object {
         const val TAG = "SonicLibre"
+
+        const val SAVE_DELAY_MS = 500L
 
         /** The global output mix. Deprecated by Android and unreliable on some devices; always checked. */
         const val GLOBAL_MIX_SESSION = 0

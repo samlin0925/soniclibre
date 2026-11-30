@@ -23,5 +23,36 @@ sealed interface Preset {
         override val id: String get() = preset.id
     }
 
-    data class Custom(override val id: String, val name: String) : Preset
+    /** A user preset: a device-independent curve, remapped to the active bands when applied. */
+    data class Custom(override val id: String, val name: String, val curve: PresetCurve) : Preset
+}
+
+/**
+ * An EQ curve as frequency (Hz) / level (mB) points plus a preamp, independent of any device
+ * band layout. Bass Boost, Virtualizer and the limiter are global settings, not part of a preset.
+ */
+data class PresetCurve(
+    val frequenciesHz: List<Int>,
+    val levelsMillibel: List<Int>,
+    val preampMillibel: Int = 0,
+)
+
+/**
+ * Pure list operations for custom presets, shared by the repositories and unit tested. Every
+ * function returns the new list and leaves the input unchanged.
+ */
+object CustomPresets {
+    fun add(list: List<Preset.Custom>, preset: Preset.Custom): List<Preset.Custom> = list + preset
+
+    fun rename(list: List<Preset.Custom>, presetId: String, newName: String): List<Preset.Custom> =
+        list.map { if (it.id == presetId) it.copy(name = newName) else it }
+
+    fun updateCurve(list: List<Preset.Custom>, presetId: String, curve: PresetCurve): List<Preset.Custom> =
+        list.map { if (it.id == presetId) it.copy(curve = curve) else it }
+
+    fun delete(list: List<Preset.Custom>, presetId: String): List<Preset.Custom> = list.filterNot { it.id == presetId }
+
+    /** Puts [preset] back at [index] (clamped); no-op when a preset with that ID exists. */
+    fun restore(list: List<Preset.Custom>, preset: Preset.Custom, index: Int): List<Preset.Custom> =
+        if (list.any { it.id == preset.id }) list else list.toMutableList().apply { add(index.coerceIn(0, size), preset) }
 }

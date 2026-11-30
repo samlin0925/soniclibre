@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.EffectStatus
 import com.soniclibre.app.domain.model.Preset
+import com.soniclibre.app.domain.model.toPresetCurve
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.PresetRepository
 import com.soniclibre.app.service.EqualizerServiceLauncher
@@ -110,14 +111,15 @@ class EqualizerViewModel(
     fun setVirtualizerStrength(strength: Int) = effects.setVirtualizerStrength(strength)
 
     fun selectPreset(presetId: String) {
+        val preset = presetRepository.presets.value.firstOrNull { it.id == presetId } ?: return
         dragOverrides.value = emptyMap()
-        effects.selectPreset(presetId)
+        effects.selectPreset(preset)
     }
 
-    /** Saves the current settings as a new custom preset and selects it. [name] must be validated. */
+    /** Saves the current curve and preamp as a new custom preset and selects it. [name] must be validated. */
     fun saveCurrentAsPreset(name: String) {
-        val preset = presetRepository.createCustom(name)
-        effects.selectPreset(preset.id)
+        val preset = presetRepository.createCustom(name, effects.state.value.toPresetCurve())
+        effects.selectPreset(preset)
     }
 
     private fun buildState(

@@ -4,8 +4,10 @@ import com.soniclibre.app.domain.model.AppSettings
 import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.AudioPreferences
 import com.soniclibre.app.domain.model.ConnectionMode
+import com.soniclibre.app.domain.model.FloatingButtonPosition
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.Preset
+import com.soniclibre.app.domain.model.PresetCurve
 import com.soniclibre.app.domain.model.ServicePreferences
 import com.soniclibre.app.domain.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
@@ -65,7 +67,22 @@ interface AudioEffectsRepository {
 
     fun setVirtualizerStrength(strength: Int)
 
-    fun selectPreset(presetId: String)
+    /**
+     * Applies [preset]: a built-in curve keeps the current preamp; a custom preset brings its own
+     * curve and preamp. Both are remapped to the active bands.
+     */
+    fun selectPreset(preset: Preset)
+}
+
+/**
+ * Keeps the user's [com.soniclibre.app.domain.model.EffectSettings] (EQ curve, preamp, limiter,
+ * band count, engine choice, Bass Boost / Virtualizer, selected preset) across restarts.
+ * The connection mode is kept by [AudioPreferencesStore]. Failures read as null (defaults).
+ */
+interface EffectSettingsStore {
+    suspend fun load(): com.soniclibre.app.domain.model.EffectSettings?
+
+    suspend fun save(settings: com.soniclibre.app.domain.model.EffectSettings)
 }
 
 /**
@@ -114,9 +131,12 @@ interface PresetRepository {
     val presets: StateFlow<List<Preset>>
 
     /** [name] must already be validated with PresetNameValidator. */
-    fun createCustom(name: String): Preset.Custom
+    fun createCustom(name: String, curve: PresetCurve): Preset.Custom
 
     fun rename(presetId: String, newName: String)
+
+    /** Replaces a custom preset's curve (for "update with the current EQ"). */
+    fun updateCurve(presetId: String, curve: PresetCurve)
 
     /** Returns the deleted preset and its position so it can be restored (undo). */
     fun delete(presetId: String): DeletedPreset?
@@ -150,4 +170,6 @@ interface SettingsRepository {
     fun setDynamicColor(enabled: Boolean)
 
     fun setFloatingPanelEnabled(enabled: Boolean)
+
+    fun setFloatingButtonPosition(position: FloatingButtonPosition)
 }

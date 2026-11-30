@@ -78,6 +78,7 @@
     <string name="preset_save_current">Save current</string>
     <string name="preset_save_title">Save preset</string>
     <string name="preset_rename_title">Rename preset</string>
+    <string name="preset_update_current">Update with current EQ</string>
     <string name="preset_name_label">Name</string>
     <string name="preset_name_error_blank">Enter a name</string>
     <plurals name="preset_name_error_too_long">

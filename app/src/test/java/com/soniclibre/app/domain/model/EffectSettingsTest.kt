@@ -145,11 +145,34 @@ class EffectSettingsTest {
     }
 
     @Test
-    fun withPresetSelected_custom_keepsCurve() {
-        val tuned = EffectSettings().fittedTo(dp10).withBandLevel(2, 300, dp10)
-        val s = tuned.withPresetSelected("custom.1", dp10)
+    fun withCustomPresetSelected_appliesCurveAndPreamp() {
+        val tuned = EffectSettings().fittedTo(dp10).withBandLevel(2, 300, dp10).withPreamp(-300, dp10)
+        val preset = Preset.Custom("custom.1", "Mine", tuned.toPresetCurve())
+        val s = EffectSettings().fittedTo(dp10).withCustomPresetSelected(preset, dp10)
         assertEquals(tuned.bandLevels, s.bandLevels)
+        assertEquals(-300, s.preampMillibel)
         assertEquals("custom.1", s.selectedPresetId)
+        assertFalse(s.isModified)
+    }
+
+    @Test
+    fun withCustomPresetSelected_remapsToOtherBandLayouts() {
+        // Saved on 10 bands, applied on the 5-band device equalizer.
+        val tenBand = EffectSettings().fittedTo(dp10).withPresetSelected(BuiltInPreset.BassBoost.id, dp10)
+        val preset = Preset.Custom("custom.1", "Bass", tenBand.toPresetCurve())
+        val caps = EqualizerCapabilities(listOf(60, 230, 910, 3_600, 14_000), -1_500, 1_500)
+        val s = EffectSettings().fittedTo(caps).withCustomPresetSelected(preset, caps)
+        assertEquals(caps.centerFrequenciesHz, s.bandFrequenciesHz)
+        assertTrue(s.bandLevels[0] > s.bandLevels[2])
+        assertEquals(0, s.bandLevels[4])
+    }
+
+    @Test
+    fun withCustomPresetSelected_clampsToDeviceRange() {
+        val loud = Preset.Custom("custom.1", "Loud", PresetCurve(listOf(60, 16_000), listOf(3_000, -3_000)))
+        val caps = EqualizerCapabilities(listOf(60, 16_000), -600, 600)
+        val s = EffectSettings().fittedTo(caps).withCustomPresetSelected(loud, caps)
+        assertEquals(listOf(600, -600), s.bandLevels)
     }
 
     @Test

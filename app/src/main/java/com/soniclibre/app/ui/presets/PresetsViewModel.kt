@@ -3,6 +3,7 @@ package com.soniclibre.app.ui.presets
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.soniclibre.app.domain.model.Preset
+import com.soniclibre.app.domain.model.toPresetCurve
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.DeletedPreset
 import com.soniclibre.app.domain.repository.PresetRepository
@@ -37,12 +38,22 @@ class PresetsViewModel(
             ),
         )
 
-    fun select(presetId: String) = effects.selectPreset(presetId)
+    fun select(presetId: String) {
+        presetRepository.presets.value.firstOrNull { it.id == presetId }?.let(effects::selectPreset)
+    }
 
     /** [name] must be validated. */
     fun saveCurrentAs(name: String) {
-        val preset = presetRepository.createCustom(name)
-        effects.selectPreset(preset.id)
+        val preset = presetRepository.createCustom(name, effects.state.value.toPresetCurve())
+        effects.selectPreset(preset)
+    }
+
+    /** Replaces a custom preset's curve with the current EQ and selects it. */
+    fun updateWithCurrent(presetId: String) {
+        val curve = effects.state.value.toPresetCurve()
+        presetRepository.updateCurve(presetId, curve)
+        val updated = presetRepository.presets.value.filterIsInstance<Preset.Custom>().firstOrNull { it.id == presetId }
+        effects.selectPreset((updated ?: return).copy(curve = curve))
     }
 
     /** [newName] must be validated. */

@@ -206,9 +206,9 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
             )
             val controllable = state.canAdjust && effects.equalizerEnabled
 
-            // Quick panel: pick a built-in preset. Custom presets join once their curves are stored (phase 7).
-            BuiltInPresetChips(
-                presets = state.presets.filterIsInstance<Preset.BuiltIn>(),
+            // Quick panel: pick any preset, built-in or custom.
+            PresetChips(
+                presets = state.presets,
                 selectedId = effects.selectedPresetId.takeUnless { effects.isModified },
                 enabled = controllable,
                 onSelect = viewModel::selectPreset,
@@ -266,17 +266,17 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
     }
 }
 
-/** Built-in presets as horizontally scrolling chips; none is selected after manual changes. */
+/** Presets as horizontally scrolling chips; none is selected after manual changes. */
 @Composable
-private fun BuiltInPresetChips(
-    presets: List<Preset.BuiltIn>,
+private fun PresetChips(
+    presets: List<Preset>,
     selectedId: String?,
     enabled: Boolean,
     onSelect: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
-            stringResource(R.string.presets_built_in),
+            stringResource(R.string.nav_presets),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
