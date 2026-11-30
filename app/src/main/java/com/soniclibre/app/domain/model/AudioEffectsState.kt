@@ -71,6 +71,10 @@ data class AudioEffectsState(
     val effectTarget: EffectTarget?,
     /** Global output mix support; null while stopped or in [ConnectionMode.AppSessionsOnly]. */
     val globalSupport: GlobalSupport?,
+    /** Listening test answer saved for this device build; null when not asked. */
+    val globalHeard: Boolean?,
+    /** True while the listening test curve is on the global mix instead of the user's settings. */
+    val listeningTestRunning: Boolean,
     /** Debug only: pretend the device rejects global effects, to test the fallback. */
     val simulateGlobalUnsupported: Boolean,
     /** True while the background service owns the effects. */
@@ -99,6 +103,8 @@ data class AudioEffectsState(
             connectionMode = ConnectionMode.Auto,
             effectTarget = null,
             globalSupport = null,
+            globalHeard = null,
+            listeningTestRunning = false,
             simulateGlobalUnsupported = false,
             serviceRunning = false,
         )

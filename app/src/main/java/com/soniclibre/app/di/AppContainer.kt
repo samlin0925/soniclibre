@@ -1,8 +1,10 @@
 package com.soniclibre.app.di
 
 import android.content.Context
+import android.os.Build
 import com.soniclibre.app.audio.AppLabelResolver
 import com.soniclibre.app.audio.AudioEffectController
+import com.soniclibre.app.data.DataStoreAudioPreferencesStore
 import com.soniclibre.app.data.InMemoryPresetRepository
 import com.soniclibre.app.data.InMemorySettingsRepository
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
@@ -26,7 +28,12 @@ import kotlinx.coroutines.SupervisorJob
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val audioEffectController = AudioEffectController(appContext, AppLabelResolver(appContext))
+    private val audioEffectController = AudioEffectController(
+        context = appContext,
+        appLabel = AppLabelResolver(appContext),
+        preferences = DataStoreAudioPreferencesStore(appContext),
+        deviceFingerprint = Build.FINGERPRINT,
+    )
 
     val settingsRepository: SettingsRepository = InMemorySettingsRepository()
     val presetRepository: PresetRepository = InMemoryPresetRepository()

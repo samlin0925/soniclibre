@@ -15,6 +15,7 @@ import android.os.Build
 import android.util.Log
 import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.domain.model.AudioEffectsState
+import com.soniclibre.app.domain.model.AudioPreferences
 import com.soniclibre.app.domain.model.ConnectedSession
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EffectSettings
@@ -25,14 +26,18 @@ import com.soniclibre.app.domain.model.EqualizerBand
 import com.soniclibre.app.domain.model.EqualizerCapabilities
 import com.soniclibre.app.domain.model.GlobalApiCheck
 import com.soniclibre.app.domain.model.GlobalSupport
+import com.soniclibre.app.domain.model.GlobalVerdict
+import com.soniclibre.app.domain.model.ListeningTest
 import com.soniclibre.app.domain.model.SessionRegistry
 import com.soniclibre.app.domain.model.SessionStatus
 import com.soniclibre.app.domain.model.StrengthEffectState
 import com.soniclibre.app.domain.model.aggregateSessionStatus
 import com.soniclibre.app.domain.model.chooseEffectTarget
 import com.soniclibre.app.domain.model.evaluateGlobalSupport
+import com.soniclibre.app.domain.model.heardOn
 import com.soniclibre.app.domain.model.selectEqEngine
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
+import com.soniclibre.app.domain.repository.AudioPreferencesStore
 import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.EffectEngineLifecycle
 import kotlinx.coroutines.CoroutineScope
@@ -42,6 +47,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import java.util.UUID
 import java.util.concurrent.Executors
 
@@ -71,11 +77,16 @@ import java.util.concurrent.Executors
  * settings can be changed at any time and are applied on activation. Session sources call
  * [attachSession] / [detachSession].
  *
+ * The connection mode and the listening test answer are kept in [preferences]; the answer only
+ * counts for the build it was given on ([deviceFingerprint]).
+ *
  * @param appLabel resolves a package name to a user-visible app name, or null if unknown.
  */
 class AudioEffectController(
     context: Context,
     private val appLabel: (packageName: String) -> String?,
+    private val preferences: AudioPreferencesStore,
+    private val deviceFingerprint: String,
 ) : AudioEffectsRepository, AudioSessionBinder, EffectEngineLifecycle {
 
     private val audioManager = context.getSystemService(AudioManager::class.java)
@@ -118,6 +129,12 @@ class AudioEffectController(
     /** API-level result for the global mix; null when not tried (stopped or app sessions only). */
     private var globalCheck: GlobalApiCheck? = null
 
+    /** Listening test answer for this build; null when not asked. False keeps the global mix off. */
+    private var globalHeard: Boolean? = null
+
+    /** Listening test phase on the global mix (true = boosted, false = flat); null when not testing. */
+    private var testPhase: Boolean? = null
+
     /** True while the owner (foreground service) runs; no effects exist otherwise. */
     private var active = false
 
@@ -139,6 +156,7 @@ class AudioEffectController(
 
     init {
         scope.launch {
+            restorePreferences()
             probeEffects()
             selectEngine()
             publish()
@@ -161,6 +179,7 @@ class AudioEffectController(
     override fun deactivate() {
         scope.launch {
             if (!active) return@launch
+            testPhase = null
             sessions.values.forEach(::releaseEffects)
             stopGlobal()
             sessions.clear()
@@ -265,8 +284,10 @@ class AudioEffectController(
     override fun setConnectionMode(mode: ConnectionMode) {
         scope.launch {
             if (settings.connectionMode == mode) return@launch
+            testPhase = null
             rebuildTargets { settings = settings.copy(connectionMode = mode) }
             logDebug("Connection mode $mode")
+            savePreferences()
             publish()
         }
     }
@@ -274,7 +295,42 @@ class AudioEffectController(
     override fun setSimulateGlobalUnsupported(simulate: Boolean) {
         scope.launch {
             if (settings.simulateGlobalUnsupported == simulate) return@launch
+            testPhase = null
             rebuildTargets { settings = settings.copy(simulateGlobalUnsupported = simulate) }
+            publish()
+        }
+    }
+
+    override fun setListeningTestPhase(boosted: Boolean?) {
+        scope.launch {
+            val global = globalMix
+            val caps = capabilities
+            if (global == null || caps == null || effectTarget() != EffectTarget.GlobalMix) {
+                testPhase = null
+                return@launch
+            }
+            if (testPhase == boosted) return@launch
+            testPhase = boosted
+            val applied = if (boosted == null) settings else ListeningTest.phaseSettings(settings, caps, boosted)
+            applyAll(global, applied)
+            logDebug("Listening test phase: ${boosted?.let { if (it) "boosted" else "flat" } ?: "off"}")
+            publish()
+        }
+    }
+
+    override fun setGlobalListeningResult(heard: Boolean?) {
+        scope.launch {
+            if (globalHeard == heard) return@launch
+            testPhase = null
+            if (heard == true) {
+                globalHeard = true
+                globalMix?.let(::applyAll)
+            } else {
+                // Not heard: drop the global mix. Forgotten: try it again so it can be retested.
+                rebuildTargets { globalHeard = heard }
+            }
+            logDebug("Global listening result: $heard")
+            savePreferences()
             publish()
         }
     }
@@ -310,9 +366,32 @@ class AudioEffectController(
         }
     }
 
-    private fun globalSupport(): GlobalSupport? =
-        // The listening test answer is not stored yet, so a working global mix stays unverified.
-        globalCheck?.let { evaluateGlobalSupport(it, heard = null) }
+    private fun globalSupport(): GlobalSupport? = when {
+        settings.connectionMode != ConnectionMode.Auto -> null
+        // The user heard no difference: the global mix is not even tried.
+        globalHeard == false -> GlobalSupport.Unsupported
+        else -> globalCheck?.let { evaluateGlobalSupport(it, globalHeard) }
+    }
+
+    /** Runs on the effect thread before anything else, blocking it so no change races the load. */
+    private fun restorePreferences() {
+        val saved = runCatching { runBlocking { preferences.load() } }
+            .onFailure { logWarn("Restoring audio preferences failed", it) }
+            .getOrDefault(AudioPreferences())
+        settings = settings.copy(connectionMode = saved.connectionMode)
+        globalHeard = saved.globalVerdict.heardOn(deviceFingerprint)
+        logDebug("Restored: mode=${saved.connectionMode} heard=$globalHeard")
+    }
+
+    private fun savePreferences() {
+        val snapshot = AudioPreferences(
+            connectionMode = settings.connectionMode,
+            globalVerdict = globalHeard?.let { GlobalVerdict(deviceFingerprint, it) },
+        )
+        scope.launch {
+            runCatching { preferences.save(snapshot) }.onFailure { logWarn("Saving audio preferences failed", it) }
+        }
+    }
 
     private fun effectTarget(): EffectTarget = chooseEffectTarget(settings.connectionMode, globalSupport())
 
@@ -333,6 +412,7 @@ class AudioEffectController(
      */
     private fun startGlobal() {
         if (!active || settings.connectionMode != ConnectionMode.Auto || globalMix != null) return
+        if (globalHeard == false) return
         if (settings.simulateGlobalUnsupported) {
             globalCheck = GlobalApiCheck.CreationFailed
             logDebug("Global mix: simulated as unsupported")
@@ -565,16 +645,17 @@ class AudioEffectController(
     private fun engineWorksOnFreshSession(engine: EqEngine, caps: EqualizerCapabilities): Boolean =
         runCatching { engine.create(audioManager.generateAudioSessionId(), caps).release() }.isSuccess
 
-    private fun applyAll(session: SessionEffects) {
+    /** Applies [applied] (the user's settings, or a listening test phase) to [session]. */
+    private fun applyAll(session: SessionEffects, applied: EffectSettings = settings) {
         runEffectCall(session, "applyAll") {
-            session.eq?.applyAll(settings)
+            session.eq?.applyAll(applied)
             session.bassBoost?.let {
-                it.setStrength(settings.bassBoostStrength.toShort())
-                it.enabled = settings.bassBoostEnabled
+                it.setStrength(applied.bassBoostStrength.toShort())
+                it.enabled = applied.bassBoostEnabled
             }
             session.virtualizer?.let {
-                it.setStrength(settings.virtualizerStrength.toShort())
-                it.enabled = settings.virtualizerEnabled
+                it.setStrength(applied.virtualizerStrength.toShort())
+                it.enabled = applied.virtualizerEnabled
             }
         }
     }
@@ -667,6 +748,8 @@ class AudioEffectController(
             connectionMode = settings.connectionMode,
             effectTarget = target,
             globalSupport = if (active) globalSupport() else null,
+            globalHeard = globalHeard,
+            listeningTestRunning = testPhase != null,
             simulateGlobalUnsupported = settings.simulateGlobalUnsupported,
             serviceRunning = active,
         )

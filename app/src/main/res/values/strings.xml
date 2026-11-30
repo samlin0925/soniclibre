@@ -28,7 +28,7 @@
     <string name="status_unsupported">This device does not provide an equalizer.</string>
     <string name="status_no_control">Another app is controlling audio effects. SonicLibre will reapply your settings when control returns.</string>
     <string name="status_error">The equalizer could not be started.</string>
-    <string name="status_global_unverified">The equalizer is applied to all audio output, but SonicLibre cannot tell whether this device really supports it. If the sound does not change, choose "Only apps that connect" in Settings.</string>
+    <string name="status_global_unverified">The equalizer is applied to all audio output, but SonicLibre cannot tell whether this device really supports it. Tap Check to confirm it by listening.</string>
     <string name="status_global_unsupported">This device does not support global audio effects. The equalizer only works with apps that connect to SonicLibre.</string>
     <string name="status_global_unavailable">Global audio effects are unavailable right now, for example because another app is controlling them. Until they return, the equalizer only works with apps that connect to SonicLibre.</string>
 
@@ -181,6 +181,27 @@
     <string name="overlay_hidden_hint">Floating button hidden. Turn it back on from the notification or Settings.</string>
 
     <!-- Developer tools (debug builds only, not translated) -->
+    <!-- Listening test -->
+    <string name="listening_title">Check all-audio support</string>
+    <string name="listening_preparing">Getting ready…</string>
+    <string name="listening_intro">Play some music in any app, then tap Start. For about 12 seconds SonicLibre switches between strong bass and normal sound. Your settings are restored afterwards.</string>
+    <string name="listening_now_boosted">Now: strong bass</string>
+    <string name="listening_now_flat">Now: normal</string>
+    <string name="listening_question">Did you hear the sound switch between strong bass and normal?</string>
+    <string name="listening_answer_heard">Yes, I heard it</string>
+    <string name="listening_answer_not_heard">No difference</string>
+    <string name="listening_again">Try again</string>
+    <string name="listening_start">Start</string>
+    <string name="listening_close">Close</string>
+    <string name="listening_done_heard">Confirmed. The equalizer applies to all audio on this device.</string>
+    <string name="listening_done_not_heard">Thanks. SonicLibre now applies the equalizer only to apps that connect to it. You can check again in Settings.</string>
+    <string name="listening_not_possible_stopped">SonicLibre is stopped. Start it, then check again.</string>
+    <string name="listening_not_possible_mode">Choose \"All audio\" under \"Apply to\" in Settings first.</string>
+    <string name="listening_not_possible_rejected">All-audio effects are not available on this device right now, so there is nothing to check.</string>
+    <string name="action_check">Check</string>
+    <string name="settings_listening_test">Check all-audio support</string>
+    <string name="settings_listening_test_summary">Listen for a short change to confirm that the equalizer reaches all audio</string>
+
     <string name="dev_section" translatable="false">Developer tools</string>
     <string name="dev_engine" translatable="false">EQ engine</string>
     <string name="dev_engine_summary" translatable="false">%1$s (active: %2$s)</string>

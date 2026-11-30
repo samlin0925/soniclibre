@@ -61,6 +61,7 @@ import com.soniclibre.app.ui.common.ToggleRow
 import com.soniclibre.app.ui.common.gainLabel
 import com.soniclibre.app.ui.common.messageRes
 import com.soniclibre.app.ui.common.tone
+import com.soniclibre.app.ui.listening.ListeningTestDialog
 import com.soniclibre.app.ui.common.presetName
 import com.soniclibre.app.ui.common.rememberControlledSliderState
 import com.soniclibre.app.ui.format.AudioFormat
@@ -73,6 +74,7 @@ fun EqualizerScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var showSaveDialog by rememberSaveable { mutableStateOf(false) }
+    var showListeningTest by rememberSaveable { mutableStateOf(false) }
     val effects = state.effects
 
     Column(
@@ -84,7 +86,7 @@ fun EqualizerScreen(
     ) {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
 
-        ScopeBanners(effects, onStart = viewModel::startService)
+        ScopeBanners(effects, onStart = viewModel::startService, onCheck = { showListeningTest = true })
 
         ConnectionSummary(effects)
 
@@ -171,6 +173,10 @@ fun EqualizerScreen(
         )
     }
 
+    if (showListeningTest) {
+        ListeningTestDialog(onDismiss = { showListeningTest = false })
+    }
+
     if (showSaveDialog) {
         PresetNameDialog(
             titleRes = R.string.preset_save_title,
@@ -187,14 +193,18 @@ fun EqualizerScreen(
 
 /** Where the EQ applies and what is wrong, if anything (see [scopeNotices]); never overstated. */
 @Composable
-private fun ScopeBanners(effects: AudioEffectsState, onStart: () -> Unit) {
+private fun ScopeBanners(effects: AudioEffectsState, onStart: () -> Unit, onCheck: () -> Unit) {
     scopeNotices(effects).forEach { notice ->
-        val start = notice == ScopeNotice.Stopped
+        val (actionRes, action) = when (notice) {
+            ScopeNotice.Stopped -> R.string.action_start to onStart
+            ScopeNotice.GlobalUnverified -> R.string.action_check to onCheck
+            else -> null to null
+        }
         StatusBanner(
             message = stringResource(notice.messageRes),
             tone = notice.tone,
-            actionLabel = if (start) stringResource(R.string.action_start) else null,
-            onAction = if (start) onStart else null,
+            actionLabel = actionRes?.let { stringResource(it) },
+            onAction = action,
         )
     }
 }

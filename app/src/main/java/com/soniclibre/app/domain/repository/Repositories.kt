@@ -2,6 +2,7 @@ package com.soniclibre.app.domain.repository
 
 import com.soniclibre.app.domain.model.AppSettings
 import com.soniclibre.app.domain.model.AudioEffectsState
+import com.soniclibre.app.domain.model.AudioPreferences
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.PlayerState
@@ -41,6 +42,20 @@ interface AudioEffectsRepository {
     /** Debug only: pretend the global output mix is unsupported, to test the fallback and its UI. */
     fun setSimulateGlobalUnsupported(simulate: Boolean)
 
+    /**
+     * Listening test: puts the boosted ([boosted] = true) or flat test curve on the global output
+     * mix without changing the user's settings; null restores them. Ignored unless the global mix
+     * is in use. See ListeningTest.
+     */
+    fun setListeningTestPhase(boosted: Boolean?)
+
+    /**
+     * Records whether the user heard the listening test (saved for this device build). False
+     * stops using the global mix; null forgets the answer and tries the global mix again, so it
+     * can be tested again.
+     */
+    fun setGlobalListeningResult(heard: Boolean?)
+
     fun setBassBoostEnabled(enabled: Boolean)
 
     fun setBassBoostStrength(strength: Int)
@@ -73,6 +88,13 @@ interface EffectEngineLifecycle {
     fun activate()
 
     fun deactivate()
+}
+
+/** Keeps [AudioPreferences] across restarts. Implementations never throw; failures read as defaults. */
+interface AudioPreferencesStore {
+    suspend fun load(): AudioPreferences
+
+    suspend fun save(preferences: AudioPreferences)
 }
 
 interface PresetRepository {

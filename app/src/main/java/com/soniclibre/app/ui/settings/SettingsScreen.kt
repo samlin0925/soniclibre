@@ -48,6 +48,7 @@ import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.ui.common.ToggleRow
 import com.soniclibre.app.ui.common.settingsSummaryRes
+import com.soniclibre.app.ui.listening.ListeningTestDialog
 import com.soniclibre.app.ui.theme.supportsDynamicColor
 
 @Composable
@@ -60,6 +61,7 @@ fun SettingsScreen(
     var showThemeDialog by rememberSaveable { mutableStateOf(false) }
     var showEngineDialog by rememberSaveable { mutableStateOf(false) }
     var showConnectionDialog by rememberSaveable { mutableStateOf(false) }
+    var showListeningTest by rememberSaveable { mutableStateOf(false) }
     var startFailed by rememberSaveable { mutableStateOf(false) }
     var overlayUnavailable by rememberSaveable { mutableStateOf(false) }
     val overlayGranted by viewModel.overlayPermissionGranted.collectAsStateWithLifecycle()
@@ -135,6 +137,13 @@ fun SettingsScreen(
             summary = connectionSummary(effects.connectionMode, effects.globalSupport),
             onClick = { showConnectionDialog = true },
         )
+        if (effects.connectionMode == ConnectionMode.Auto) {
+            SettingsItem(
+                title = stringResource(R.string.settings_listening_test),
+                summary = stringResource(R.string.settings_listening_test_summary),
+                onClick = { showListeningTest = true },
+            )
+        }
 
         SectionHeader(R.string.settings_section_language)
         SettingsItem(
@@ -180,6 +189,10 @@ fun SettingsScreen(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
+    }
+
+    if (showListeningTest) {
+        ListeningTestDialog(onDismiss = { showListeningTest = false })
     }
 
     if (showConnectionDialog) {
