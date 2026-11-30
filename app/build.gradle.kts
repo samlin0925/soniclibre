@@ -30,6 +30,8 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            // Built-in JaCoCo report: .\gradlew.bat createDebugUnitTestCoverageReport
+            enableUnitTestCoverage = true
         }
         release {
             isMinifyEnabled = true
@@ -84,4 +86,5 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

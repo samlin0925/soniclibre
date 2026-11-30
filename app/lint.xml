@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="NewerVersionAvailable">
+        <!-- Kept at the kotlinx-coroutines version AndroidX resolves for the app, so unit tests run
+             against the same coroutines as the release build. Raise it together with that version. -->
+        <ignore regexp="kotlinx-coroutines-test" />
+    </issue>
+</lint>
