@@ -20,6 +20,7 @@ import com.soniclibre.app.domain.repository.SettingsRepository
 import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
 import com.soniclibre.app.service.PowerSettings
+import com.soniclibre.app.widget.HomeWidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -51,6 +52,14 @@ class AppContainer(context: Context) {
     val overlayPermission = OverlayPermission(appContext)
     val powerSettings = PowerSettings(appContext)
     val presetFiles = PresetFiles(appContext)
+    val homeWidgetUpdater = HomeWidgetUpdater(
+        context = appContext,
+        effects = audioEffectsRepository,
+        presets = presetRepository,
+        settings = settingsRepository,
+        overlayPermission = overlayPermission,
+        scope = appScope,
+    )
     /** Debug builds only; null in release (see `VariantRepositories.kt`). */
     val testSignalPlayer: TestSignalPlayer? = createTestSignalPlayer(appContext, audioEffectController)
 }

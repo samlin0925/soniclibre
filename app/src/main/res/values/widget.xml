@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget styling. Colors follow light / dark mode; Android 12+ uses the system (wallpaper)
+     palette and corner radius instead (values-v31). Touch targets are at least 48dp. -->
+<resources>
+    <color name="widget_surface">#F4FBFA</color>
+    <color name="widget_on_surface">#161D1D</color>
+    <color name="widget_on_surface_variant">#3F4948</color>
+    <color name="widget_accent">#006A6A</color>
+    <color name="widget_on_accent">#FFFFFF</color>
+    <color name="widget_button_off">#DAE5E4</color>
+    <color name="widget_ripple">#1F000000</color>
+
+    <dimen name="widget_radius">16dp</dimen>
+    <dimen name="widget_button_size">48dp</dimen>
+
+    <style name="Widget.SonicLibre.Root" parent="">
+        <item name="android:background">@drawable/widget_background</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <style name="Widget.SonicLibre.Title" parent="">
+        <item name="android:textColor">@color/widget_on_surface</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Widget.SonicLibre.Status" parent="">
+        <item name="android:textColor">@color/widget_on_surface_variant</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.SonicLibre.IconButton" parent="">
+        <item name="android:layout_width">@dimen/widget_button_size</item>
+        <item name="android:layout_height">@dimen/widget_button_size</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:background">@drawable/widget_ripple_round</item>
+        <item name="android:scaleType">center</item>
+    </style>
+</resources>

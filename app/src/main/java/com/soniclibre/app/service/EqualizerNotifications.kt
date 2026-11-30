@@ -11,10 +11,8 @@ import androidx.core.app.NotificationManagerCompat
 import com.soniclibre.app.MainActivity
 import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.AudioEffectsState
-import com.soniclibre.app.domain.model.EffectStatus
-import com.soniclibre.app.domain.model.EffectTarget
-import com.soniclibre.app.domain.model.GlobalSupport
-import com.soniclibre.app.domain.model.SessionStatus
+import com.soniclibre.app.domain.model.EffectScope
+import com.soniclibre.app.domain.model.effectScope
 
 /** Builds and updates the ongoing service notification. All text comes from string resources. */
 class EqualizerNotifications(private val context: Context) {
@@ -86,27 +84,12 @@ class EqualizerNotifications(private val context: Context) {
         if (manager.areNotificationsEnabled()) manager.notify(NOTIFICATION_ID, build(content))
     }
 
-    private fun statusText(state: AudioEffectsState): String {
-        val active = state.sessions.filter { it.status == SessionStatus.Active }
-        return when {
-            state.status == EffectStatus.Unsupported -> context.getString(R.string.status_unsupported)
-            !state.equalizerEnabled -> context.getString(R.string.notification_eq_off)
-            state.effectTarget == EffectTarget.GlobalMix && state.status == EffectStatus.Active ->
-                context.getString(
-                    if (state.globalSupport == GlobalSupport.Supported) R.string.summary_global else R.string.summary_global_unverified,
-                )
-            active.isNotEmpty() -> {
-                val first = active.first().let { it.appLabel ?: it.packageName }
-                    ?: context.getString(R.string.session_unknown_app)
-                if (active.size == 1) {
-                    context.getString(R.string.summary_one_app, first)
-                } else {
-                    val more = active.size - 1
-                    context.resources.getQuantityString(R.plurals.summary_more_apps, more, first, more)
-                }
-            }
-            else -> context.getString(R.string.notification_waiting)
-        }
+    private fun statusText(state: AudioEffectsState): String = when (val scope = state.effectScope()) {
+        // Only seen while the service is starting, before the engine is activated.
+        EffectScope.Stopped -> context.getString(
+            if (state.equalizerEnabled) R.string.notification_waiting else R.string.notification_eq_off,
+        )
+        else -> scopeText(context, scope)
     }
 
     private fun openAppIntent(): PendingIntent = PendingIntent.getActivity(

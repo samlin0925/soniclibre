@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget, small: power button, preset name and where the equalizer applies.
+     Default texts double as the widget picker preview (previewLayout). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    style="@style/Widget.SonicLibre.Root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/widget_power"
+        android:layout_width="@dimen/widget_button_size"
+        android:layout_height="@dimen/widget_button_size"
+        android:background="@drawable/widget_button_off"
+        android:contentDescription="@string/widget_cd_start"
+        android:scaleType="center"
+        android:src="@drawable/ic_widget_power_off" />
+
+    <LinearLayout
+        android:id="@+id/widget_info"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_ripple"
+        android:gravity="center_vertical|start"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_preset"
+            style="@style/Widget.SonicLibre.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name" />
+
+        <TextView
+            android:id="@+id/widget_status"
+            style="@style/Widget.SonicLibre.Status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="@string/widget_preview_status" />
+    </LinearLayout>
+</LinearLayout>
