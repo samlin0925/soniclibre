@@ -14,7 +14,9 @@ SonicLibre 不收集、不儲存、也不傳送任何個人資料。App 沒有�
 SonicLibre 宣告可查詢「有桌面圖示的 App」，只用於把播放器的套件名稱（例如 `com.spotify.music`）顯示成 App 名稱（例如「Spotify」）。不會讀取、儲存或傳送已安裝 App 的清單。
 
 ## 音訊
+- SonicLibre 優先把等化器套用到系統的全域音訊輸出，這只是請系統處理聲音，不會取得音訊內容。
 - 播放器開始播放時會廣播自己的音訊 session ID 與套件名稱，SonicLibre 只讀取這兩項資訊，用來套用音效及顯示「已套用到哪個 App」。
+- 判斷裝置是否支援全域音效時，只檢查音效是否建立成功，並請你親自聆聽確認；不使用麥克風、不錄製或擷取播放中的聲音。結果只存在裝置上。
 - SonicLibre 不讀取、不錄製、不分析、也不上傳任何音訊內容。
 - 不使用 `NotificationListenerService`、`AccessibilityService` 或 `DUMP` 權限偵測播放狀態。
 
