@@ -43,6 +43,9 @@ class EqualizerService : Service() {
     private lateinit var notifications: EqualizerNotifications
     private lateinit var floatingPanel: FloatingPanel
 
+    /** False when Android refused to run the service in the foreground; nothing else was set up. */
+    private var started = false
+
     private val container get() = (application as SonicLibreApplication).container
 
     override fun attachBaseContext(newBase: Context) {
@@ -54,7 +57,17 @@ class EqualizerService : Service() {
         notifications = EqualizerNotifications(this)
         notifications.ensureChannel()
         val initial = notifications.content(container.audioEffectsRepository.state.value, floatingPanelShown = null)
-        startInForeground(initial)
+        try {
+            startInForeground(initial)
+        } catch (e: IllegalStateException) {
+            // ForegroundServiceStartNotAllowedException (API 31+): the system restarted this
+            // START_STICKY service while the app is in the background. Stop without effects; the
+            // user's choice to run is kept, so opening the app starts it again.
+            Log.w(TAG, "Not allowed to run in the foreground; stopping", e)
+            stopSelf()
+            return
+        }
+        started = true
 
         container.effectEngineLifecycle.activate()
         unregisterReceiver = AudioSessionBroadcastReceiver(container.audioSessionBinder).register(this)
@@ -93,6 +106,7 @@ class EqualizerService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!started) return START_NOT_STICKY
         when (intent?.action) {
             ACTION_TOGGLE_EQUALIZER -> {
                 val effects = container.audioEffectsRepository
@@ -113,11 +127,15 @@ class EqualizerService : Service() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        floatingPanel.onScreenChanged()
+        if (started) floatingPanel.onScreenChanged()
     }
 
     override fun onDestroy() {
         scope.cancel()
+        if (!started) {
+            super.onDestroy()
+            return
+        }
         floatingPanel.hide()
         unregisterReceiver?.invoke()
         unregisterReceiver = null

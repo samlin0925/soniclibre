@@ -42,6 +42,7 @@ import com.soniclibre.app.domain.repository.AudioPreferencesStore
 import com.soniclibre.app.domain.repository.EffectSettingsStore
 import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.EffectEngineLifecycle
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -727,8 +728,14 @@ class AudioEffectController(
         saveJob?.cancel()
         saveJob = scope.launch {
             delay(SAVE_DELAY_MS)
-            runCatching { settingsStore.save(snapshot) }.onFailure { logWarn("Saving EQ settings failed", it) }
-            savedSettings = snapshot
+            // Only a successful save counts, so a failed one is retried on the next change.
+            runCatching { settingsStore.save(snapshot) }
+                .onSuccess { savedSettings = snapshot }
+                .onFailure {
+                    // A newer change cancelled this save; that one saves instead.
+                    if (it is CancellationException) throw it
+                    logWarn("Saving EQ settings failed", it)
+                }
         }
     }
 

@@ -85,3 +85,30 @@
 | `ui/settings/SettingsViewModel` | 只轉呼叫 Repository 與 Android 類別（OverlayPermission、PowerSettings、AppLocales，都需要 Context），自己的邏輯只有浮動面板權限判斷、語言切換是否要重建 Activity（依 `Build.VERSION`） | 實機手動測試 |
 | DataStore Repository／Store | 需要 Android 檔案系統與 DataStore 執行環境；序列化模型已由 `StoredModelsTest` 測試 | 儀器測試（09 列為 Instrumented Test） |
 | Compose 畫面、服務、通知、小工具、浮動面板 | Android UI 與系統服務 | Compose UI Test（儀器測試）與實機手動測試 |
+
+## 3. 例外處理與資源釋放（2026-12-01，程式碼審查）
+
+方法：逐一閱讀 `audio/`、`service/`、`overlay/`、`widget/`、`data/`、`locale/`、`debug/` 的程式碼，檢查例外處理、資源釋放與生命週期。修正後執行 `.\gradlew.bat assembleDebug assembleRelease test lint`：✅ 成功，Unit Test 182 項通過，Lint 0 問題。修正的路徑**未實機測試**（見「未測試」）。
+
+### 確認沒有問題的部分
+
+| 範圍 | 確認內容 |
+|---|---|
+| AudioEffect（`AudioEffectController`、兩個 Engine） | 所有效果呼叫在單一執行緒，經 `runEffectCall` 捕捉 `RuntimeException`，失敗只影響該 session；全域失敗時退回 App Session；釋放時移除 control listener，每個 `release()` 都有 `runCatching`；listener 會忽略已釋放或已替換的效果；`deactivate()` 釋放所有 session 與全域效果；Equalizer 探測用的暫時效果在 `finally` 釋放；能力讀取失敗時釋放剛建立的效果；BassBoost／Virtualizer 不支援強度時立即釋放 |
+| Session receiver | 在服務中註冊、`onDestroy` 取消註冊（`runCatching`）；無效 session ID 由 `SessionRegistry` 忽略 |
+| 前景服務 | `onDestroy` 依序取消 coroutine、移除浮動面板、取消註冊 receiver、釋放效果、移除通知；Launcher 捕捉 `ForegroundServiceStartNotAllowedException` |
+| 浮動面板 | `addView` 失敗時把 OverlayOwner 設為 DESTROYED 再丟出，由服務捕捉並重新檢查權限；`removeViewImmediate`／`updateViewLayout` 都有 `runCatching`；移除時清除 ViewModel；移除區視窗加入失敗不影響拖曳 |
+| Receiver（開機、小工具） | `goAsync()` 一律在 `finally` 呼叫 `finish()`；載入預設有 3 秒逾時；小工具更新捕捉桌面程式終止造成的例外；不支援小工具的裝置（`FEATURE_APP_WIDGETS`）直接略過 |
+| DataStore | 五個檔案都有 `ReplaceFileCorruptionHandler`；讀取捕捉 `IOException` 並使用預設值；寫入捕捉 `IOException`；JSON 無法解析時轉為 `CorruptionException` |
+| 預設檔案（SAF） | 讀取上限 1 MB＋1 byte，不會耗盡記憶體；串流都用 `use` 關閉；捕捉 `IOException`、`SecurityException` |
+
+### 發現的問題
+
+| 嚴重度 | 問題 | 處理 |
+|---|---|---|
+| Major | 系統在背景重新建立 START_STICKY 服務時，Android 12+ 可能拒絕 `startForeground`（`ForegroundServiceStartNotAllowedException`），`onCreate` 沒有捕捉，造成背景崩潰；接著 `onDestroy` 存取未初始化的 `floatingPanel` 會再崩潰一次 | ✅ 已修正：捕捉後 `stopSelf()`，`onStartCommand` 回傳 `START_NOT_STICKY`，`onDestroy`／`onConfigurationChanged` 不處理未完成的初始化。不改變使用者「執行中」的選擇，下次開啟 App 會再啟動。**未實機測試**（無法穩定讓系統終止並重建服務） |
+| Minor | EQ 設定存檔失敗時仍被記為已儲存，設定沒有再改變就不會重試；被新變更取消的存檔也會被記成失敗並寫警告 | ✅ 已修正：只在成功時更新；取消時不記錄 |
+| Minor | 匯出使用 `"wt"` 模式；少數 DocumentsProvider 不支援時會失敗 | 不會崩潰，會顯示「匯出失敗」。記錄到 TASKS.md，待實機用 Google Drive 等驗證 |
+| Minor | Session 廣播 receiver 必須 exported，任何 App 都能送出假的 session 廣播，最多占用 8 個 session 並淘汰較早的 | Android 音效 session 協定本身的限制（其他 EQ App 也一樣）；只影響後備模式，不會崩潰。記錄為已知事項 |
+| Minor（只有 debug） | 測試訊號 `AudioTrack.write` 失敗時寫入執行緒結束，但狀態仍是「播放中」，要先按停止才能重新播放 | Release 版不包含，不修正 |
+| — | `DataStoreSettingsRepository` 在主執行緒用 `runBlocking` 讀第一筆設定 | 刻意的設計（避免第一個畫面閃出預設主題，檔案很小），維持現狀 |
