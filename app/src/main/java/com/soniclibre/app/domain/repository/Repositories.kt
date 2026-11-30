@@ -7,7 +7,9 @@ import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.PlayerState
 import com.soniclibre.app.domain.model.Preset
+import com.soniclibre.app.domain.model.ServicePreferences
 import com.soniclibre.app.domain.model.ThemeMode
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 /** Single entry point for UI code to read and change audio effects. UI never touches AudioEffect directly. */
@@ -95,6 +97,17 @@ interface AudioPreferencesStore {
     suspend fun load(): AudioPreferences
 
     suspend fun save(preferences: AudioPreferences)
+}
+
+/** Keeps [ServicePreferences] across restarts and device reboots. Failures read as defaults. */
+interface ServicePreferencesStore {
+    val preferences: Flow<ServicePreferences>
+
+    suspend fun load(): ServicePreferences
+
+    suspend fun setRunInBackground(run: Boolean)
+
+    suspend fun setStartOnBoot(start: Boolean)
 }
 
 interface PresetRepository {

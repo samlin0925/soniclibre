@@ -130,6 +130,8 @@
     <string name="settings_floating_panel_needs_permission">Needs permission to display over other apps. Tap to allow.</string>
     <string name="settings_floating_panel_unavailable">This device does not provide the setting to display over other apps, so the floating panel is not available.</string>
     <string name="settings_floating_panel_needs_service">Shown while SonicLibre runs in the background</string>
+    <string name="settings_start_on_boot">Start after restart</string>
+    <string name="settings_start_on_boot_summary">Start the equalizer when the device turns on, for example every time the car starts. Some phones also need SonicLibre allowed to auto-start in their system settings.</string>
     <string name="settings_connection">Apply to</string>
     <string name="connection_auto">All audio (recommended)</string>
     <string name="connection_auto_summary">Works with any app, without settings in the player. Falls back to apps that connect when this device does not support it.</string>

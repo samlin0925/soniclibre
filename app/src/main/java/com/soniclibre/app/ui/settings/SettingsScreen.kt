@@ -65,6 +65,7 @@ fun SettingsScreen(
     var startFailed by rememberSaveable { mutableStateOf(false) }
     var overlayUnavailable by rememberSaveable { mutableStateOf(false) }
     val overlayGranted by viewModel.overlayPermissionGranted.collectAsStateWithLifecycle()
+    val servicePreferences by viewModel.servicePreferences.collectAsStateWithLifecycle()
     val context = LocalContext.current
     // Re-checked whenever the screen resumes, e.g. after returning from system settings.
     var notificationsEnabled by remember { mutableStateOf(true) }
@@ -105,6 +106,13 @@ fun SettingsScreen(
             },
             checked = effects.serviceRunning,
             onCheckedChange = { startFailed = !viewModel.setServiceRunning(it) },
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+        ToggleRow(
+            title = stringResource(R.string.settings_start_on_boot),
+            supportingText = stringResource(R.string.settings_start_on_boot_summary),
+            checked = servicePreferences.startOnBoot,
+            onCheckedChange = viewModel::setStartOnBoot,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
         ToggleRow(

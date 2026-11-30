@@ -1,23 +1,29 @@
 package com.soniclibre.app.ui.settings
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.soniclibre.app.domain.model.AppSettings
 import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
+import com.soniclibre.app.domain.model.ServicePreferences
 import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
+import com.soniclibre.app.domain.repository.ServicePreferencesStore
 import com.soniclibre.app.domain.repository.SettingsRepository
 import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
 import com.soniclibre.app.ui.common.containerViewModelFactory
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 
 class SettingsViewModel(
     private val settings: SettingsRepository,
     private val effects: AudioEffectsRepository,
     private val serviceLauncher: EqualizerServiceLauncher,
     private val overlayPermission: OverlayPermission,
+    servicePreferencesStore: ServicePreferencesStore,
 ) : ViewModel() {
     val uiState: StateFlow<AppSettings> = settings.settings
 
@@ -35,6 +41,11 @@ class SettingsViewModel(
     fun setSimulateGlobalUnsupported(simulate: Boolean) = effects.setSimulateGlobalUnsupported(simulate)
 
     val overlayPermissionGranted: StateFlow<Boolean> = overlayPermission.granted
+
+    val servicePreferences: StateFlow<ServicePreferences> = servicePreferencesStore.preferences
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ServicePreferences())
+
+    fun setStartOnBoot(start: Boolean) = serviceLauncher.setStartOnBoot(start)
 
     fun refreshOverlayPermission() = overlayPermission.refresh()
 
@@ -63,6 +74,7 @@ class SettingsViewModel(
                 it.audioEffectsRepository,
                 it.serviceLauncher,
                 it.overlayPermission,
+                it.servicePreferences,
             )
         }
     }

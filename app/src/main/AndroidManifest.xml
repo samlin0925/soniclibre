@@ -20,6 +20,10 @@
          settings; without it the panel is simply unavailable. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
+    <!-- Optional "Start after restart" (off by default): starts the equalizer service when the
+         device finishes booting, e.g. every time a head unit powers on. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Android 11+ package visibility: lets SonicLibre show the name of the app whose audio
          session is connected (e.g. "Spotify" instead of its package name). Limited to apps with
          a launcher icon; no package list is read, stored or sent anywhere. -->
@@ -59,6 +63,15 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="System-wide audio equalizer: keeps audio effects attached to the audio sessions of other apps (music, podcasts, video) while the user listens in those apps." />
         </service>
+
+        <!-- Only reacts to the protected system broadcast; checks the user's setting first. -->
+        <receiver
+            android:name=".service.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

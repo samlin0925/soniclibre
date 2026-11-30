@@ -5,6 +5,7 @@ import android.os.Build
 import com.soniclibre.app.audio.AppLabelResolver
 import com.soniclibre.app.audio.AudioEffectController
 import com.soniclibre.app.data.DataStoreAudioPreferencesStore
+import com.soniclibre.app.data.DataStoreServicePreferencesStore
 import com.soniclibre.app.data.InMemoryPresetRepository
 import com.soniclibre.app.data.InMemorySettingsRepository
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
@@ -12,6 +13,7 @@ import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.EffectEngineLifecycle
 import com.soniclibre.app.domain.repository.PlayerRepository
 import com.soniclibre.app.domain.repository.PresetRepository
+import com.soniclibre.app.domain.repository.ServicePreferencesStore
 import com.soniclibre.app.domain.repository.SettingsRepository
 import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
@@ -40,7 +42,8 @@ class AppContainer(context: Context) {
     val audioEffectsRepository: AudioEffectsRepository = audioEffectController
     val audioSessionBinder: AudioSessionBinder = audioEffectController
     val effectEngineLifecycle: EffectEngineLifecycle = audioEffectController
-    val serviceLauncher = EqualizerServiceLauncher(appContext)
+    val servicePreferences: ServicePreferencesStore = DataStoreServicePreferencesStore(appContext)
+    val serviceLauncher = EqualizerServiceLauncher(appContext, servicePreferences, appScope)
     val overlayPermission = OverlayPermission(appContext)
     val playerRepository: PlayerRepository = createPlayerRepository(appContext, appScope, audioEffectController)
 }

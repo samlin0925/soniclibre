@@ -4,38 +4,38 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import androidx.core.content.ContextCompat
+import com.soniclibre.app.domain.repository.ServicePreferencesStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 /**
- * Starts and stops [EqualizerService] from the app UI.
+ * Starts and stops [EqualizerService].
  *
  * Android 12+ only allows starting a foreground service from the background in limited cases, so
- * the service is started from user actions (opening the app, the Settings switch). Once the user
- * stops it, opening the app again does not restart it automatically during this process lifetime.
- * Remembering that choice across restarts comes with persistent settings (phase 7).
+ * the service is started from user actions (opening the app, the Settings switch, the Start
+ * button) or from `BOOT_COMPLETED`, which is one of the allowed cases. The user's choice to stop
+ * it is saved, so neither opening the app nor a reboot starts it again until they turn it on.
  */
-class EqualizerServiceLauncher(private val context: Context) {
-
-    @Volatile
-    private var stoppedByUser = false
+class EqualizerServiceLauncher(
+    private val context: Context,
+    private val preferences: ServicePreferencesStore,
+    private val scope: CoroutineScope,
+) {
 
     /** Called when the app UI comes to the foreground. */
     fun startIfWanted() {
-        if (!stoppedByUser) start()
-    }
-
-    /** Returns false when the system refused to start the service. */
-    fun start(): Boolean {
-        stoppedByUser = false
-        return try {
-            ContextCompat.startForegroundService(context, Intent(context, EqualizerService::class.java))
-            true
-        } catch (e: IllegalStateException) {
-            // ForegroundServiceStartNotAllowedException (API 31+) is an IllegalStateException.
-            Log.w(TAG, "Starting the equalizer service was not allowed", e)
-            false
+        scope.launch {
+            if (preferences.load().runInBackground) startService()
         }
     }
 
+    /** User action. Returns false when the system refused to start the service. */
+    fun start(): Boolean {
+        scope.launch { preferences.setRunInBackground(true) }
+        return startService()
+    }
+
+    /** User action from the app. */
     fun stop() {
         onStoppedByUser()
         context.stopService(Intent(context, EqualizerService::class.java))
@@ -43,7 +43,29 @@ class EqualizerServiceLauncher(private val context: Context) {
 
     /** Also called when the user stops the service from its notification. */
     fun onStoppedByUser() {
-        stoppedByUser = true
+        scope.launch { preferences.setRunInBackground(false) }
+    }
+
+    fun setStartOnBoot(start: Boolean) {
+        scope.launch { preferences.setStartOnBoot(start) }
+    }
+
+    /**
+     * Called from `BOOT_COMPLETED`. Starts the service only when the user enabled boot start and
+     * did not stop the equalizer. Returns true when the service was started.
+     */
+    suspend fun startOnBootIfWanted(): Boolean {
+        if (!preferences.load().shouldStartOnBoot) return false
+        return startService()
+    }
+
+    private fun startService(): Boolean = try {
+        ContextCompat.startForegroundService(context, Intent(context, EqualizerService::class.java))
+        true
+    } catch (e: IllegalStateException) {
+        // ForegroundServiceStartNotAllowedException (API 31+) is an IllegalStateException.
+        Log.w(TAG, "Starting the equalizer service was not allowed", e)
+        false
     }
 
     private companion object {

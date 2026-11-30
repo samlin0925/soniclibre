@@ -8,6 +8,7 @@ SonicLibre 不收集、不儲存、也不傳送任何個人資料。App 沒有�
 | `MODIFY_AUDIO_SETTINGS` | 建立並控制等化器、Bass Boost、Virtualizer 等音效。 |
 | `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_SPECIAL_USE` | 以前景服務在背景持續運作，讓你在其他 App 聽音樂時等化器仍然生效。服務執行期間會顯示常駐通知。 |
 | `POST_NOTIFICATIONS`（Android 13 以上） | 顯示常駐通知與快速控制（開關等化器、浮動面板、停止）。可以拒絕；拒絕後等化器仍可運作，只是看不到通知控制。 |
+| `RECEIVE_BOOT_COMPLETED` | 選用的「開機後自動啟動」（預設關閉）：裝置開機完成時啟動等化器，例如車機每次發動時。關閉此選項時，SonicLibre 收到開機通知後不做任何事。 |
 | `SYSTEM_ALERT_WINDOW`（顯示在其他應用程式上層） | 選用的浮動面板，讓你不必切回 SonicLibre 就能調整等化器。需在系統設定中由你手動允許；不允許時只是無法使用浮動面板。面板只顯示 SonicLibre 自己的控制項，不讀取其他 App 的畫面內容。 |
 
 ## 套件可見性（`<queries>`）
@@ -21,4 +22,4 @@ SonicLibre 宣告可查詢「有桌面圖示的 App」，只用於把播放器�
 - 不使用 `NotificationListenerService`、`AccessibilityService` 或 `DUMP` 權限偵測播放狀態。
 
 ## 資料保存
-設定與自訂預設只存放在裝置上。Android 的自動備份可能會備份這些設定（由系統與你的 Google 帳號設定決定，SonicLibre 本身不上傳任何資料）。
+設定與自訂預設只存放在裝置上（包括背景執行與開機自動啟動的選擇）。Android 的自動備份可能會備份這些設定（由系統與你的 Google 帳號設定決定，SonicLibre 本身不上傳任何資料）。
