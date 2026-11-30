@@ -187,16 +187,7 @@ fun SettingsScreen(
             )
 
             SectionHeader(R.string.settings_section_backup)
-            SettingsItem(
-                title = stringResource(R.string.settings_export_presets),
-                summary = stringResource(R.string.settings_not_available_yet),
-                enabled = false,
-            )
-            SettingsItem(
-                title = stringResource(R.string.settings_import_presets),
-                summary = stringResource(R.string.settings_not_available_yet),
-                enabled = false,
-            )
+            PresetBackupSection()
 
             SectionHeader(R.string.settings_section_about)
             SettingsItem(title = stringResource(R.string.settings_version), summary = BuildConfig.VERSION_NAME)

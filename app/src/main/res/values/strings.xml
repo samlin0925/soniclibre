@@ -188,6 +188,56 @@
     <string name="overlay_hidden_hint">Floating button hidden. Turn it back on from the notification or Settings.</string>
 
     <!-- Developer tools (debug builds only, not translated) -->
+    <!-- Preset backup (JSON) -->
+    <plurals name="backup_export_summary">
+        <item quantity="one">Save %1$d custom preset to a file</item>
+        <item quantity="other">Save all %1$d custom presets to a file</item>
+    </plurals>
+    <string name="backup_export_none">No custom presets to export yet</string>
+    <string name="backup_import_summary">Add presets from a SonicLibre preset file (.json)</string>
+    <string name="backup_export_title">Export presets</string>
+    <string name="backup_import_title">Import presets</string>
+    <plurals name="backup_exported">
+        <item quantity="one">Exported %1$d preset.</item>
+        <item quantity="other">Exported %1$d presets.</item>
+    </plurals>
+    <string name="backup_export_failed">The file could not be written. Try another location.</string>
+    <plurals name="backup_review_count">
+        <item quantity="one">%1$d preset can be imported.</item>
+        <item quantity="other">%1$d presets can be imported.</item>
+    </plurals>
+    <plurals name="backup_review_conflicts">
+        <item quantity="one">%1$d of them has the same name as a preset you already have:</item>
+        <item quantity="other">%1$d of them have the same name as presets you already have:</item>
+    </plurals>
+    <string name="backup_conflict_rename">Keep both (add a number to the name)</string>
+    <string name="backup_conflict_skip">Skip them</string>
+    <string name="backup_conflict_overwrite">Replace mine with the imported ones</string>
+    <string name="backup_import_confirm">Import</string>
+    <string name="backup_imported">Added: %1$d · Replaced: %2$d · Skipped: %3$d</string>
+    <plurals name="backup_rejected">
+        <item quantity="one">%1$d preset in the file cannot be imported:</item>
+        <item quantity="other">%1$d presets in the file cannot be imported:</item>
+    </plurals>
+    <string name="backup_rejected_item">#%1$d %2$s: %3$s</string>
+    <string name="backup_unnamed">(no name)</string>
+    <string name="backup_error_read">The file could not be opened.</string>
+    <string name="backup_error_too_large">The file is too large (over 1 MB) to be a preset file.</string>
+    <string name="backup_error_not_json">The file is not a valid preset file.</string>
+    <string name="backup_error_format">This is not a SonicLibre preset file.</string>
+    <string name="backup_error_version">This preset file comes from a newer version of SonicLibre. Update the app to import it.</string>
+    <string name="backup_error_no_presets">The file contains no presets that can be imported.</string>
+    <string name="backup_error_too_many">The file contains too many presets (more than 500).</string>
+    <string name="backup_reject_name">missing name</string>
+    <string name="backup_reject_name_long">name longer than 40 characters</string>
+    <string name="backup_reject_no_points">no curve points</string>
+    <string name="backup_reject_many_points">more than 31 curve points</string>
+    <string name="backup_reject_frequency">frequency outside 20–20000 Hz</string>
+    <string name="backup_reject_duplicate">the same frequency appears twice</string>
+    <string name="backup_reject_gain">gain outside −30 to +30 dB</string>
+    <string name="backup_reject_preamp">preamp outside −30 to +30 dB</string>
+    <string name="backup_reject_strength">effect strength outside 0–1000</string>
+
     <!-- Connected apps and compatibility -->
     <string name="connection_info_title">Connected apps and compatibility</string>
     <string name="connection_info_summary">Where the equalizer applies, and why some apps may not be covered</string>

@@ -2,8 +2,10 @@ package com.soniclibre.app.data
 
 import com.soniclibre.app.domain.model.BuiltInPreset
 import com.soniclibre.app.domain.model.CustomPresets
+import com.soniclibre.app.domain.model.ImportAction
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
+import com.soniclibre.app.domain.model.PresetImport
 import com.soniclibre.app.domain.repository.DeletedPreset
 import com.soniclibre.app.domain.repository.PresetRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +34,10 @@ class InMemoryPresetRepository(
 
     override fun updateCurve(presetId: String, curve: PresetCurve) {
         updateCustoms { CustomPresets.updateCurve(it, presetId, curve) }
+    }
+
+    override fun applyImport(actions: List<ImportAction>) {
+        updateCustoms { PresetImport.apply(it, actions) }
     }
 
     override fun delete(presetId: String): DeletedPreset? {

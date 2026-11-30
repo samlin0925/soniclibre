@@ -7,8 +7,10 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.dataStoreFile
 import com.soniclibre.app.domain.model.BuiltInPreset
 import com.soniclibre.app.domain.model.CustomPresets
+import com.soniclibre.app.domain.model.ImportAction
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
+import com.soniclibre.app.domain.model.PresetImport
 import com.soniclibre.app.domain.repository.DeletedPreset
 import com.soniclibre.app.domain.repository.PresetRepository
 import kotlinx.coroutines.CoroutineScope
@@ -74,6 +76,8 @@ class DataStorePresetRepository(
 
     override fun updateCurve(presetId: String, curve: PresetCurve) =
         change { CustomPresets.updateCurve(it, presetId, curve) }
+
+    override fun applyImport(actions: List<ImportAction>) = change { PresetImport.apply(it, actions) }
 
     override fun delete(presetId: String): DeletedPreset? {
         val list = customs.value

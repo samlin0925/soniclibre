@@ -22,4 +22,4 @@ SonicLibre 宣告可查詢「有桌面圖示的 App」，只用於把播放器�
 - 不使用 `NotificationListenerService`、`AccessibilityService` 或 `DUMP` 權限偵測播放狀態。
 
 ## 資料保存
-設定與自訂預設只存放在裝置上（包括背景執行與開機自動啟動的選擇）。Android 的自動備份可能會備份這些設定（由系統與你的 Google 帳號設定決定，SonicLibre 本身不上傳任何資料）。
+設定與自訂預設只存放在裝置上（包括背景執行與開機自動啟動的選擇）。匯出預設時，檔案只寫到你在系統檔案選擇器中選擇的位置；匯入時只讀取你選擇的那一個檔案。Android 的自動備份可能會備份這些設定（由系統與你的 Google 帳號設定決定，SonicLibre 本身不上傳任何資料）。

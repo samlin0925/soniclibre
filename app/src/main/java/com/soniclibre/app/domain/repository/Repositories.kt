@@ -5,6 +5,7 @@ import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.AudioPreferences
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.FloatingButtonPosition
+import com.soniclibre.app.domain.model.ImportAction
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
@@ -137,6 +138,9 @@ interface PresetRepository {
 
     /** Replaces a custom preset's curve (for "update with the current EQ"). */
     fun updateCurve(presetId: String, curve: PresetCurve)
+
+    /** Applies a planned import (see PresetImport) in one change. */
+    fun applyImport(actions: List<ImportAction>)
 
     /** Returns the deleted preset and its position so it can be restored (undo). */
     fun delete(presetId: String): DeletedPreset?

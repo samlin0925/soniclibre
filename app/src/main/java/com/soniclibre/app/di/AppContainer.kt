@@ -9,6 +9,7 @@ import com.soniclibre.app.data.DataStoreServicePreferencesStore
 import com.soniclibre.app.data.DataStoreEffectSettingsStore
 import com.soniclibre.app.data.DataStorePresetRepository
 import com.soniclibre.app.data.DataStoreSettingsRepository
+import com.soniclibre.app.data.PresetFiles
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.EffectEngineLifecycle
@@ -49,6 +50,7 @@ class AppContainer(context: Context) {
     val serviceLauncher = EqualizerServiceLauncher(appContext, servicePreferences, appScope)
     val overlayPermission = OverlayPermission(appContext)
     val powerSettings = PowerSettings(appContext)
+    val presetFiles = PresetFiles(appContext)
     /** Debug builds only; null in release (see `VariantRepositories.kt`). */
     val testSignalPlayer: TestSignalPlayer? = createTestSignalPlayer(appContext, audioEffectController)
 }
