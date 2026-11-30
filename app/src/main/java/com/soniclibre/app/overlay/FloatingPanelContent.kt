@@ -66,9 +66,26 @@ internal fun FloatingPanelContent(
     screenHeightPx: Int,
     onExpand: () -> Unit,
     onCollapse: () -> Unit,
+    onHide: () -> Unit,
+    onDragStart: () -> Unit,
     onDrag: (dx: Float, dy: Float) -> Unit,
     onDragEnd: () -> Unit,
 ) {
+    val viewModel: EqualizerViewModel = viewModel(factory = EqualizerViewModel.Factory)
+
+    OverlayTheme {
+        if (expanded) {
+            val maxHeight = with(LocalDensity.current) { (screenHeightPx * 0.85f).toDp() }
+            QuickPanel(viewModel = viewModel, maxHeight = maxHeight, onCollapse = onCollapse, onHide = onHide)
+        } else {
+            FloatingButton(viewModel, onExpand, onDragStart, onDrag, onDragEnd)
+        }
+    }
+}
+
+/** The app theme as chosen in Settings, for windows shown outside the Activity. */
+@Composable
+internal fun OverlayTheme(content: @Composable () -> Unit) {
     val container = (LocalContext.current.applicationContext as SonicLibreApplication).container
     val settings by container.settingsRepository.settings.collectAsStateWithLifecycle()
     val darkTheme = when (settings.themeMode) {
@@ -76,28 +93,14 @@ internal fun FloatingPanelContent(
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
-    val viewModel: EqualizerViewModel = viewModel(factory = EqualizerViewModel.Factory)
-
-    SonicLibreTheme(darkTheme = darkTheme, dynamicColor = settings.dynamicColor) {
-        if (expanded) {
-            val maxHeight = with(LocalDensity.current) { (screenHeightPx * 0.85f).toDp() }
-            QuickPanel(
-                viewModel = viewModel,
-                maxHeight = maxHeight,
-                onCollapse = onCollapse,
-                // Turning the setting off removes the panel; the notification or Settings brings it back.
-                onHide = { container.settingsRepository.setFloatingPanelEnabled(false) },
-            )
-        } else {
-            FloatingButton(viewModel, onExpand, onDrag, onDragEnd)
-        }
-    }
+    SonicLibreTheme(darkTheme = darkTheme, dynamicColor = settings.dynamicColor, content = content)
 }
 
 @Composable
 private fun FloatingButton(
     viewModel: EqualizerViewModel,
     onExpand: () -> Unit,
+    onDragStart: () -> Unit,
     onDrag: (dx: Float, dy: Float) -> Unit,
     onDragEnd: () -> Unit,
 ) {
@@ -113,7 +116,11 @@ private fun FloatingButton(
             .padding(4.dp)
             .size(56.dp)
             .pointerInput(Unit) {
-                detectDragGestures(onDragEnd = onDragEnd, onDragCancel = onDragEnd) { change, drag ->
+                detectDragGestures(
+                    onDragStart = { onDragStart() },
+                    onDragEnd = onDragEnd,
+                    onDragCancel = onDragEnd,
+                ) { change, drag ->
                     change.consume()
                     onDrag(drag.x, drag.y)
                 }

@@ -171,6 +171,7 @@
     <string name="overlay_advanced">Adjust (dB)</string>
     <string name="overlay_less">Fewer controls</string>
     <string name="overlay_hide">Hide button</string>
+    <string name="overlay_hidden_hint">Floating button hidden. Turn it back on from the notification or Settings.</string>
 
     <!-- Developer tools (debug builds only, not translated) -->
     <string name="dev_section" translatable="false">Developer tools</string>

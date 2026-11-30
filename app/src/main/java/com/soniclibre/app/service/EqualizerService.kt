@@ -7,8 +7,10 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
+import android.widget.Toast
 import androidx.core.app.ServiceCompat
 import com.soniclibre.app.BuildConfig
+import com.soniclibre.app.R
 import com.soniclibre.app.SonicLibreApplication
 import com.soniclibre.app.audio.AudioSessionBroadcastReceiver
 import com.soniclibre.app.overlay.FloatingPanel
@@ -50,7 +52,7 @@ class EqualizerService : Service() {
         container.effectEngineLifecycle.activate()
         unregisterReceiver = AudioSessionBroadcastReceiver(container.audioSessionBinder).register(this)
 
-        floatingPanel = FloatingPanel(this)
+        floatingPanel = FloatingPanel(this, onDismissRequest = ::dismissFloatingPanel)
 
         scope.launch {
             combine(container.audioEffectsRepository.state, overlayAvailable()) { state, overlay ->
@@ -111,6 +113,12 @@ class EqualizerService : Service() {
         combine(container.settingsRepository.settings, container.overlayPermission.granted) { settings, granted ->
             if (granted) settings.floatingPanelEnabled else null
         }
+
+    /** "Hide button" or a drop on the dismiss target: turn the panel off and say how to get it back. */
+    private fun dismissFloatingPanel() {
+        container.settingsRepository.setFloatingPanelEnabled(false)
+        Toast.makeText(this, R.string.overlay_hidden_hint, Toast.LENGTH_LONG).show()
+    }
 
     private fun setFloatingPanelShown(shown: Boolean) {
         if (!shown) {

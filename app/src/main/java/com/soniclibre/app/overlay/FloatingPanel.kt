@@ -7,8 +7,10 @@ import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.os.Build
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.compose.runtime.mutableIntStateOf
@@ -31,8 +33,16 @@ import kotlin.math.roundToInt
  *
  * The button position is kept while the service runs and pulled back on screen when the screen
  * size changes.
+ *
+ * Drag to dismiss: while the button is dragged, a target appears at the bottom centre. Inside its
+ * capture radius the button snaps onto it (with a haptic tick); releasing there calls
+ * [onDismissRequest], the same as "Hide button" in the panel. Releasing elsewhere snaps the button
+ * to the nearest side edge as usual.
  */
-internal class FloatingPanel(private val service: Service) {
+internal class FloatingPanel(
+    private val service: Service,
+    private val onDismissRequest: () -> Unit,
+) {
 
     private val windowManager = service.getSystemService(WindowManager::class.java)
     private val expanded = mutableStateOf(false)
@@ -43,6 +53,15 @@ internal class FloatingPanel(private val service: Service) {
     /** Collapsed button position (top-left, px); null until first shown. */
     private var buttonX: Int? = null
     private var buttonY = 0
+
+    /** Drag state: the finger-following position, before snapping onto the dismiss target. */
+    private var dragX = 0
+    private var dragY = 0
+    private var dragStartX = 0
+    private var dragStartY = 0
+    private var dismissTarget: DismissTarget? = null
+    private var dismissWindow: DismissTargetWindow? = null
+    private var captured = false
 
     val isShown: Boolean get() = root != null
 
@@ -57,8 +76,10 @@ internal class FloatingPanel(private val service: Service) {
                     screenHeightPx = screenHeightPx.intValue,
                     onExpand = { setExpanded(true) },
                     onCollapse = { setExpanded(false) },
+                    onHide = onDismissRequest,
+                    onDragStart = ::startDrag,
                     onDrag = ::dragBy,
-                    onDragEnd = ::snapToEdge,
+                    onDragEnd = ::endDrag,
                 )
             }
         }
@@ -80,6 +101,7 @@ internal class FloatingPanel(private val service: Service) {
         }
         root = newRoot
         owner = newOwner
+        dismissWindow = DismissTargetWindow(service, windowManager, newOwner)
         // The button size is only known after layout; then put it fully on screen.
         newRoot.post {
             if (root === newRoot && !expanded.value) {
@@ -91,6 +113,10 @@ internal class FloatingPanel(private val service: Service) {
 
     fun hide() {
         val current = root ?: return
+        dismissWindow?.hide()
+        dismissWindow = null
+        dismissTarget = null
+        captured = false
         runCatching { windowManager.removeViewImmediate(current) }
         owner?.onRemove()
         root = null
@@ -112,12 +138,87 @@ internal class FloatingPanel(private val service: Service) {
         update(if (value) expandedParams() else collapsedParams())
     }
 
+    private fun startDrag() {
+        if (root == null || expanded.value) return
+        dragStartX = buttonX ?: 0
+        dragStartY = buttonY
+        dragX = dragStartX
+        dragY = dragStartY
+        captured = false
+        val target = placeDismissTarget()
+        dismissTarget = target
+        dismissWindow?.show(target)
+    }
+
     private fun dragBy(dx: Float, dy: Float) {
+        val view = root ?: return
         if (expanded.value) return
-        buttonX = (buttonX ?: 0) + dx.roundToInt()
-        buttonY += dy.roundToInt()
+        dragX += dx.roundToInt()
+        dragY += dy.roundToInt()
+        buttonX = dragX
+        buttonY = dragY
         clampButton()
+        dragX = buttonX ?: 0
+        dragY = buttonY
+
+        val target = dismissTarget
+        val nowCaptured = target != null && target.captures(
+            x = dragX + view.width / 2,
+            y = dragY + view.height / 2,
+            radius = target.size,
+        )
+        if (nowCaptured && target != null) {
+            // Magnet: centre the button on the target while the finger stays in range.
+            buttonX = target.centerX - view.width / 2
+            buttonY = target.centerY - view.height / 2
+        }
+        if (nowCaptured != captured) {
+            captured = nowCaptured
+            dismissWindow?.setCaptured(nowCaptured)
+            if (nowCaptured) view.performHapticFeedback(captureHaptic())
+        }
         update(collapsedParams())
+    }
+
+    private fun endDrag() {
+        dismissWindow?.hide()
+        dismissTarget = null
+        if (captured) {
+            captured = false
+            // Next time the button appears where it was before this drag, not on the target.
+            buttonX = dragStartX
+            buttonY = dragStartY
+            onDismissRequest()
+            return
+        }
+        snapToEdge()
+    }
+
+    private fun placeDismissTarget(): DismissTarget {
+        val screen = screenBounds()
+        val density = service.resources.displayMetrics.density
+        return DismissTarget.place(
+            screenWidth = screen.width(),
+            screenHeight = screen.height(),
+            bottomInset = bottomInset(),
+            size = (DismissTargetBoxSize.value * density).roundToInt(),
+            margin = (DISMISS_MARGIN_DP * density).roundToInt(),
+        )
+    }
+
+    /** Navigation bar and display cutout at the bottom, so the target stays clear of them. */
+    private fun bottomInset(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        windowManager.currentWindowMetrics.windowInsets
+            .getInsets(WindowInsets.Type.navigationBars() or WindowInsets.Type.displayCutout())
+            .bottom
+    } else {
+        0
+    }
+
+    private fun captureHaptic() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        HapticFeedbackConstants.CONFIRM
+    } else {
+        HapticFeedbackConstants.VIRTUAL_KEY
     }
 
     private fun snapToEdge() {
@@ -174,6 +275,11 @@ internal class FloatingPanel(private val service: Service) {
     } else {
         val metrics = service.resources.displayMetrics
         Rect(0, 0, metrics.widthPixels, metrics.heightPixels)
+    }
+
+    private companion object {
+        /** Gap between the dismiss target box and the bottom inset. */
+        const val DISMISS_MARGIN_DP = 24
     }
 
     /** Collapses the panel on back or on a touch outside it. */
