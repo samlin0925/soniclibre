@@ -1,0 +1,79 @@
+# SonicLibre 術語對照表
+
+翻譯時請依此表用詞，全 App（主畫面、通知、浮動面板、桌面小工具、說明文字）保持一致。修改用詞時，請同時更新此表與所有出現該詞的字串。
+
+- 所有翻譯目前都是 **AI 產生的初稿（2026-11-30）**，待母語者校對，見 [TRANSLATION_REVIEW.md](TRANSLATION_REVIEW.md)。
+- 單位符號 Hz、kHz、dB 在所有語言中保持不變；數字的小數點符號依語系格式化（例如德文 `1,5 kHz`）。
+- `SonicLibre`、`Dolby`、`Android`、`Apache License 2.0` 及品牌名稱（Xiaomi、Huawei）不翻譯。
+
+## 核心用語
+
+| English | 繁體中文 | 简体中文 | 日本語 | 한국어 | Español | Français | Deutsch | Português (BR) |
+|---|---|---|---|---|---|---|---|---|
+| Equalizer | 等化器 | 均衡器 | イコライザー | 이퀄라이저 | Ecualizador | Égaliseur | Equalizer | Equalizador |
+| EQ（縮寫） | EQ | EQ | EQ | EQ | EQ | EQ | EQ | EQ |
+| Preset | 預設集 | 预设 | プリセット | 프리셋 | Preajuste | Préréglage | Preset | Predefinição |
+| Built-in / Custom (preset) | 內建／自訂 | 内置／自定义 | 内蔵／カスタム | 기본 제공／사용자 지정 | Integrados／Personalizados | Intégrés／Personnalisés | Integriert／Eigene | Integradas／Personalizadas |
+| Band | 頻段 | 频段 | バンド | 밴드 | Banda | Bande | Band | Banda |
+| Preamp | 前級增益 | 前置增益 | プリアンプ | 프리앰프 | Preamplificador | Préampli | Vorverstärkung | Pré-amplificador |
+| Limiter | 限幅器 | 限幅器 | リミッター | 리미터 | Limitador | Limiteur | Limiter | Limitador |
+| Bass Boost (effect) | 低音增強 | 低音增强 | 低音ブースト | 베이스 부스트 | Refuerzo de graves | Amplification des basses | Bassverstärkung | Reforço de graves |
+| Virtualizer | 虛擬環繞 | 虚拟环绕 | バーチャライザー | 버추얼라이저 | Virtualizador | Virtualiseur | Virtualizer | Virtualizador |
+| Dynamics processing | 動態處理 | 动态处理 | ダイナミクス処理 | 다이내믹스 프로세싱 | Procesamiento dinámico | Traitement dynamique | Dynamikverarbeitung | Processamento dinâmico |
+| Engine | 引擎 | 引擎 | エンジン | 엔진 | Motor | Moteur | Engine | Mecanismo |
+| Gain | 增益 | 增益 | ゲイン | 게인 | Ganancia | Gain | Verstärkung | Ganho |
+| Floating panel | 浮動面板 | 悬浮面板 | フローティングパネル | 플로팅 패널 | Panel flotante | Panneau flottant | Schwebendes Bedienfeld | Painel flutuante |
+| Floating button | 浮動按鈕 | 悬浮按钮 | フローティングボタン | 플로팅 버튼 | Botón flotante | Bouton flottant | Schwebende Schaltfläche | Botão flutuante |
+| Quick panel | 快速面板 | 快捷面板 | クイックパネル | 빠른 패널 | Panel rápido | Panneau rapide | Schnellfeld | Painel rápido |
+| Home widget | 桌面小工具 | 桌面小部件 | ウィジェット | 위젯 | Widget | Widget | Widget | Widget |
+| App | App | 应用 | アプリ | 앱 | App | Appli | App | App |
+| Player | 播放器 | 播放器 | プレーヤー | 플레이어 | Reproductor | Lecteur | Player | Player |
+
+## 連接方式與狀態
+
+| English | 繁體中文 | 简体中文 | 日本語 | 한국어 | Español | Français | Deutsch | Português (BR) |
+|---|---|---|---|---|---|---|---|---|
+| Apply to（設定名稱） | 套用到 | 应用到 | 適用先 | 적용 대상 | Aplicar a | Appliquer à | Anwenden auf | Aplicar a |
+| All audio（模式） | 所有音訊 | 所有音频 | すべてのオーディオ | 모든 오디오 | Todo el audio | Tout l’audio | Gesamter Ton | Todo o áudio |
+| Apps that connect（模式） | 會連接的 App | 会连接的应用 | 接続するアプリ | 연결하는 앱 | Apps que se conectan | Applis qui se connectent | Apps, die sich verbinden | Apps que se conectam |
+| Global audio output | 全域音訊輸出 | 全局音频输出 | グローバルオーディオ出力 | 전역 오디오 출력 | Salida de audio global | Sortie audio globale | Globale Audioausgabe | Saída de áudio global |
+| Announce (audio to equalizers) | 公告（音訊） | 公布（音频） | （オーディオを）通知する | （오디오를）알리다 | Anunciar | Signaler | Melden | Anunciar |
+| Not confirmed | 未確認 | 未确认 | 未確認 | 확인 안 됨 | Sin confirmar | Non confirmé | Nicht bestätigt | Não confirmado |
+| Check (listening test) | 檢查 | 检查 | 確認 | 확인 | Comprobar | Vérifier | Prüfen | Verificar |
+| Another app has control | 由另一個 App 控制 | 由另一个应用控制 | 別のアプリが制御中 | 다른 앱이 제어 중 | Otra app tiene el control | Contrôlé par une autre appli | Von einer anderen App gesteuert | Outro app tem o controle |
+| Stopped | 已停止 | 已停止 | 停止中／停止しています | 중지됨 | Detenido | Arrêté | Beendet | Parado |
+| Run in background | 在背景執行 | 在后台运行 | バックグラウンドで実行 | 백그라운드에서 실행 | Ejecutar en segundo plano | Exécuter en arrière-plan | Im Hintergrund ausführen | Executar em segundo plano |
+| Battery optimization | 電池最佳化 | 电池优化 | バッテリーの最適化 | 배터리 최적화 | Optimización de batería | Optimisation de la batterie | Akkuoptimierung | Otimização de bateria |
+| Auto-start | 自動啟動 | 自启动 | 自動起動 | 자동 시작 | Inicio automático | Démarrage automatique | Autostart | Inicialização automática |
+
+## 內建預設名稱
+
+各語言採用當地常見的音樂類型譯名；未翻譯者為當地慣用的英文。
+
+| English | 繁體中文 | 简体中文 | 日本語 | 한국어 | Español | Français | Deutsch | Português (BR) |
+|---|---|---|---|---|---|---|---|---|
+| Flat | 平坦 | 平直 | フラット | 플랫 | Plano | Plat | Neutral | Plano |
+| Normal | 標準 | 标准 | ノーマル | 노멀 | Normal | Normal | Normal | Normal |
+| Bass Boost | 低音增強 | 低音增强 | 低音ブースト | 베이스 부스트 | Refuerzo de graves | Amplification des basses | Bassverstärkung | Reforço de graves |
+| Treble Boost | 高音增強 | 高音增强 | 高音ブースト | 트레블 부스트 | Refuerzo de agudos | Amplification des aigus | Höhenverstärkung | Reforço de agudos |
+| Vocal | 人聲 | 人声 | ボーカル | 보컬 | Voz | Voix | Gesang | Voz |
+| Rock | 搖滾 | 摇滚 | ロック | 록 | Rock | Rock | Rock | Rock |
+| Pop | 流行 | 流行 | ポップ | 팝 | Pop | Pop | Pop | Pop |
+| Classical | 古典 | 古典 | クラシック | 클래식 | Clásica | Classique | Klassik | Clássica |
+| Jazz | 爵士 | 爵士 | ジャズ | 재즈 | Jazz | Jazz | Jazz | Jazz |
+| Dance | 舞曲 | 舞曲 | ダンス | 댄스 | Dance | Dance | Dance | Dance |
+| Acoustic | 原聲 | 原声 | アコースティック | 어쿠스틱 | Acústica | Acoustique | Akustik | Acústica |
+| Podcast | Podcast | 播客 | ポッドキャスト | 팟캐스트 | Pódcast | Podcast | Podcast | Podcast |
+
+## 語氣與格式
+
+| 語言 | 稱呼 | 引號 | 其他 |
+|---|---|---|---|
+| 繁體中文 | 你 | 「」 | 全形標點；「App」不譯 |
+| 简体中文 | 你 | “” | 全角标点；App 译为「应用」 |
+| 日本語 | です・ます調 | 「」 | 半角スペースで英数字を区切る |
+| 한국어 | 해요체／합니다체（說明文） | '' | 按鈕用名詞形（예: 저장, 취소） |
+| Español | tú | «» | |
+| Français | vous | « » | 冒號、分號、問號、驚嘆號、引號內側使用不換行空格（U+00A0） |
+| Deutsch | du | „“ | |
+| Português (BR) | você | “” | |

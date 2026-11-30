@@ -1,6 +1,7 @@
 package com.soniclibre.app
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
@@ -16,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soniclibre.app.domain.model.ThemeMode
+import com.soniclibre.app.locale.AppLocales
 import com.soniclibre.app.ui.SonicLibreApp
 import com.soniclibre.app.ui.theme.SonicLibreTheme
 
@@ -26,6 +28,11 @@ class MainActivity : ComponentActivity() {
     // The result does not matter: the service works either way, and Settings explains what is
     // missing when notifications are off.
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    /** Android 8–12: apply the in-app language (Android 13+ does it itself). */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocales.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

@@ -13,6 +13,7 @@ import com.soniclibre.app.MainActivity
 import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.HomeWidgetState
 import com.soniclibre.app.domain.model.PresetLabel
+import com.soniclibre.app.locale.AppLocales
 import com.soniclibre.app.service.scopeText
 import com.soniclibre.app.ui.common.labelRes
 
@@ -22,10 +23,15 @@ import com.soniclibre.app.ui.common.labelRes
  * the layout from the actual size itself; older versions choose from the size options the
  * launcher reports.
  */
-class HomeWidgetRenderer(private val context: Context) {
+class HomeWidgetRenderer(private val appContext: Context) {
 
-    fun render(state: HomeWidgetState, options: Bundle, defaultMedium: Boolean): RemoteViews =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    /** Strings in the app language (Android 8–12 keep it themselves, see AppLocales). */
+    private lateinit var context: Context
+
+
+    fun render(state: HomeWidgetState, options: Bundle, defaultMedium: Boolean): RemoteViews {
+        context = AppLocales.wrap(appContext)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             RemoteViews(
                 mapOf(
                     SizeF(0f, 0f) to build(state, R.layout.widget_small),
@@ -35,6 +41,7 @@ class HomeWidgetRenderer(private val context: Context) {
         } else {
             build(state, if (isMedium(options, defaultMedium)) R.layout.widget_medium else R.layout.widget_small)
         }
+    }
 
     /** Pre-Android 12: portrait shows the min width and max height; 0 means the launcher did not say. */
     private fun isMedium(options: Bundle, default: Boolean): Boolean {

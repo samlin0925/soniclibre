@@ -13,6 +13,7 @@ import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.EffectScope
 import com.soniclibre.app.domain.model.effectScope
+import com.soniclibre.app.locale.AppLocales
 
 /** Builds and updates the ongoing service notification. All text comes from string resources. */
 class EqualizerNotifications(private val context: Context) {
@@ -28,8 +29,8 @@ class EqualizerNotifications(private val context: Context) {
     fun ensureChannel() {
         // Low importance: no sound, no vibration, no heads-up.
         val channel = NotificationChannelCompat.Builder(CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_LOW)
-            .setName(context.getString(R.string.notification_channel_name))
-            .setDescription(context.getString(R.string.notification_channel_description))
+            .setName(localized().getString(R.string.notification_channel_name))
+            .setDescription(localized().getString(R.string.notification_channel_description))
             .setShowBadge(false)
             .build()
         manager.createNotificationChannel(channel)
@@ -40,7 +41,7 @@ class EqualizerNotifications(private val context: Context) {
 
     fun build(content: Content): Notification = NotificationCompat.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_nav_equalizer)
-        .setContentTitle(context.getString(R.string.app_name))
+        .setContentTitle(localized().getString(R.string.app_name))
         .setContentText(content.text)
         .setContentIntent(openAppIntent())
         .setOngoing(true)
@@ -51,7 +52,7 @@ class EqualizerNotifications(private val context: Context) {
         .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         .addAction(
             0,
-            context.getString(
+            localized().getString(
                 if (content.equalizerEnabled) R.string.notification_action_eq_off else R.string.notification_action_eq_on,
             ),
             serviceIntent(EqualizerService.ACTION_TOGGLE_EQUALIZER, REQUEST_TOGGLE),
@@ -60,7 +61,7 @@ class EqualizerNotifications(private val context: Context) {
             content.floatingPanelShown?.let { shown ->
                 addAction(
                     0,
-                    context.getString(
+                    localized().getString(
                         if (shown) {
                             R.string.notification_action_hide_panel
                         } else {
@@ -73,7 +74,7 @@ class EqualizerNotifications(private val context: Context) {
         }
         .addAction(
             0,
-            context.getString(R.string.notification_action_stop),
+            localized().getString(R.string.notification_action_stop),
             serviceIntent(EqualizerService.ACTION_STOP, REQUEST_STOP),
         )
         .build()
@@ -86,11 +87,14 @@ class EqualizerNotifications(private val context: Context) {
 
     private fun statusText(state: AudioEffectsState): String = when (val scope = state.effectScope()) {
         // Only seen while the service is starting, before the engine is activated.
-        EffectScope.Stopped -> context.getString(
+        EffectScope.Stopped -> localized().getString(
             if (state.equalizerEnabled) R.string.notification_waiting else R.string.notification_eq_off,
         )
-        else -> scopeText(context, scope)
+        else -> scopeText(localized(), scope)
     }
+
+    /** Strings in the app language (Android 8–12 keep it themselves, see AppLocales). */
+    private fun localized(): Context = AppLocales.wrap(context)
 
     private fun openAppIntent(): PendingIntent = PendingIntent.getActivity(
         context,

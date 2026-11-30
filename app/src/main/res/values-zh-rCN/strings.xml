@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简体中文。AI 生成的翻译初稿（2026-11-30），待母语者校对；术语见 docs/GLOSSARY.md。 -->
+<resources>
+    <!-- Navigation -->
+    <string name="nav_equalizer">均衡器</string>
+    <string name="nav_presets">预设</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Units -->
+    <string name="unit_hz">%1$s Hz</string>
+    <string name="unit_khz">%1$s kHz</string>
+    <string name="unit_db">%1$s dB</string>
+    <string name="unit_percent">%1$d%%</string>
+
+    <!-- Common actions -->
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_undo">撤销</string>
+    <string name="action_rename">重命名</string>
+    <string name="action_delete">删除</string>
+
+    <!-- Effect status -->
+    <string name="status_stopped">SonicLibre 已停止。你的设置会保留，并在再次运行时应用。</string>
+    <string name="action_start">启动</string>
+    <string name="status_not_connected">尚未连接任何应用。音乐开始播放时会应用你的设置；如果音乐已在播放，请暂停后再播放一次。</string>
+    <string name="status_unsupported">此设备不提供均衡器。</string>
+    <string name="status_no_control">另一个应用正在控制音效。控制权恢复后，SonicLibre 会重新应用你的设置。</string>
+    <string name="status_error">无法启动均衡器。</string>
+    <string name="status_global_unverified">均衡器已应用到所有音频输出，但 SonicLibre 无法确定此设备是否真正支持。点按“检查”以通过聆听确认。</string>
+    <string name="status_global_unsupported">此设备不支持全局音效。均衡器只对会连接 SonicLibre 的应用有效。</string>
+    <string name="status_global_unavailable">全局音效暂时不可用，例如另一个应用正在控制。恢复之前，均衡器只对会连接 SonicLibre 的应用有效。</string>
+
+    <!-- Connected sessions -->
+    <string name="session_status_active">生效中</string>
+    <string name="session_status_no_control">由另一个应用控制</string>
+    <string name="session_status_error">无法应用音效</string>
+    <string name="session_unknown_app">未知应用</string>
+    <string name="session_status_bypassed">由全局音频输出处理</string>
+    <string name="summary_global">已应用到所有音频</string>
+    <string name="summary_global_unverified">已应用到所有音频 · 未确认</string>
+    <string name="summary_one_app">已应用到 %1$s</string>
+    <plurals name="summary_more_apps">
+        <item quantity="other">已应用到 %1$s 和其他 %2$d 个应用</item>
+    </plurals>
+    <string name="summary_details">详细信息</string>
+    <string name="summary_hide">隐藏</string>
+
+    <!-- Equalizer -->
+    <string name="eq_enable">均衡器</string>
+    <string name="eq_no_bands">SonicLibre 连接到音频后，均衡器频段会显示在这里。</string>
+    <string name="eq_reset">重置为 0 dB</string>
+    <string name="eq_advanced">高级</string>
+    <string name="eq_engine_dynamics">引擎：动态处理</string>
+    <string name="eq_engine_equalizer">引擎：设备均衡器</string>
+    <string name="eq_engine_equalizer_hint">频段数、前置增益和限幅器需要动态处理，但此处不可用。频段由设备提供。</string>
+    <string name="eq_band_count">频段</string>
+    <plurals name="eq_band_count_option">
+        <item quantity="other">%1$d 段</item>
+    </plurals>
+    <string name="eq_preamp">前置增益</string>
+    <string name="eq_preamp_hint">提升频段时请调低，以免失真</string>
+    <string name="eq_limiter">限幅器</string>
+    <string name="eq_limiter_hint">声音过大时防止削波失真</string>
+    <string name="effect_bass_boost">低音增强</string>
+    <string name="effect_bass_boost_unsupported">此设备不支持</string>
+    <string name="effect_virtualizer">虚拟环绕</string>
+    <string name="effect_virtualizer_unsupported">此设备不支持</string>
+    <string name="effect_virtualizer_hint">佩戴耳机时效果最佳</string>
+
+    <!-- Presets -->
+    <string name="preset_label">预设</string>
+    <string name="preset_none">无</string>
+    <string name="preset_modified_suffix">%1$s（已修改）</string>
+    <string name="preset_save_as">另存为…</string>
+    <string name="preset_save_current">保存当前设置</string>
+    <string name="preset_save_title">保存预设</string>
+    <string name="preset_rename_title">重命名预设</string>
+    <string name="preset_update_current">用当前 EQ 更新</string>
+    <string name="preset_name_label">名称</string>
+    <string name="preset_name_error_blank">请输入名称</string>
+    <plurals name="preset_name_error_too_long">
+        <item quantity="other">请使用不超过 %1$d 个字符</item>
+    </plurals>
+    <string name="preset_name_error_duplicate">已有同名预设</string>
+    <string name="preset_deleted">已删除“%1$s”</string>
+    <string name="presets_built_in">内置</string>
+    <string name="presets_custom">自定义</string>
+    <string name="presets_custom_empty">还没有自定义预设。调整均衡器后，即可保存为预设。</string>
+
+    <string name="preset_flat">平直</string>
+    <string name="preset_normal">标准</string>
+    <string name="preset_bass_boost">低音增强</string>
+    <string name="preset_treble_boost">高音增强</string>
+    <string name="preset_vocal">人声</string>
+    <string name="preset_rock">摇滚</string>
+    <string name="preset_pop">流行</string>
+    <string name="preset_classical">古典</string>
+    <string name="preset_jazz">爵士</string>
+    <string name="preset_dance">舞曲</string>
+    <string name="preset_acoustic">原声</string>
+    <string name="preset_podcast">播客</string>
+
+    <!-- Settings -->
+    <string name="settings_section_appearance">外观</string>
+    <string name="settings_section_language">语言</string>
+    <string name="settings_section_audio">音频</string>
+    <string name="settings_background_service">在后台运行</string>
+    <string name="settings_background_service_summary">使用其他应用时让均衡器持续工作</string>
+    <string name="settings_service_start_failed">Android 不允许 SonicLibre 启动。请打开 SonicLibre 后重试。</string>
+    <string name="settings_notifications_off">通知已关闭，因此不会在通知栏显示快捷控件。均衡器仍会工作。</string>
+    <string name="settings_notifications_open">通知设置</string>
+    <string name="settings_floating_panel">悬浮面板</string>
+    <string name="settings_floating_panel_summary">在其他应用上方显示按钮，快速调整均衡器</string>
+    <string name="settings_floating_panel_needs_permission">需要“显示在其他应用的上层”权限。点按即可允许。</string>
+    <string name="settings_floating_panel_unavailable">此设备不提供“显示在其他应用的上层”设置，因此无法使用悬浮面板。</string>
+    <string name="settings_floating_panel_needs_service">SonicLibre 在后台运行时显示</string>
+    <string name="settings_start_on_boot">重启后自动启动</string>
+    <string name="settings_start_on_boot_summary">设备开机时启动均衡器，例如每次启动汽车时。部分手机还需要在系统设置中允许 SonicLibre 自启动。</string>
+    <string name="settings_background_guide">让 SonicLibre 保持运行</string>
+    <string name="settings_background_guide_ok">SonicLibre 的电池优化已关闭。点按查看自启动提示。</string>
+    <string name="settings_background_guide_optimized">电池优化可能会让均衡器在后台停止。点按查看如何允许。</string>
+    <string name="guide_title">让 SonicLibre 保持运行</string>
+    <string name="guide_intro">部分手机会为了省电关闭后台应用，即使该应用正在显示通知。如果均衡器一段时间后停止，请在以下设置中允许 SonicLibre。</string>
+    <string name="guide_battery_title">1. 电池优化</string>
+    <string name="guide_battery_optimized">目前对 SonicLibre 开启。请在打开的列表中找到 SonicLibre，选择“不优化”（或“无限制”）。</string>
+    <string name="guide_battery_ok">已对 SonicLibre 关闭。</string>
+    <string name="guide_battery_open">打开电池设置</string>
+    <string name="guide_autostart_title">2. 自启动与后台活动</string>
+    <string name="guide_autostart_vendor">这部手机有自己的自启动设置。请在其中允许 SonicLibre，使其能保持运行并在重启后启动。界面和名称因系统版本而异。</string>
+    <string name="guide_autostart_generic">部分手机的应用信息界面有额外开关，例如“自启动”、“后台活动”或“电池：无限制”。看到时请为 SonicLibre 开启。</string>
+    <string name="guide_autostart_open">打开自启动设置</string>
+    <string name="guide_app_info_open">打开应用信息</string>
+    <string name="guide_recents">3. 在小米、华为等手机上，还可以在最近任务界面中锁定 SonicLibre。</string>
+    <string name="guide_not_available">此设备没有这个设置界面。</string>
+    <string name="settings_connection">应用到</string>
+    <string name="connection_auto">所有音频（推荐）</string>
+    <string name="connection_auto_summary">适用于任何应用，无需在播放器中设置。此设备不支持时，改用会连接的应用。</string>
+    <string name="connection_app_sessions">仅限会连接的应用</string>
+    <string name="connection_app_sessions_summary">仅限会向均衡器公布音频的播放器。如果“所有音频”模式在此设备上造成问题，请使用此选项。</string>
+    <string name="connection_global_supported">此设备支持“所有音频”。</string>
+    <string name="connection_global_unverified">“所有音频”正在使用，但尚未在此设备上确认。</string>
+    <string name="connection_global_unsupported">此设备不支持“所有音频”，改用会连接的应用。</string>
+    <string name="connection_global_unavailable">“所有音频”暂时不可用，改用会连接的应用。</string>
+    <string name="settings_section_backup">预设备份</string>
+    <string name="settings_section_about">关于</string>
+    <string name="settings_theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_dynamic_color">动态色彩</string>
+    <string name="settings_dynamic_color_summary">使用壁纸的颜色</string>
+    <string name="settings_language">应用语言</string>
+    <string name="language_system">跟随系统</string>
+    <string name="settings_export_presets">导出自定义预设</string>
+    <string name="settings_import_presets">导入自定义预设</string>
+    <string name="settings_not_available_yet">暂未提供</string>
+    <string name="settings_version">版本</string>
+    <string name="settings_license">许可</string>
+    <string name="settings_license_summary">Apache License 2.0。免费且开源。</string>
+    <string name="settings_privacy">隐私</string>
+    <string name="settings_privacy_summary">SonicLibre 不收集或发送任何数据，也没有网络访问权限。</string>
+    <string name="settings_third_party">第三方许可</string>
+
+    <!-- Service notification -->
+    <string name="notification_channel_name">均衡器状态</string>
+    <string name="notification_channel_description">显示 SonicLibre 正在运行，并提供快捷控件</string>
+    <string name="notification_eq_off">均衡器已关闭</string>
+    <string name="notification_waiting">等待受支持的应用播放音乐</string>
+    <string name="notification_action_eq_on">开启</string>
+    <string name="notification_action_eq_off">关闭</string>
+    <string name="notification_action_stop">停止</string>
+    <string name="notification_action_show_panel">显示面板</string>
+    <string name="notification_action_hide_panel">隐藏面板</string>
+
+    <!-- Floating panel -->
+    <string name="overlay_button_on">SonicLibre 悬浮按钮。均衡器已开启</string>
+    <string name="overlay_button_off">SonicLibre 悬浮按钮。均衡器已关闭或未应用</string>
+    <string name="overlay_button_unconfirmed">SonicLibre 悬浮按钮。均衡器已应用到所有音频，未确认</string>
+    <string name="overlay_expand">打开快捷面板</string>
+    <string name="overlay_collapse">关闭快捷面板</string>
+    <string name="overlay_advanced">调整（dB）</string>
+    <string name="overlay_less">更少控件</string>
+    <string name="overlay_hide">隐藏按钮</string>
+    <string name="overlay_hidden_hint">已隐藏悬浮按钮。可从通知或设置中重新开启。</string>
+
+    <!-- Preset backup (JSON) -->
+    <plurals name="backup_export_summary">
+        <item quantity="other">将全部 %1$d 个自定义预设保存为文件</item>
+    </plurals>
+    <string name="backup_export_none">还没有可导出的自定义预设</string>
+    <string name="backup_import_summary">从 SonicLibre 预设文件（.json）添加预设</string>
+    <string name="backup_export_title">导出预设</string>
+    <string name="backup_import_title">导入预设</string>
+    <plurals name="backup_exported">
+        <item quantity="other">已导出 %1$d 个预设。</item>
+    </plurals>
+    <string name="backup_export_failed">无法写入文件。请换个位置再试。</string>
+    <plurals name="backup_review_count">
+        <item quantity="other">可导入 %1$d 个预设。</item>
+    </plurals>
+    <plurals name="backup_review_conflicts">
+        <item quantity="other">其中 %1$d 个与你现有的预设同名：</item>
+    </plurals>
+    <string name="backup_conflict_rename">两者都保留（名称后加编号）</string>
+    <string name="backup_conflict_skip">跳过</string>
+    <string name="backup_conflict_overwrite">用导入的替换我的</string>
+    <string name="backup_import_confirm">导入</string>
+    <string name="backup_imported">新增：%1$d · 替换：%2$d · 跳过：%3$d</string>
+    <plurals name="backup_rejected">
+        <item quantity="other">文件中有 %1$d 个预设无法导入：</item>
+    </plurals>
+    <string name="backup_rejected_item">#%1$d %2$s：%3$s</string>
+    <string name="backup_unnamed">（无名称）</string>
+    <string name="backup_error_read">无法打开文件。</string>
+    <string name="backup_error_too_large">文件过大（超过 1 MB），不是预设文件。</string>
+    <string name="backup_error_not_json">这不是有效的预设文件。</string>
+    <string name="backup_error_format">这不是 SonicLibre 预设文件。</string>
+    <string name="backup_error_version">此预设文件来自更新版本的 SonicLibre。请更新应用后再导入。</string>
+    <string name="backup_error_no_presets">文件中没有可导入的预设。</string>
+    <string name="backup_error_too_many">文件中的预设过多（超过 500 个）。</string>
+    <string name="backup_reject_name">缺少名称</string>
+    <string name="backup_reject_name_long">名称超过 40 个字符</string>
+    <string name="backup_reject_no_points">没有曲线点</string>
+    <string name="backup_reject_many_points">曲线点超过 31 个</string>
+    <string name="backup_reject_frequency">频率超出 20–20000 Hz</string>
+    <string name="backup_reject_duplicate">同一频率出现两次</string>
+    <string name="backup_reject_gain">增益超出 −30 到 +30 dB</string>
+    <string name="backup_reject_preamp">前置增益超出 −30 到 +30 dB</string>
+    <string name="backup_reject_strength">音效强度超出 0–1000</string>
+
+    <!-- Connected apps and compatibility -->
+    <string name="connection_info_title">已连接的应用与兼容性</string>
+    <string name="connection_info_summary">均衡器应用在哪里，以及部分应用可能未覆盖的原因</string>
+    <string name="connection_info_status_title">当前状态</string>
+    <string name="connection_info_status_stopped">SonicLibre 已停止，均衡器没有应用到任何地方。</string>
+    <string name="connection_info_status_global">均衡器已应用到所有音频输出。</string>
+    <string name="connection_info_status_apps">均衡器仅应用到会连接 SonicLibre 的应用。</string>
+    <string name="connection_info_apps_title">已公布音频的应用</string>
+    <string name="connection_info_apps_empty">还没有应用公布音频。请开始播放音乐；如果已在播放，请暂停后再播放一次。</string>
+    <string name="connection_info_apps_empty_global">目前没有。在“所有音频”模式下，所有应用都会被覆盖；公布音频的应用只会列在这里。</string>
+    <string name="connection_info_apps_global_note">所有音频已通过全局输出处理，因此这些应用不会另外应用音效（否则均衡器会应用两次）。</string>
+    <string name="connection_info_how_title">SonicLibre 如何作用于你的音乐</string>
+    <string name="connection_info_how_body">所有音频：SonicLibre 将均衡器应用到设备的全局音频输出，因此无需在播放器中设置，任何应用都适用。Android 已不再推荐这种方式，所以是否有效取决于设备；SonicLibre 会进行检查，并请你聆听确认一次。\n\n会连接的应用：部分播放器开始播放时会向均衡器公布音频，SonicLibre 便只对该应用应用均衡器。当“所有音频”在设备上无效，或你在“应用到”中选择此方式时使用。</string>
+    <string name="connection_info_fallback_title">如果某个应用未被覆盖</string>
+    <string name="connection_info_fallback_body">• 只有会公布音频的播放器才能连接。许多音乐播放器会这样做，部分视频和流媒体应用则不会。\n• 部分播放器需要先在设置中开启“均衡器”、“音效”或“使用系统均衡器”等选项才会连接。\n• 播放器在开始播放时公布音频。如果音乐在 SonicLibre 启动前就已播放，请暂停后再播放一次。\n• 如果应用显示“由另一个应用控制”，表示另一个均衡器或厂商音效正在使用同一个音效。对方释放后，SonicLibre 会重新接管。</string>
+    <string name="connection_info_limits_title">已知限制</string>
+    <string name="connection_info_limits_body">• 在“所有音频”模式下，均衡器也会影响通知、铃声和其他系统声音。\n• 厂商音效（例如 Dolby）和其他均衡器应用可能与 SonicLibre 叠加或冲突。\n• 结果因设备和系统版本而异。系统更新可能改变结果，此时 SonicLibre 会请你再次确认。\n• SonicLibre 从不录制或读取音频内容，因此无法测量结果，由你的耳朵判断。</string>
+    <string name="action_back">返回</string>
+
+    <!-- Listening test -->
+    <string name="listening_title">检查“所有音频”支持</string>
+    <string name="listening_preparing">正在准备…</string>
+    <string name="listening_intro">请在任意应用中播放音乐，然后点按“开始”。SonicLibre 会在约 12 秒内交替切换强烈低音和正常声音，结束后恢复你的设置。</string>
+    <string name="listening_now_boosted">当前：强烈低音</string>
+    <string name="listening_now_flat">当前：正常</string>
+    <string name="listening_question">你有没有听到声音在强烈低音和正常之间切换？</string>
+    <string name="listening_answer_heard">有，我听到了</string>
+    <string name="listening_answer_not_heard">没有区别</string>
+    <string name="listening_again">再试一次</string>
+    <string name="listening_start">开始</string>
+    <string name="listening_close">关闭</string>
+    <string name="listening_done_heard">已确认。均衡器在此设备上会应用到所有音频。</string>
+    <string name="listening_done_not_heard">谢谢。SonicLibre 现在只对会连接的应用应用均衡器。你可以在设置中再次检查。</string>
+    <string name="listening_not_possible_stopped">SonicLibre 已停止。请先启动，再重新检查。</string>
+    <string name="listening_not_possible_mode">请先在设置的“应用到”中选择“所有音频”。</string>
+    <string name="listening_not_possible_rejected">此设备目前无法使用“所有音频”音效，因此没有可检查的内容。</string>
+    <string name="action_check">检查</string>
+    <string name="settings_listening_test">检查“所有音频”支持</string>
+    <string name="settings_listening_test_summary">聆听短暂的变化，确认均衡器能作用于所有音频</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_selected">已选择</string>
+    <string name="cd_preset_options">%1$s 的选项</string>
+
+    <!-- Home widget -->
+    <string name="widget_small_label">均衡器开关</string>
+    <string name="widget_small_description">开启或关闭均衡器，并查看应用范围</string>
+    <string name="widget_medium_label">均衡器控制</string>
+    <string name="widget_medium_description">均衡器开关、切换预设和悬浮面板</string>
+    <string name="widget_preview_status">均衡器快捷控制</string>
+    <string name="widget_status_stopped">已停止</string>
+    <string name="widget_cd_start">启动 SonicLibre 并开启均衡器</string>
+    <string name="widget_cd_eq_on">开启均衡器</string>
+    <string name="widget_cd_eq_off">关闭均衡器</string>
+    <string name="widget_cd_previous_preset">上一个预设</string>
+    <string name="widget_cd_next_preset">下一个预设</string>
+    <string name="widget_cd_show_panel">显示悬浮面板</string>
+    <string name="widget_cd_hide_panel">隐藏悬浮面板</string>
+    <string name="widget_cd_open_app">打开 SonicLibre</string>
+    <string name="widget_start_failed">SonicLibre 无法在后台启动。请打开应用来启动它。</string>
+</resources>

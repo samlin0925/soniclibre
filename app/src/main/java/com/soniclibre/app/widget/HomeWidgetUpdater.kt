@@ -11,6 +11,7 @@ import com.soniclibre.app.domain.model.homeWidgetState
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.PresetRepository
 import com.soniclibre.app.domain.repository.SettingsRepository
+import com.soniclibre.app.locale.AppLocales
 import com.soniclibre.app.overlay.OverlayPermission
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,6 +35,7 @@ class HomeWidgetUpdater(
     private val presets: PresetRepository,
     private val settings: SettingsRepository,
     private val overlayPermission: OverlayPermission,
+    private val appLocales: AppLocales,
     private val scope: CoroutineScope,
 ) {
     private val renderer = HomeWidgetRenderer(context)
@@ -59,11 +61,13 @@ class HomeWidgetUpdater(
                 presets.presets,
                 settings.settings,
                 overlayPermission.granted,
-            ) { effects, presets, settings, overlay ->
-                homeWidgetState(effects, presets, settings.floatingPanelEnabled, overlay)
+                // The language tick redraws the text after a language change.
+                appLocales.changes,
+            ) { effects, presets, settings, overlay, languageTick ->
+                homeWidgetState(effects, presets, settings.floatingPanelEnabled, overlay) to languageTick
             }
                 .distinctUntilChanged()
-                .collect { state ->
+                .collect { (state, _) ->
                     current.value = state
                     updateAll(state)
                 }

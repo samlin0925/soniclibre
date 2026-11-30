@@ -1,6 +1,7 @@
 package com.soniclibre.app.service
 
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.content.res.Configuration
@@ -13,6 +14,7 @@ import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.R
 import com.soniclibre.app.SonicLibreApplication
 import com.soniclibre.app.audio.AudioSessionBroadcastReceiver
+import com.soniclibre.app.locale.AppLocales
 import com.soniclibre.app.overlay.FloatingPanel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,6 +22,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /**
@@ -42,6 +45,10 @@ class EqualizerService : Service() {
 
     private val container get() = (application as SonicLibreApplication).container
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocales.wrap(newBase))
+    }
+
     override fun onCreate() {
         super.onCreate()
         notifications = EqualizerNotifications(this)
@@ -60,11 +67,20 @@ class EqualizerService : Service() {
         )
 
         scope.launch {
-            combine(container.audioEffectsRepository.state, overlayAvailable()) { state, overlay ->
-                notifications.content(state, overlay)
+            // The language tick redraws the text after a language change.
+            combine(
+                container.audioEffectsRepository.state,
+                overlayAvailable(),
+                container.appLocales.changes,
+            ) { state, overlay, languageTick ->
+                notifications.content(state, overlay) to languageTick
             }
                 .distinctUntilChanged()
-                .collect(notifications::show)
+                .collect { (content, _) -> notifications.show(content) }
+        }
+        scope.launch {
+            // Channel name and description follow the app language.
+            container.appLocales.changes.drop(1).collect { notifications.ensureChannel() }
         }
         scope.launch {
             combine(container.settingsRepository.settings, container.overlayPermission.granted) { settings, granted ->

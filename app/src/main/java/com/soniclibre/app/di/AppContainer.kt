@@ -17,6 +17,7 @@ import com.soniclibre.app.domain.repository.PresetRepository
 import com.soniclibre.app.domain.repository.ServicePreferencesStore
 import com.soniclibre.app.domain.repository.TestSignalPlayer
 import com.soniclibre.app.domain.repository.SettingsRepository
+import com.soniclibre.app.locale.AppLocales
 import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
 import com.soniclibre.app.service.PowerSettings
@@ -52,12 +53,14 @@ class AppContainer(context: Context) {
     val overlayPermission = OverlayPermission(appContext)
     val powerSettings = PowerSettings(appContext)
     val presetFiles = PresetFiles(appContext)
+    val appLocales = AppLocales(appContext)
     val homeWidgetUpdater = HomeWidgetUpdater(
         context = appContext,
         effects = audioEffectsRepository,
         presets = presetRepository,
         settings = settingsRepository,
         overlayPermission = overlayPermission,
+        appLocales = appLocales,
         scope = appScope,
     )
     /** Debug builds only; null in release (see `VariantRepositories.kt`). */

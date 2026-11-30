@@ -155,6 +155,17 @@
     <string name="settings_dynamic_color">Dynamic color</string>
     <string name="settings_dynamic_color_summary">Use colors from your wallpaper</string>
     <string name="settings_language">App language</string>
+    <string name="language_system">Follow system</string>
+    <!-- Each language in its own name, the same in every translation. -->
+    <string name="language_name_en" translatable="false">English</string>
+    <string name="language_name_zh_tw" translatable="false">繁體中文</string>
+    <string name="language_name_zh_cn" translatable="false">简体中文</string>
+    <string name="language_name_ja" translatable="false">日本語</string>
+    <string name="language_name_ko" translatable="false">한국어</string>
+    <string name="language_name_es" translatable="false">Español</string>
+    <string name="language_name_fr" translatable="false">Français</string>
+    <string name="language_name_de" translatable="false">Deutsch</string>
+    <string name="language_name_pt_br" translatable="false">Português (Brasil)</string>
     <string name="settings_export_presets">Export custom presets</string>
     <string name="settings_import_presets">Import custom presets</string>
     <string name="settings_not_available_yet">Not available yet</string>
@@ -298,14 +309,6 @@
     <!-- Content descriptions -->
     <string name="cd_selected">Selected</string>
     <string name="cd_preset_options">Options for %1$s</string>
-    <string name="cd_play">Play</string>
-    <string name="cd_pause">Pause</string>
-    <string name="cd_previous">Previous track</string>
-    <string name="cd_next">Next track</string>
-    <string name="cd_seek">Playback position</string>
-    <string name="cd_now_playing">Now playing</string>
-    <string name="cd_remove_from_queue">Remove %1$s from queue</string>
-    <string name="cd_open_player">Open player</string>
 
     <!-- Home widget -->
     <string name="widget_small_label">Equalizer switch</string>

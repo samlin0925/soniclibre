@@ -1,7 +1,9 @@
 package com.soniclibre.app.ui.settings
 
+import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.soniclibre.app.domain.model.AppLanguage
 import com.soniclibre.app.domain.model.AppSettings
 import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.ConnectionMode
@@ -12,6 +14,7 @@ import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.ServicePreferencesStore
 import com.soniclibre.app.domain.repository.SettingsRepository
 import com.soniclibre.app.domain.repository.TestSignalPlayer
+import com.soniclibre.app.locale.AppLocales
 import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
 import com.soniclibre.app.service.PowerSettings
@@ -27,6 +30,7 @@ class SettingsViewModel(
     private val overlayPermission: OverlayPermission,
     servicePreferencesStore: ServicePreferencesStore,
     private val powerSettings: PowerSettings,
+    private val appLocales: AppLocales,
     /** Debug builds only. */
     val testSignalPlayer: TestSignalPlayer?,
 ) : ViewModel() {
@@ -36,6 +40,16 @@ class SettingsViewModel(
     val effectsState: StateFlow<AudioEffectsState> = effects.state
 
     fun setThemeMode(mode: ThemeMode) = settings.setThemeMode(mode)
+
+    /** Null when following the system language. */
+    val language: StateFlow<AppLanguage?> = appLocales.selected
+
+    /** Returns true when the caller must recreate the activity (Android 8–12). */
+    fun setLanguage(language: AppLanguage?): Boolean {
+        if (language == appLocales.selected.value) return false
+        appLocales.select(language)
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+    }
 
     fun setDynamicColor(enabled: Boolean) = settings.setDynamicColor(enabled)
 
@@ -91,6 +105,7 @@ class SettingsViewModel(
                 it.overlayPermission,
                 it.servicePreferences,
                 it.powerSettings,
+                it.appLocales,
                 it.testSignalPlayer,
             )
         }

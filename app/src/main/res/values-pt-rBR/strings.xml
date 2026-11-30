@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Português (Brasil). Rascunho de tradução gerado por IA (2026-11-30), aguardando revisão de um falante nativo. Termos em docs/GLOSSARY.md. -->
+<resources>
+    <!-- Navigation -->
+    <string name="nav_equalizer">Equalizador</string>
+    <string name="nav_presets">Predefinições</string>
+    <string name="nav_settings">Configurações</string>
+
+    <!-- Units -->
+    <string name="unit_hz">%1$s Hz</string>
+    <string name="unit_khz">%1$s kHz</string>
+    <string name="unit_db">%1$s dB</string>
+    <string name="unit_percent">%1$d%%</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_undo">Desfazer</string>
+    <string name="action_rename">Renomear</string>
+    <string name="action_delete">Excluir</string>
+
+    <!-- Effect status -->
+    <string name="status_stopped">O SonicLibre está parado. Suas configurações são mantidas e aplicadas quando ele voltar a funcionar.</string>
+    <string name="action_start">Iniciar</string>
+    <string name="status_not_connected">Ainda não conectado a nenhum app. Suas configurações serão aplicadas quando a música começar. Se ela já estiver tocando, pause e toque de novo.</string>
+    <string name="status_unsupported">Este dispositivo não oferece equalizador.</string>
+    <string name="status_no_control">Outro app está controlando os efeitos de áudio. O SonicLibre vai reaplicar suas configurações quando o controle voltar.</string>
+    <string name="status_error">Não foi possível iniciar o equalizador.</string>
+    <string name="status_global_unverified">O equalizador está aplicado a toda a saída de áudio, mas o SonicLibre não consegue saber se este dispositivo realmente oferece suporte. Toque em Verificar para confirmar ouvindo.</string>
+    <string name="status_global_unsupported">Este dispositivo não oferece suporte a efeitos de áudio globais. O equalizador só funciona com apps que se conectam ao SonicLibre.</string>
+    <string name="status_global_unavailable">Os efeitos de áudio globais estão indisponíveis no momento, por exemplo porque outro app os controla. Até que voltem, o equalizador só funciona com apps que se conectam ao SonicLibre.</string>
+
+    <!-- Connected sessions -->
+    <string name="session_status_active">Ativo</string>
+    <string name="session_status_no_control">Outro app tem o controle</string>
+    <string name="session_status_error">Não foi possível aplicar os efeitos</string>
+    <string name="session_unknown_app">App desconhecido</string>
+    <string name="session_status_bypassed">Processado pela saída de áudio global</string>
+    <string name="summary_global">Aplicado a todo o áudio</string>
+    <string name="summary_global_unverified">Aplicado a todo o áudio · não confirmado</string>
+    <string name="summary_one_app">Aplicado a %1$s</string>
+    <plurals name="summary_more_apps">
+        <item quantity="one">Aplicado a %1$s e mais %2$d app</item>
+        <item quantity="many">Aplicado a %1$s e mais %2$d apps</item>
+        <item quantity="other">Aplicado a %1$s e mais %2$d apps</item>
+    </plurals>
+    <string name="summary_details">Detalhes</string>
+    <string name="summary_hide">Ocultar</string>
+
+    <!-- Equalizer -->
+    <string name="eq_enable">Equalizador</string>
+    <string name="eq_no_bands">As bandas do equalizador aparecem aqui quando o SonicLibre se conectar ao áudio.</string>
+    <string name="eq_reset">Redefinir para 0 dB</string>
+    <string name="eq_advanced">Avançado</string>
+    <string name="eq_engine_dynamics">Mecanismo: processamento dinâmico</string>
+    <string name="eq_engine_equalizer">Mecanismo: equalizador do dispositivo</string>
+    <string name="eq_engine_equalizer_hint">O número de bandas, o pré-amplificador e o limitador precisam de processamento dinâmico, que não está disponível aqui. As bandas são as fornecidas pelo dispositivo.</string>
+    <string name="eq_band_count">Bandas</string>
+    <plurals name="eq_band_count_option">
+        <item quantity="one">%1$d banda</item>
+        <item quantity="many">%1$d bandas</item>
+        <item quantity="other">%1$d bandas</item>
+    </plurals>
+    <string name="eq_preamp">Pré-amplificador</string>
+    <string name="eq_preamp_hint">Diminua ao reforçar bandas para evitar distorção</string>
+    <string name="eq_limiter">Limitador</string>
+    <string name="eq_limiter_hint">Evita distorção por saturação quando o som fica alto demais</string>
+    <string name="effect_bass_boost">Reforço de graves</string>
+    <string name="effect_bass_boost_unsupported">Não compatível com este dispositivo</string>
+    <string name="effect_virtualizer">Virtualizador</string>
+    <string name="effect_virtualizer_unsupported">Não compatível com este dispositivo</string>
+    <string name="effect_virtualizer_hint">Funciona melhor com fones de ouvido</string>
+
+    <!-- Presets -->
+    <string name="preset_label">Predefinição</string>
+    <string name="preset_none">Nenhuma</string>
+    <string name="preset_modified_suffix">%1$s (modificada)</string>
+    <string name="preset_save_as">Salvar como…</string>
+    <string name="preset_save_current">Salvar atual</string>
+    <string name="preset_save_title">Salvar predefinição</string>
+    <string name="preset_rename_title">Renomear predefinição</string>
+    <string name="preset_update_current">Atualizar com o EQ atual</string>
+    <string name="preset_name_label">Nome</string>
+    <string name="preset_name_error_blank">Digite um nome</string>
+    <plurals name="preset_name_error_too_long">
+        <item quantity="one">Use no máximo %1$d caractere</item>
+        <item quantity="many">Use no máximo %1$d caracteres</item>
+        <item quantity="other">Use no máximo %1$d caracteres</item>
+    </plurals>
+    <string name="preset_name_error_duplicate">Já existe uma predefinição com este nome</string>
+    <string name="preset_deleted">“%1$s” excluída</string>
+    <string name="presets_built_in">Integradas</string>
+    <string name="presets_custom">Personalizadas</string>
+    <string name="presets_custom_empty">Ainda não há predefinições personalizadas. Ajuste o equalizador e salve como predefinição.</string>
+
+    <string name="preset_flat">Plano</string>
+    <string name="preset_normal">Normal</string>
+    <string name="preset_bass_boost">Reforço de graves</string>
+    <string name="preset_treble_boost">Reforço de agudos</string>
+    <string name="preset_vocal">Voz</string>
+    <string name="preset_rock">Rock</string>
+    <string name="preset_pop">Pop</string>
+    <string name="preset_classical">Clássica</string>
+    <string name="preset_jazz">Jazz</string>
+    <string name="preset_dance">Dance</string>
+    <string name="preset_acoustic">Acústica</string>
+    <string name="preset_podcast">Podcast</string>
+
+    <!-- Settings -->
+    <string name="settings_section_appearance">Aparência</string>
+    <string name="settings_section_language">Idioma</string>
+    <string name="settings_section_audio">Áudio</string>
+    <string name="settings_background_service">Executar em segundo plano</string>
+    <string name="settings_background_service_summary">Mantém o equalizador funcionando enquanto você usa outros apps</string>
+    <string name="settings_service_start_failed">O Android não permitiu que o SonicLibre fosse iniciado. Abra o SonicLibre e tente novamente.</string>
+    <string name="settings_notifications_off">As notificações estão desativadas, então os controles rápidos não aparecem na aba de notificações. O equalizador continua funcionando.</string>
+    <string name="settings_notifications_open">Configurações de notificação</string>
+    <string name="settings_floating_panel">Painel flutuante</string>
+    <string name="settings_floating_panel_summary">Um botão sobre outros apps para mudar o equalizador rapidamente</string>
+    <string name="settings_floating_panel_needs_permission">Precisa de permissão para sobrepor outros apps. Toque para permitir.</string>
+    <string name="settings_floating_panel_unavailable">Este dispositivo não oferece a configuração para sobrepor outros apps, então o painel flutuante não está disponível.</string>
+    <string name="settings_floating_panel_needs_service">Exibido enquanto o SonicLibre é executado em segundo plano</string>
+    <string name="settings_start_on_boot">Iniciar após reiniciar</string>
+    <string name="settings_start_on_boot_summary">Inicia o equalizador quando o dispositivo liga, por exemplo sempre que o carro é ligado. Alguns celulares também exigem que o SonicLibre tenha permissão de inicialização automática nas configurações do sistema.</string>
+    <string name="settings_background_guide">Manter o SonicLibre em execução</string>
+    <string name="settings_background_guide_ok">A otimização de bateria está desativada para o SonicLibre. Toque para ver dicas de inicialização automática.</string>
+    <string name="settings_background_guide_optimized">A otimização de bateria pode parar o equalizador em segundo plano. Toque para ver como permitir.</string>
+    <string name="guide_title">Manter o SonicLibre em execução</string>
+    <string name="guide_intro">Alguns celulares fecham apps em segundo plano para economizar bateria, mesmo os que mostram uma notificação. Se o equalizador parar depois de um tempo, permita o SonicLibre nestas configurações.</string>
+    <string name="guide_battery_title">1. Otimização de bateria</string>
+    <string name="guide_battery_optimized">Ativada no momento para o SonicLibre. Na lista que abrir, encontre o SonicLibre e escolha “Não otimizar” (ou “Sem restrições”).</string>
+    <string name="guide_battery_ok">Já desativada para o SonicLibre.</string>
+    <string name="guide_battery_open">Abrir configurações de bateria</string>
+    <string name="guide_autostart_title">2. Inicialização automática e atividade em segundo plano</string>
+    <string name="guide_autostart_vendor">Este celular tem a própria configuração de inicialização automática. Permita o SonicLibre lá para que ele continue funcionando e inicie após reiniciar. A tela e o nome variam conforme a versão do sistema.</string>
+    <string name="guide_autostart_generic">Em alguns celulares, a tela de informações do app tem chaves extras como “Inicialização automática”, “Atividade em segundo plano” ou “Bateria: sem restrições”. Ative-as para o SonicLibre se aparecerem.</string>
+    <string name="guide_autostart_open">Abrir configurações de inicialização automática</string>
+    <string name="guide_app_info_open">Abrir informações do app</string>
+    <string name="guide_recents">3. Em celulares Xiaomi, Huawei e similares, você também pode bloquear o SonicLibre na tela de apps recentes.</string>
+    <string name="guide_not_available">Este dispositivo não tem essa tela de configurações.</string>
+    <string name="settings_connection">Aplicar a</string>
+    <string name="connection_auto">Todo o áudio (recomendado)</string>
+    <string name="connection_auto_summary">Funciona com qualquer app, sem configurações no player. Usa os apps que se conectam quando este dispositivo não oferece suporte.</string>
+    <string name="connection_app_sessions">Apenas apps que se conectam</string>
+    <string name="connection_app_sessions_summary">Apenas players que anunciam o áudio aos equalizadores. Use se o modo “Todo o áudio” causar problemas neste dispositivo.</string>
+    <string name="connection_global_supported">“Todo o áudio” é compatível com este dispositivo.</string>
+    <string name="connection_global_unverified">“Todo o áudio” está em uso, mas não foi confirmado neste dispositivo.</string>
+    <string name="connection_global_unsupported">Este dispositivo não oferece suporte a “Todo o áudio”; usando os apps que se conectam.</string>
+    <string name="connection_global_unavailable">“Todo o áudio” está indisponível no momento; usando os apps que se conectam.</string>
+    <string name="settings_section_backup">Backup de predefinições</string>
+    <string name="settings_section_about">Sobre</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Padrão do sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="settings_dynamic_color">Cores dinâmicas</string>
+    <string name="settings_dynamic_color_summary">Usar as cores do plano de fundo</string>
+    <string name="settings_language">Idioma do app</string>
+    <string name="language_system">Seguir o sistema</string>
+    <string name="settings_export_presets">Exportar predefinições personalizadas</string>
+    <string name="settings_import_presets">Importar predefinições personalizadas</string>
+    <string name="settings_not_available_yet">Ainda não disponível</string>
+    <string name="settings_version">Versão</string>
+    <string name="settings_license">Licença</string>
+    <string name="settings_license_summary">Apache License 2.0. Gratuito e de código aberto.</string>
+    <string name="settings_privacy">Privacidade</string>
+    <string name="settings_privacy_summary">O SonicLibre não coleta nem envia nenhum dado. Ele não tem acesso à internet.</string>
+    <string name="settings_third_party">Licenças de terceiros</string>
+
+    <!-- Service notification -->
+    <string name="notification_channel_name">Status do equalizador</string>
+    <string name="notification_channel_description">Mostra que o SonicLibre está em execução, com controles rápidos</string>
+    <string name="notification_eq_off">Equalizador desativado</string>
+    <string name="notification_waiting">Aguardando música de um app compatível</string>
+    <string name="notification_action_eq_on">Ativar</string>
+    <string name="notification_action_eq_off">Desativar</string>
+    <string name="notification_action_stop">Parar</string>
+    <string name="notification_action_show_panel">Mostrar painel</string>
+    <string name="notification_action_hide_panel">Ocultar painel</string>
+
+    <!-- Floating panel -->
+    <string name="overlay_button_on">Botão flutuante do SonicLibre. Equalizador ativado</string>
+    <string name="overlay_button_off">Botão flutuante do SonicLibre. Equalizador desativado ou não aplicado</string>
+    <string name="overlay_button_unconfirmed">Botão flutuante do SonicLibre. Equalizador aplicado a todo o áudio, não confirmado</string>
+    <string name="overlay_expand">Abrir painel rápido</string>
+    <string name="overlay_collapse">Fechar painel rápido</string>
+    <string name="overlay_advanced">Ajustar (dB)</string>
+    <string name="overlay_less">Menos controles</string>
+    <string name="overlay_hide">Ocultar botão</string>
+    <string name="overlay_hidden_hint">Botão flutuante oculto. Ative-o novamente pela notificação ou pelas Configurações.</string>
+
+    <!-- Preset backup (JSON) -->
+    <plurals name="backup_export_summary">
+        <item quantity="one">Salvar %1$d predefinição personalizada em um arquivo</item>
+        <item quantity="many">Salvar todas as %1$d predefinições personalizadas em um arquivo</item>
+        <item quantity="other">Salvar todas as %1$d predefinições personalizadas em um arquivo</item>
+    </plurals>
+    <string name="backup_export_none">Ainda não há predefinições personalizadas para exportar</string>
+    <string name="backup_import_summary">Adicionar predefinições de um arquivo de predefinições do SonicLibre (.json)</string>
+    <string name="backup_export_title">Exportar predefinições</string>
+    <string name="backup_import_title">Importar predefinições</string>
+    <plurals name="backup_exported">
+        <item quantity="one">%1$d predefinição exportada.</item>
+        <item quantity="many">%1$d predefinições exportadas.</item>
+        <item quantity="other">%1$d predefinições exportadas.</item>
+    </plurals>
+    <string name="backup_export_failed">Não foi possível gravar o arquivo. Tente outro local.</string>
+    <plurals name="backup_review_count">
+        <item quantity="one">%1$d predefinição pode ser importada.</item>
+        <item quantity="many">%1$d predefinições podem ser importadas.</item>
+        <item quantity="other">%1$d predefinições podem ser importadas.</item>
+    </plurals>
+    <plurals name="backup_review_conflicts">
+        <item quantity="one">%1$d delas tem o mesmo nome de uma predefinição que você já tem:</item>
+        <item quantity="many">%1$d delas têm o mesmo nome de predefinições que você já tem:</item>
+        <item quantity="other">%1$d delas têm o mesmo nome de predefinições que você já tem:</item>
+    </plurals>
+    <string name="backup_conflict_rename">Manter as duas (adicionar um número ao nome)</string>
+    <string name="backup_conflict_skip">Ignorar</string>
+    <string name="backup_conflict_overwrite">Substituir as minhas pelas importadas</string>
+    <string name="backup_import_confirm">Importar</string>
+    <string name="backup_imported">Adicionadas: %1$d · Substituídas: %2$d · Ignoradas: %3$d</string>
+    <plurals name="backup_rejected">
+        <item quantity="one">%1$d predefinição do arquivo não pode ser importada:</item>
+        <item quantity="many">%1$d predefinições do arquivo não podem ser importadas:</item>
+        <item quantity="other">%1$d predefinições do arquivo não podem ser importadas:</item>
+    </plurals>
+    <string name="backup_rejected_item">nº %1$d %2$s: %3$s</string>
+    <string name="backup_unnamed">(sem nome)</string>
+    <string name="backup_error_read">Não foi possível abrir o arquivo.</string>
+    <string name="backup_error_too_large">O arquivo é grande demais (mais de 1 MB) para ser um arquivo de predefinições.</string>
+    <string name="backup_error_not_json">O arquivo não é um arquivo de predefinições válido.</string>
+    <string name="backup_error_format">Este não é um arquivo de predefinições do SonicLibre.</string>
+    <string name="backup_error_version">Este arquivo de predefinições vem de uma versão mais recente do SonicLibre. Atualize o app para importá-lo.</string>
+    <string name="backup_error_no_presets">O arquivo não contém predefinições que possam ser importadas.</string>
+    <string name="backup_error_too_many">O arquivo contém predefinições demais (mais de 500).</string>
+    <string name="backup_reject_name">nome ausente</string>
+    <string name="backup_reject_name_long">nome com mais de 40 caracteres</string>
+    <string name="backup_reject_no_points">nenhum ponto de curva</string>
+    <string name="backup_reject_many_points">mais de 31 pontos de curva</string>
+    <string name="backup_reject_frequency">frequência fora de 20–20000 Hz</string>
+    <string name="backup_reject_duplicate">a mesma frequência aparece duas vezes</string>
+    <string name="backup_reject_gain">ganho fora de −30 a +30 dB</string>
+    <string name="backup_reject_preamp">pré-amplificador fora de −30 a +30 dB</string>
+    <string name="backup_reject_strength">intensidade do efeito fora de 0–1000</string>
+
+    <!-- Connected apps and compatibility -->
+    <string name="connection_info_title">Apps conectados e compatibilidade</string>
+    <string name="connection_info_summary">Onde o equalizador é aplicado e por que alguns apps podem não ser cobertos</string>
+    <string name="connection_info_status_title">Agora</string>
+    <string name="connection_info_status_stopped">O SonicLibre está parado, então o equalizador não está aplicado em lugar nenhum.</string>
+    <string name="connection_info_status_global">O equalizador está aplicado a toda a saída de áudio.</string>
+    <string name="connection_info_status_apps">O equalizador está aplicado apenas aos apps que se conectam ao SonicLibre.</string>
+    <string name="connection_info_apps_title">Apps que anunciaram o áudio</string>
+    <string name="connection_info_apps_empty">Nenhum app anunciou o áudio ainda. Comece a tocar música; se ela já estava tocando, pause e toque de novo.</string>
+    <string name="connection_info_apps_empty_global">Nenhum até agora. No modo “Todo o áudio”, todos os apps são cobertos de qualquer forma; os apps que anunciam o áudio só aparecem listados aqui.</string>
+    <string name="connection_info_apps_global_note">Todo o áudio já passa pela saída global, então esses apps não recebem um efeito separado (isso aplicaria o equalizador duas vezes).</string>
+    <string name="connection_info_how_title">Como o SonicLibre chega à sua música</string>
+    <string name="connection_info_how_body">Todo o áudio: o SonicLibre aplica o equalizador à saída de áudio global do dispositivo, então funciona com qualquer app sem configurações no player. O Android não recomenda mais esse método, por isso o funcionamento depende do dispositivo; o SonicLibre verifica e pede que você confirme uma vez ouvindo.\n\nApps que se conectam: alguns players anunciam o áudio aos equalizadores quando começam a tocar. O SonicLibre então aplica o equalizador apenas a esse app. Isso é usado quando “Todo o áudio” não funciona no dispositivo ou quando você escolhe essa opção em “Aplicar a”.</string>
+    <string name="connection_info_fallback_title">Se um app não for coberto</string>
+    <string name="connection_info_fallback_body">• Só os players que anunciam o áudio podem se conectar. Muitos players de música fazem isso; alguns apps de vídeo e streaming, não.\n• Alguns players só se conectam depois que você ativa nas configurações deles uma opção como “Equalizador”, “Efeitos de áudio” ou “Usar equalizador do sistema”.\n• Os players anunciam o áudio quando a reprodução começa. Se a música já estava tocando antes de o SonicLibre iniciar, pause e toque de novo.\n• Se um app mostrar “Outro app tem o controle”, outro equalizador ou os efeitos sonoros do fabricante estão usando o mesmo efeito. O SonicLibre retoma o controle quando eles o liberam.</string>
+    <string name="connection_info_limits_title">Limitações conhecidas</string>
+    <string name="connection_info_limits_body">• No modo “Todo o áudio”, o equalizador também afeta notificações, toques e outros sons do sistema.\n• Os efeitos sonoros do fabricante (por exemplo, Dolby) e outros apps de equalizador podem se somar ao SonicLibre ou entrar em conflito com ele.\n• Os resultados variam conforme o dispositivo e a versão do sistema. Uma atualização do sistema pode alterá-los; nesse caso, o SonicLibre pede que você confirme de novo.\n• O SonicLibre nunca grava nem lê o áudio, então não consegue medir o resultado. Seus ouvidos decidem.</string>
+    <string name="action_back">Voltar</string>
+
+    <!-- Listening test -->
+    <string name="listening_title">Verificar suporte a todo o áudio</string>
+    <string name="listening_preparing">Preparando…</string>
+    <string name="listening_intro">Toque música em qualquer app e depois toque em Iniciar. Por cerca de 12 segundos, o SonicLibre alterna entre graves fortes e som normal. Depois, suas configurações são restauradas.</string>
+    <string name="listening_now_boosted">Agora: graves fortes</string>
+    <string name="listening_now_flat">Agora: normal</string>
+    <string name="listening_question">Você ouviu o som alternar entre graves fortes e normal?</string>
+    <string name="listening_answer_heard">Sim, ouvi</string>
+    <string name="listening_answer_not_heard">Nenhuma diferença</string>
+    <string name="listening_again">Tentar novamente</string>
+    <string name="listening_start">Iniciar</string>
+    <string name="listening_close">Fechar</string>
+    <string name="listening_done_heard">Confirmado. O equalizador é aplicado a todo o áudio neste dispositivo.</string>
+    <string name="listening_done_not_heard">Obrigado. Agora o SonicLibre aplica o equalizador apenas aos apps que se conectam a ele. Você pode verificar de novo nas Configurações.</string>
+    <string name="listening_not_possible_stopped">O SonicLibre está parado. Inicie-o e verifique novamente.</string>
+    <string name="listening_not_possible_mode">Primeiro escolha “Todo o áudio” em “Aplicar a”, nas Configurações.</string>
+    <string name="listening_not_possible_rejected">Os efeitos em todo o áudio não estão disponíveis neste dispositivo no momento, então não há o que verificar.</string>
+    <string name="action_check">Verificar</string>
+    <string name="settings_listening_test">Verificar suporte a todo o áudio</string>
+    <string name="settings_listening_test_summary">Ouça uma breve mudança para confirmar que o equalizador chega a todo o áudio</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_selected">Selecionado</string>
+    <string name="cd_preset_options">Opções de %1$s</string>
+
+    <!-- Home widget -->
+    <string name="widget_small_label">Chave do equalizador</string>
+    <string name="widget_small_description">Ative ou desative o equalizador e veja onde ele é aplicado</string>
+    <string name="widget_medium_label">Controles do equalizador</string>
+    <string name="widget_medium_description">Chave do equalizador, troca de predefinição e painel flutuante</string>
+    <string name="widget_preview_status">Controles rápidos do equalizador</string>
+    <string name="widget_status_stopped">Parado</string>
+    <string name="widget_cd_start">Iniciar o SonicLibre com o equalizador ativado</string>
+    <string name="widget_cd_eq_on">Ativar o equalizador</string>
+    <string name="widget_cd_eq_off">Desativar o equalizador</string>
+    <string name="widget_cd_previous_preset">Predefinição anterior</string>
+    <string name="widget_cd_next_preset">Próxima predefinição</string>
+    <string name="widget_cd_show_panel">Mostrar painel flutuante</string>
+    <string name="widget_cd_hide_panel">Ocultar painel flutuante</string>
+    <string name="widget_cd_open_app">Abrir o SonicLibre</string>
+    <string name="widget_start_failed">Não foi possível iniciar o SonicLibre em segundo plano. Abra o app para iniciá-lo.</string>
+</resources>

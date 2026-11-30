@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 한국어. AI가 생성한 번역 초안(2026-11-30)으로, 원어민 검수 대기 중입니다. 용어는 docs/GLOSSARY.md 참고. -->
+<resources>
+    <!-- Navigation -->
+    <string name="nav_equalizer">이퀄라이저</string>
+    <string name="nav_presets">프리셋</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- Units -->
+    <string name="unit_hz">%1$s Hz</string>
+    <string name="unit_khz">%1$s kHz</string>
+    <string name="unit_db">%1$s dB</string>
+    <string name="unit_percent">%1$d%%</string>
+
+    <!-- Common actions -->
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_undo">실행취소</string>
+    <string name="action_rename">이름 변경</string>
+    <string name="action_delete">삭제</string>
+
+    <!-- Effect status -->
+    <string name="status_stopped">SonicLibre가 중지되었습니다. 설정은 유지되며 다시 실행하면 적용됩니다.</string>
+    <string name="action_start">시작</string>
+    <string name="status_not_connected">아직 어떤 앱에도 연결되지 않았습니다. 음악이 재생되면 설정이 적용됩니다. 이미 재생 중이라면 일시정지했다가 다시 재생하세요.</string>
+    <string name="status_unsupported">이 기기는 이퀄라이저를 제공하지 않습니다.</string>
+    <string name="status_no_control">다른 앱이 오디오 효과를 제어하고 있습니다. 제어권이 돌아오면 SonicLibre가 설정을 다시 적용합니다.</string>
+    <string name="status_error">이퀄라이저를 시작할 수 없습니다.</string>
+    <string name="status_global_unverified">이퀄라이저가 모든 오디오 출력에 적용되었지만, 이 기기가 실제로 지원하는지 SonicLibre가 알 수 없습니다. 확인을 탭하여 들어서 확인하세요.</string>
+    <string name="status_global_unsupported">이 기기는 전역 오디오 효과를 지원하지 않습니다. 이퀄라이저는 SonicLibre에 연결하는 앱에서만 작동합니다.</string>
+    <string name="status_global_unavailable">다른 앱이 제어하는 등의 이유로 지금은 전역 오디오 효과를 사용할 수 없습니다. 다시 사용할 수 있을 때까지 이퀄라이저는 SonicLibre에 연결하는 앱에서만 작동합니다.</string>
+
+    <!-- Connected sessions -->
+    <string name="session_status_active">적용 중</string>
+    <string name="session_status_no_control">다른 앱이 제어 중</string>
+    <string name="session_status_error">효과를 적용할 수 없음</string>
+    <string name="session_unknown_app">알 수 없는 앱</string>
+    <string name="session_status_bypassed">전역 오디오 출력에서 처리</string>
+    <string name="summary_global">모든 오디오에 적용됨</string>
+    <string name="summary_global_unverified">모든 오디오에 적용됨 · 확인 안 됨</string>
+    <string name="summary_one_app">%1$s에 적용됨</string>
+    <plurals name="summary_more_apps">
+        <item quantity="other">%1$s 외 앱 %2$d개에 적용됨</item>
+    </plurals>
+    <string name="summary_details">세부정보</string>
+    <string name="summary_hide">숨기기</string>
+
+    <!-- Equalizer -->
+    <string name="eq_enable">이퀄라이저</string>
+    <string name="eq_no_bands">SonicLibre가 오디오에 연결되면 여기에 이퀄라이저 밴드가 표시됩니다.</string>
+    <string name="eq_reset">0 dB로 재설정</string>
+    <string name="eq_advanced">고급</string>
+    <string name="eq_engine_dynamics">엔진: 다이내믹스 프로세싱</string>
+    <string name="eq_engine_equalizer">엔진: 기기 이퀄라이저</string>
+    <string name="eq_engine_equalizer_hint">밴드 수, 프리앰프, 리미터에는 다이내믹스 프로세싱이 필요하지만 여기서는 사용할 수 없습니다. 밴드는 기기에서 제공하는 것입니다.</string>
+    <string name="eq_band_count">밴드</string>
+    <plurals name="eq_band_count_option">
+        <item quantity="other">%1$d밴드</item>
+    </plurals>
+    <string name="eq_preamp">프리앰프</string>
+    <string name="eq_preamp_hint">밴드를 높일 때는 왜곡을 막기 위해 낮추세요</string>
+    <string name="eq_limiter">리미터</string>
+    <string name="eq_limiter_hint">소리가 너무 커질 때 클리핑을 방지합니다</string>
+    <string name="effect_bass_boost">베이스 부스트</string>
+    <string name="effect_bass_boost_unsupported">이 기기에서 지원되지 않음</string>
+    <string name="effect_virtualizer">버추얼라이저</string>
+    <string name="effect_virtualizer_unsupported">이 기기에서 지원되지 않음</string>
+    <string name="effect_virtualizer_hint">헤드폰에서 가장 효과적입니다</string>
+
+    <!-- Presets -->
+    <string name="preset_label">프리셋</string>
+    <string name="preset_none">없음</string>
+    <string name="preset_modified_suffix">%1$s(수정됨)</string>
+    <string name="preset_save_as">다른 이름으로 저장…</string>
+    <string name="preset_save_current">현재 설정 저장</string>
+    <string name="preset_save_title">프리셋 저장</string>
+    <string name="preset_rename_title">프리셋 이름 변경</string>
+    <string name="preset_update_current">현재 EQ로 업데이트</string>
+    <string name="preset_name_label">이름</string>
+    <string name="preset_name_error_blank">이름을 입력하세요</string>
+    <plurals name="preset_name_error_too_long">
+        <item quantity="other">%1$d자 이하로 입력하세요</item>
+    </plurals>
+    <string name="preset_name_error_duplicate">같은 이름의 프리셋이 이미 있습니다</string>
+    <string name="preset_deleted">\'%1$s\' 삭제됨</string>
+    <string name="presets_built_in">기본 제공</string>
+    <string name="presets_custom">사용자 지정</string>
+    <string name="presets_custom_empty">아직 사용자 지정 프리셋이 없습니다. 이퀄라이저를 조정한 후 프리셋으로 저장하세요.</string>
+
+    <string name="preset_flat">플랫</string>
+    <string name="preset_normal">노멀</string>
+    <string name="preset_bass_boost">베이스 부스트</string>
+    <string name="preset_treble_boost">트레블 부스트</string>
+    <string name="preset_vocal">보컬</string>
+    <string name="preset_rock">록</string>
+    <string name="preset_pop">팝</string>
+    <string name="preset_classical">클래식</string>
+    <string name="preset_jazz">재즈</string>
+    <string name="preset_dance">댄스</string>
+    <string name="preset_acoustic">어쿠스틱</string>
+    <string name="preset_podcast">팟캐스트</string>
+
+    <!-- Settings -->
+    <string name="settings_section_appearance">화면</string>
+    <string name="settings_section_language">언어</string>
+    <string name="settings_section_audio">오디오</string>
+    <string name="settings_background_service">백그라운드에서 실행</string>
+    <string name="settings_background_service_summary">다른 앱을 사용하는 동안에도 이퀄라이저가 작동합니다</string>
+    <string name="settings_service_start_failed">Android에서 SonicLibre의 시작을 허용하지 않았습니다. SonicLibre를 열고 다시 시도하세요.</string>
+    <string name="settings_notifications_off">알림이 꺼져 있어 알림 창의 빠른 제어가 표시되지 않습니다. 이퀄라이저는 계속 작동합니다.</string>
+    <string name="settings_notifications_open">알림 설정</string>
+    <string name="settings_floating_panel">플로팅 패널</string>
+    <string name="settings_floating_panel_summary">다른 앱 위에 버튼을 표시해 이퀄라이저를 빠르게 변경합니다</string>
+    <string name="settings_floating_panel_needs_permission">\'다른 앱 위에 표시\' 권한이 필요합니다. 탭하여 허용하세요.</string>
+    <string name="settings_floating_panel_unavailable">이 기기에는 \'다른 앱 위에 표시\' 설정이 없어 플로팅 패널을 사용할 수 없습니다.</string>
+    <string name="settings_floating_panel_needs_service">SonicLibre가 백그라운드에서 실행 중일 때 표시됩니다</string>
+    <string name="settings_start_on_boot">재시작 후 자동 시작</string>
+    <string name="settings_start_on_boot_summary">기기가 켜질 때 이퀄라이저를 시작합니다(예: 차량 시동을 걸 때마다). 일부 휴대전화에서는 시스템 설정에서 SonicLibre의 자동 시작도 허용해야 합니다.</string>
+    <string name="settings_background_guide">SonicLibre 계속 실행하기</string>
+    <string name="settings_background_guide_ok">SonicLibre의 배터리 최적화가 꺼져 있습니다. 탭하면 자동 시작 도움말을 볼 수 있습니다.</string>
+    <string name="settings_background_guide_optimized">배터리 최적화 때문에 백그라운드에서 이퀄라이저가 중지될 수 있습니다. 탭하여 허용 방법을 확인하세요.</string>
+    <string name="guide_title">SonicLibre 계속 실행하기</string>
+    <string name="guide_intro">일부 휴대전화는 알림을 표시하는 앱이라도 배터리를 아끼기 위해 백그라운드 앱을 종료합니다. 잠시 후 이퀄라이저가 멈춘다면 다음 설정에서 SonicLibre를 허용하세요.</string>
+    <string name="guide_battery_title">1. 배터리 최적화</string>
+    <string name="guide_battery_optimized">현재 SonicLibre에 대해 켜져 있습니다. 열리는 목록에서 SonicLibre를 찾아 \'최적화하지 않음\'(또는 \'제한 없음\')을 선택하세요.</string>
+    <string name="guide_battery_ok">SonicLibre에 대해 이미 꺼져 있습니다.</string>
+    <string name="guide_battery_open">배터리 설정 열기</string>
+    <string name="guide_autostart_title">2. 자동 시작 및 백그라운드 활동</string>
+    <string name="guide_autostart_vendor">이 휴대전화에는 자체 자동 시작 설정이 있습니다. 그곳에서 SonicLibre를 허용하면 계속 실행되고 재시작 후에도 시작할 수 있습니다. 화면과 이름은 시스템 버전에 따라 다릅니다.</string>
+    <string name="guide_autostart_generic">일부 휴대전화의 앱 정보 화면에는 \'자동 시작\', \'백그라운드 활동\', \'배터리: 제한 없음\' 같은 추가 스위치가 있습니다. 보이면 SonicLibre에 대해 허용하세요.</string>
+    <string name="guide_autostart_open">자동 시작 설정 열기</string>
+    <string name="guide_app_info_open">앱 정보 열기</string>
+    <string name="guide_recents">3. Xiaomi, Huawei 등의 휴대전화에서는 최근 앱 화면에서 SonicLibre를 잠글 수도 있습니다.</string>
+    <string name="guide_not_available">이 기기에는 해당 설정 화면이 없습니다.</string>
+    <string name="settings_connection">적용 대상</string>
+    <string name="connection_auto">모든 오디오(권장)</string>
+    <string name="connection_auto_summary">플레이어 설정 없이 모든 앱에서 작동합니다. 이 기기가 지원하지 않으면 연결하는 앱으로 전환합니다.</string>
+    <string name="connection_app_sessions">연결하는 앱만</string>
+    <string name="connection_app_sessions_summary">이퀄라이저에 오디오를 알리는 플레이어만 해당합니다. \'모든 오디오\' 모드가 이 기기에서 문제를 일으키면 이 옵션을 사용하세요.</string>
+    <string name="connection_global_supported">이 기기는 \'모든 오디오\'를 지원합니다.</string>
+    <string name="connection_global_unverified">\'모든 오디오\'를 사용 중이지만 이 기기에서 확인되지 않았습니다.</string>
+    <string name="connection_global_unsupported">이 기기는 \'모든 오디오\'를 지원하지 않아 연결하는 앱을 사용합니다.</string>
+    <string name="connection_global_unavailable">지금은 \'모든 오디오\'를 사용할 수 없어 연결하는 앱을 사용합니다.</string>
+    <string name="settings_section_backup">프리셋 백업</string>
+    <string name="settings_section_about">정보</string>
+    <string name="settings_theme">테마</string>
+    <string name="theme_system">시스템 기본값</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="settings_dynamic_color">다이내믹 컬러</string>
+    <string name="settings_dynamic_color_summary">배경화면 색상 사용</string>
+    <string name="settings_language">앱 언어</string>
+    <string name="language_system">시스템 설정 따르기</string>
+    <string name="settings_export_presets">사용자 지정 프리셋 내보내기</string>
+    <string name="settings_import_presets">사용자 지정 프리셋 가져오기</string>
+    <string name="settings_not_available_yet">아직 사용할 수 없음</string>
+    <string name="settings_version">버전</string>
+    <string name="settings_license">라이선스</string>
+    <string name="settings_license_summary">Apache License 2.0. 무료 오픈소스입니다.</string>
+    <string name="settings_privacy">개인정보</string>
+    <string name="settings_privacy_summary">SonicLibre는 어떤 데이터도 수집하거나 전송하지 않으며, 인터넷에 접근하지 않습니다.</string>
+    <string name="settings_third_party">서드파티 라이선스</string>
+
+    <!-- Service notification -->
+    <string name="notification_channel_name">이퀄라이저 상태</string>
+    <string name="notification_channel_description">SonicLibre가 실행 중임을 표시하고 빠른 제어를 제공합니다</string>
+    <string name="notification_eq_off">이퀄라이저 꺼짐</string>
+    <string name="notification_waiting">지원되는 앱의 음악을 기다리는 중</string>
+    <string name="notification_action_eq_on">켜기</string>
+    <string name="notification_action_eq_off">끄기</string>
+    <string name="notification_action_stop">중지</string>
+    <string name="notification_action_show_panel">패널 표시</string>
+    <string name="notification_action_hide_panel">패널 숨기기</string>
+
+    <!-- Floating panel -->
+    <string name="overlay_button_on">SonicLibre 플로팅 버튼. 이퀄라이저 켜짐</string>
+    <string name="overlay_button_off">SonicLibre 플로팅 버튼. 이퀄라이저 꺼짐 또는 적용 안 됨</string>
+    <string name="overlay_button_unconfirmed">SonicLibre 플로팅 버튼. 이퀄라이저가 모든 오디오에 적용됨, 확인 안 됨</string>
+    <string name="overlay_expand">빠른 패널 열기</string>
+    <string name="overlay_collapse">빠른 패널 닫기</string>
+    <string name="overlay_advanced">조정(dB)</string>
+    <string name="overlay_less">간단히 보기</string>
+    <string name="overlay_hide">버튼 숨기기</string>
+    <string name="overlay_hidden_hint">플로팅 버튼을 숨겼습니다. 알림이나 설정에서 다시 켤 수 있습니다.</string>
+
+    <!-- Preset backup (JSON) -->
+    <plurals name="backup_export_summary">
+        <item quantity="other">사용자 지정 프리셋 %1$d개를 모두 파일로 저장</item>
+    </plurals>
+    <string name="backup_export_none">아직 내보낼 사용자 지정 프리셋이 없습니다</string>
+    <string name="backup_import_summary">SonicLibre 프리셋 파일(.json)에서 프리셋 추가</string>
+    <string name="backup_export_title">프리셋 내보내기</string>
+    <string name="backup_import_title">프리셋 가져오기</string>
+    <plurals name="backup_exported">
+        <item quantity="other">프리셋 %1$d개를 내보냈습니다.</item>
+    </plurals>
+    <string name="backup_export_failed">파일을 쓸 수 없습니다. 다른 위치를 선택해 보세요.</string>
+    <plurals name="backup_review_count">
+        <item quantity="other">프리셋 %1$d개를 가져올 수 있습니다.</item>
+    </plurals>
+    <plurals name="backup_review_conflicts">
+        <item quantity="other">그중 %1$d개는 기존 프리셋과 이름이 같습니다:</item>
+    </plurals>
+    <string name="backup_conflict_rename">둘 다 유지(이름에 번호 추가)</string>
+    <string name="backup_conflict_skip">건너뛰기</string>
+    <string name="backup_conflict_overwrite">가져온 프리셋으로 바꾸기</string>
+    <string name="backup_import_confirm">가져오기</string>
+    <string name="backup_imported">추가: %1$d · 교체: %2$d · 건너뜀: %3$d</string>
+    <plurals name="backup_rejected">
+        <item quantity="other">파일의 프리셋 %1$d개를 가져올 수 없습니다:</item>
+    </plurals>
+    <string name="backup_rejected_item">#%1$d %2$s: %3$s</string>
+    <string name="backup_unnamed">(이름 없음)</string>
+    <string name="backup_error_read">파일을 열 수 없습니다.</string>
+    <string name="backup_error_too_large">파일이 너무 커서(1 MB 초과) 프리셋 파일이 아닙니다.</string>
+    <string name="backup_error_not_json">올바른 프리셋 파일이 아닙니다.</string>
+    <string name="backup_error_format">SonicLibre 프리셋 파일이 아닙니다.</string>
+    <string name="backup_error_version">이 프리셋 파일은 더 새로운 버전의 SonicLibre에서 만들어졌습니다. 앱을 업데이트한 후 가져오세요.</string>
+    <string name="backup_error_no_presets">파일에 가져올 수 있는 프리셋이 없습니다.</string>
+    <string name="backup_error_too_many">파일에 프리셋이 너무 많습니다(500개 초과).</string>
+    <string name="backup_reject_name">이름 없음</string>
+    <string name="backup_reject_name_long">이름이 40자를 초과함</string>
+    <string name="backup_reject_no_points">곡선 포인트 없음</string>
+    <string name="backup_reject_many_points">곡선 포인트가 31개를 초과함</string>
+    <string name="backup_reject_frequency">주파수가 20–20000 Hz 범위를 벗어남</string>
+    <string name="backup_reject_duplicate">같은 주파수가 두 번 나옴</string>
+    <string name="backup_reject_gain">게인이 −30~+30 dB 범위를 벗어남</string>
+    <string name="backup_reject_preamp">프리앰프가 −30~+30 dB 범위를 벗어남</string>
+    <string name="backup_reject_strength">효과 강도가 0–1000 범위를 벗어남</string>
+
+    <!-- Connected apps and compatibility -->
+    <string name="connection_info_title">연결된 앱 및 호환성</string>
+    <string name="connection_info_summary">이퀄라이저가 적용되는 곳과 일부 앱이 포함되지 않는 이유</string>
+    <string name="connection_info_status_title">현재 상태</string>
+    <string name="connection_info_status_stopped">SonicLibre가 중지되어 이퀄라이저가 어디에도 적용되지 않습니다.</string>
+    <string name="connection_info_status_global">이퀄라이저가 모든 오디오 출력에 적용되었습니다.</string>
+    <string name="connection_info_status_apps">이퀄라이저가 SonicLibre에 연결하는 앱에만 적용되었습니다.</string>
+    <string name="connection_info_apps_title">오디오를 알린 앱</string>
+    <string name="connection_info_apps_empty">아직 오디오를 알린 앱이 없습니다. 음악을 재생하세요. 이미 재생 중이라면 일시정지했다가 다시 재생하세요.</string>
+    <string name="connection_info_apps_empty_global">아직 없습니다. \'모든 오디오\' 모드에서는 모든 앱이 포함되며, 오디오를 알린 앱은 여기에 표시만 됩니다.</string>
+    <string name="connection_info_apps_global_note">모든 오디오가 이미 전역 출력에서 처리되므로 이 앱들에는 별도의 효과를 적용하지 않습니다(이퀄라이저가 두 번 적용되기 때문입니다).</string>
+    <string name="connection_info_how_title">SonicLibre가 음악에 적용되는 방식</string>
+    <string name="connection_info_how_body">모든 오디오: SonicLibre는 기기의 전역 오디오 출력에 이퀄라이저를 적용하므로 플레이어 설정 없이 모든 앱에서 작동합니다. Android에서 더 이상 권장하지 않는 방식이라 작동 여부는 기기에 따라 다릅니다. SonicLibre가 이를 확인하고 한 번 들어서 확인해 달라고 요청합니다.\n\n연결하는 앱: 일부 플레이어는 재생을 시작할 때 이퀄라이저에 오디오를 알립니다. 그러면 SonicLibre는 해당 앱에만 이퀄라이저를 적용합니다. \'모든 오디오\'가 기기에서 작동하지 않거나 \'적용 대상\'에서 이 방식을 선택한 경우 사용됩니다.</string>
+    <string name="connection_info_fallback_title">앱이 포함되지 않는 경우</string>
+    <string name="connection_info_fallback_body">• 오디오를 알리는 플레이어만 연결할 수 있습니다. 많은 음악 플레이어가 알리지만 일부 동영상 및 스트리밍 앱은 알리지 않습니다.\n• 일부 플레이어는 설정에서 \'이퀄라이저\', \'오디오 효과\', \'시스템 이퀄라이저 사용\' 같은 옵션을 켜야 연결됩니다.\n• 플레이어는 재생을 시작할 때 오디오를 알립니다. SonicLibre가 시작되기 전부터 음악이 재생 중이었다면 일시정지했다가 다시 재생하세요.\n• 앱에 \'다른 앱이 제어 중\'이라고 표시되면 다른 이퀄라이저나 제조사 사운드 효과가 같은 효과를 사용하고 있는 것입니다. 해제되면 SonicLibre가 다시 제어합니다.</string>
+    <string name="connection_info_limits_title">알려진 제한 사항</string>
+    <string name="connection_info_limits_body">• \'모든 오디오\' 모드에서는 알림음, 벨소리 등 시스템 소리에도 이퀄라이저가 적용됩니다.\n• 제조사 사운드 효과(예: Dolby)와 다른 이퀄라이저 앱이 SonicLibre와 겹치거나 충돌할 수 있습니다.\n• 결과는 기기와 시스템 버전에 따라 다릅니다. 시스템 업데이트로 달라질 수 있으며, 이 경우 SonicLibre가 다시 확인을 요청합니다.\n• SonicLibre는 오디오를 녹음하거나 읽지 않으므로 결과를 측정할 수 없습니다. 판단은 사용자의 귀에 맡깁니다.</string>
+    <string name="action_back">뒤로</string>
+
+    <!-- Listening test -->
+    <string name="listening_title">\'모든 오디오\' 지원 확인</string>
+    <string name="listening_preparing">준비 중…</string>
+    <string name="listening_intro">아무 앱에서나 음악을 재생한 다음 시작을 탭하세요. 약 12초 동안 SonicLibre가 강한 베이스와 일반 소리를 번갈아 전환합니다. 끝나면 설정이 복원됩니다.</string>
+    <string name="listening_now_boosted">현재: 강한 베이스</string>
+    <string name="listening_now_flat">현재: 일반</string>
+    <string name="listening_question">강한 베이스와 일반 소리가 바뀌는 것을 들으셨나요?</string>
+    <string name="listening_answer_heard">네, 들었습니다</string>
+    <string name="listening_answer_not_heard">차이가 없습니다</string>
+    <string name="listening_again">다시 시도</string>
+    <string name="listening_start">시작</string>
+    <string name="listening_close">닫기</string>
+    <string name="listening_done_heard">확인되었습니다. 이 기기에서는 이퀄라이저가 모든 오디오에 적용됩니다.</string>
+    <string name="listening_done_not_heard">감사합니다. 이제 SonicLibre는 연결하는 앱에만 이퀄라이저를 적용합니다. 설정에서 다시 확인할 수 있습니다.</string>
+    <string name="listening_not_possible_stopped">SonicLibre가 중지되었습니다. 시작한 후 다시 확인하세요.</string>
+    <string name="listening_not_possible_mode">먼저 설정의 \'적용 대상\'에서 \'모든 오디오\'를 선택하세요.</string>
+    <string name="listening_not_possible_rejected">지금 이 기기에서는 \'모든 오디오\' 효과를 사용할 수 없어 확인할 항목이 없습니다.</string>
+    <string name="action_check">확인</string>
+    <string name="settings_listening_test">\'모든 오디오\' 지원 확인</string>
+    <string name="settings_listening_test_summary">짧은 변화를 들어 이퀄라이저가 모든 오디오에 적용되는지 확인합니다</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_selected">선택됨</string>
+    <string name="cd_preset_options">%1$s 옵션</string>
+
+    <!-- Home widget -->
+    <string name="widget_small_label">이퀄라이저 스위치</string>
+    <string name="widget_small_description">이퀄라이저를 켜거나 끄고 적용 대상을 확인합니다</string>
+    <string name="widget_medium_label">이퀄라이저 컨트롤</string>
+    <string name="widget_medium_description">이퀄라이저 스위치, 프리셋 전환, 플로팅 패널</string>
+    <string name="widget_preview_status">이퀄라이저 빠른 제어</string>
+    <string name="widget_status_stopped">중지됨</string>
+    <string name="widget_cd_start">이퀄라이저를 켜고 SonicLibre 시작</string>
+    <string name="widget_cd_eq_on">이퀄라이저 켜기</string>
+    <string name="widget_cd_eq_off">이퀄라이저 끄기</string>
+    <string name="widget_cd_previous_preset">이전 프리셋</string>
+    <string name="widget_cd_next_preset">다음 프리셋</string>
+    <string name="widget_cd_show_panel">플로팅 패널 표시</string>
+    <string name="widget_cd_hide_panel">플로팅 패널 숨기기</string>
+    <string name="widget_cd_open_app">SonicLibre 열기</string>
+    <string name="widget_start_failed">SonicLibre를 백그라운드에서 시작할 수 없습니다. 앱을 열어 시작하세요.</string>
+</resources>

@@ -7,6 +7,7 @@ import android.widget.Toast
 import com.soniclibre.app.R
 import com.soniclibre.app.SonicLibreApplication
 import com.soniclibre.app.di.AppContainer
+import com.soniclibre.app.locale.AppLocales
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -47,7 +48,7 @@ class HomeWidgetActionReceiver : BroadcastReceiver() {
     private fun ensureServiceRunning(context: Context, container: AppContainer) {
         if (container.audioEffectsRepository.state.value.serviceRunning) return
         if (!container.serviceLauncher.start()) {
-            Toast.makeText(context, R.string.widget_start_failed, Toast.LENGTH_LONG).show()
+            Toast.makeText(AppLocales.wrap(context.applicationContext), R.string.widget_start_failed, Toast.LENGTH_LONG).show()
         }
     }
 

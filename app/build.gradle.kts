@@ -51,9 +51,18 @@ android {
         buildConfig = true
     }
 
+    bundle {
+        // The in-app language picker needs every language in the install, not only the device's.
+        language {
+            enableSplit = false
+        }
+    }
+
     lint {
         abortOnError = true
         checkReleaseBuilds = true
+        // Every string must exist in all nine languages, and no translation may lack an English original.
+        error += setOf("MissingTranslation", "ExtraTranslation")
     }
 }
 

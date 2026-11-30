@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -43,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.R
+import com.soniclibre.app.domain.model.AppLanguage
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.GlobalSupport
@@ -62,6 +64,9 @@ fun SettingsScreen(
     val settings by viewModel.uiState.collectAsStateWithLifecycle()
     val effects by viewModel.effectsState.collectAsStateWithLifecycle()
     var showThemeDialog by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
+    val language by viewModel.language.collectAsStateWithLifecycle()
+    val activity = LocalActivity.current
     var showEngineDialog by rememberSaveable { mutableStateOf(false) }
     var showConnectionDialog by rememberSaveable { mutableStateOf(false) }
     var showListeningTest by rememberSaveable { mutableStateOf(false) }
@@ -182,8 +187,8 @@ fun SettingsScreen(
             SectionHeader(R.string.settings_section_language)
             SettingsItem(
                 title = stringResource(R.string.settings_language),
-                summary = stringResource(R.string.settings_not_available_yet),
-                enabled = false,
+                summary = stringResource(language.labelRes),
+                onClick = { showLanguageDialog = true },
             )
 
             SectionHeader(R.string.settings_section_backup)
@@ -273,6 +278,18 @@ fun SettingsScreen(
                 showEngineDialog = false
             },
             onDismiss = { showEngineDialog = false },
+        )
+    }
+
+    if (showLanguageDialog) {
+        LanguageDialog(
+            current = language,
+            onSelect = {
+                showLanguageDialog = false
+                // Android 13+ recreates the activity itself; older versions need it here.
+                if (viewModel.setLanguage(it)) activity?.recreate()
+            },
+            onDismiss = { showLanguageDialog = false },
         )
     }
 
@@ -478,6 +495,53 @@ private fun SettingsItem(
     } else {
         ListItem(enabled = enabled, supportingContent = { Text(summary) }) { Text(title) }
     }
+}
+
+/** "Follow system" in the UI language, then each language in its own name (not translated). */
+private val AppLanguage?.labelRes: Int
+    get() = when (this) {
+        null -> R.string.language_system
+        AppLanguage.English -> R.string.language_name_en
+        AppLanguage.TraditionalChinese -> R.string.language_name_zh_tw
+        AppLanguage.SimplifiedChinese -> R.string.language_name_zh_cn
+        AppLanguage.Japanese -> R.string.language_name_ja
+        AppLanguage.Korean -> R.string.language_name_ko
+        AppLanguage.Spanish -> R.string.language_name_es
+        AppLanguage.French -> R.string.language_name_fr
+        AppLanguage.German -> R.string.language_name_de
+        AppLanguage.BrazilianPortuguese -> R.string.language_name_pt_br
+    }
+
+@Composable
+private fun LanguageDialog(current: AppLanguage?, onSelect: (AppLanguage?) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language)) },
+        text = {
+            // Ten options: scrollable for short windows such as head units in landscape.
+            Column(modifier = Modifier.selectableGroup().verticalScroll(rememberScrollState())) {
+                (listOf<AppLanguage?>(null) + AppLanguage.entries).forEach { language ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = language == current,
+                                role = Role.RadioButton,
+                                onClick = { onSelect(language) },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = language == current, onClick = null)
+                        Text(stringResource(language.labelRes), modifier = Modifier.padding(start = 16.dp))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
+    )
 }
 
 @Composable
