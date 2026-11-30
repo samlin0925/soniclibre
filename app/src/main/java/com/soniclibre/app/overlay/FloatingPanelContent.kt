@@ -45,10 +45,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.R
 import com.soniclibre.app.SonicLibreApplication
-import com.soniclibre.app.domain.model.EffectStatus
+import com.soniclibre.app.domain.model.AppliedLevel
+import com.soniclibre.app.domain.model.ScopeNotice
+import com.soniclibre.app.domain.model.appliedLevel
+import com.soniclibre.app.domain.model.scopeNotices
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.ThemeMode
+import com.soniclibre.app.ui.common.BannerTone
 import com.soniclibre.app.ui.common.ToggleRow
+import com.soniclibre.app.ui.common.messageRes
+import com.soniclibre.app.ui.common.tone
 import com.soniclibre.app.ui.common.presetName
 import com.soniclibre.app.ui.equalizer.BandSliders
 import com.soniclibre.app.ui.equalizer.EqualizerViewModel
@@ -105,12 +111,24 @@ private fun FloatingButton(
     onDragEnd: () -> Unit,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val on = state.effects.equalizerEnabled && state.effects.status == EffectStatus.Active
-    val description = stringResource(if (on) R.string.overlay_button_on else R.string.overlay_button_off)
+    val level = state.effects.appliedLevel
+    val description = stringResource(
+        when (level) {
+            AppliedLevel.Confirmed -> R.string.overlay_button_on
+            AppliedLevel.Unconfirmed -> R.string.overlay_button_unconfirmed
+            AppliedLevel.NotApplied -> R.string.overlay_button_off
+        },
+    )
+    val colors = MaterialTheme.colorScheme
+    val (container, content) = when (level) {
+        AppliedLevel.Confirmed -> colors.primary to colors.onPrimary
+        AppliedLevel.Unconfirmed -> colors.tertiaryContainer to colors.onTertiaryContainer
+        AppliedLevel.NotApplied -> colors.surfaceVariant to colors.onSurfaceVariant
+    }
     Surface(
         shape = CircleShape,
-        color = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+        color = container,
+        contentColor = content,
         shadowElevation = 6.dp,
         modifier = Modifier
             .padding(4.dp)
@@ -170,14 +188,15 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
                     )
                 }
             }
-            statusMessage(effects.status, effects.compatibilityMode)?.let { message ->
-                // "Not connected" is a hint, not an error: changes here do nothing until an app connects.
-                val color = if (effects.status == EffectStatus.NotConnected) {
+            // Stopped never shows here: the panel exists only while the service runs.
+            scopeNotices(effects).filter { it != ScopeNotice.Stopped }.forEach { notice ->
+                // Hints (unconfirmed, not connected) are not errors.
+                val color = if (notice.tone == BannerTone.Info) {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 } else {
                     MaterialTheme.colorScheme.error
                 }
-                Text(message, style = MaterialTheme.typography.bodyMedium, color = color)
+                Text(stringResource(notice.messageRes), style = MaterialTheme.typography.bodyMedium, color = color)
             }
             ToggleRow(
                 title = stringResource(R.string.eq_enable),
@@ -277,13 +296,3 @@ private fun BuiltInPresetChips(
     }
 }
 
-/** Problems, and the "not connected" hint so changes do not seem to be ignored. */
-@Composable
-private fun statusMessage(status: EffectStatus, compatibilityMode: Boolean): String? = when (status) {
-    EffectStatus.Unsupported -> stringResource(R.string.status_unsupported)
-    EffectStatus.Error -> stringResource(if (compatibilityMode) R.string.status_compat_error else R.string.status_error)
-    EffectStatus.NoControl ->
-        stringResource(if (compatibilityMode) R.string.status_compat_no_control else R.string.status_no_control)
-    EffectStatus.NotConnected -> stringResource(R.string.status_not_connected)
-    EffectStatus.Active, EffectStatus.Stopped -> null
-}

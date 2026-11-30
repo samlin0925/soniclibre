@@ -47,17 +47,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.AudioEffectsState
-import com.soniclibre.app.domain.model.ConnectedSession
-import com.soniclibre.app.domain.model.EffectStatus
+import com.soniclibre.app.domain.model.EffectTarget
 import com.soniclibre.app.domain.model.EqEngineType
+import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.Preset
+import com.soniclibre.app.domain.model.ScopeNotice
 import com.soniclibre.app.domain.model.SessionStatus
 import com.soniclibre.app.domain.model.StrengthEffectState
-import com.soniclibre.app.ui.common.BannerTone
+import com.soniclibre.app.domain.model.scopeNotices
 import com.soniclibre.app.ui.common.PresetNameDialog
 import com.soniclibre.app.ui.common.StatusBanner
 import com.soniclibre.app.ui.common.ToggleRow
 import com.soniclibre.app.ui.common.gainLabel
+import com.soniclibre.app.ui.common.messageRes
+import com.soniclibre.app.ui.common.tone
 import com.soniclibre.app.ui.common.presetName
 import com.soniclibre.app.ui.common.rememberControlledSliderState
 import com.soniclibre.app.ui.format.AudioFormat
@@ -81,9 +84,9 @@ fun EqualizerScreen(
     ) {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
 
-        EffectStatusBanner(effects.status, effects.compatibilityMode, onStart = viewModel::startService)
+        ScopeBanners(effects, onStart = viewModel::startService)
 
-        ConnectionSummary(effects.sessions, effects.compatibilityMode)
+        ConnectionSummary(effects)
 
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -182,42 +185,35 @@ fun EqualizerScreen(
     }
 }
 
+/** Where the EQ applies and what is wrong, if anything (see [scopeNotices]); never overstated. */
 @Composable
-private fun EffectStatusBanner(status: EffectStatus, compatibilityMode: Boolean, onStart: () -> Unit) {
-    if (status == EffectStatus.Stopped) {
+private fun ScopeBanners(effects: AudioEffectsState, onStart: () -> Unit) {
+    scopeNotices(effects).forEach { notice ->
+        val start = notice == ScopeNotice.Stopped
         StatusBanner(
-            message = stringResource(R.string.status_stopped),
-            tone = BannerTone.Info,
-            actionLabel = stringResource(R.string.action_start),
-            onAction = onStart,
+            message = stringResource(notice.messageRes),
+            tone = notice.tone,
+            actionLabel = if (start) stringResource(R.string.action_start) else null,
+            onAction = if (start) onStart else null,
         )
-        return
     }
-    val (messageRes, tone) = when (status) {
-        EffectStatus.Active, EffectStatus.Stopped -> return
-        EffectStatus.NotConnected -> R.string.status_not_connected to BannerTone.Info
-        EffectStatus.Unsupported -> R.string.status_unsupported to BannerTone.Error
-        EffectStatus.NoControl ->
-            (if (compatibilityMode) R.string.status_compat_no_control else R.string.status_no_control) to
-                BannerTone.Warning
-        EffectStatus.Error -> (if (compatibilityMode) R.string.status_compat_error else R.string.status_error) to
-            BannerTone.Error
-    }
-    StatusBanner(message = stringResource(messageRes), tone = tone)
 }
 
 /**
- * One short line saying where the equalizer is applied. Not a main feature: in compatibility mode
- * it only says "all audio"; otherwise it names the connected apps and can be expanded to show each
- * app's status, so users can tell whether the app they are listening to is covered. Hidden when
- * nothing is connected (the status banner already says so).
+ * One short line saying where the equalizer is applied. Not a main feature: on the confirmed
+ * global mix it only says "all audio"; with app sessions it names the connected apps and can be
+ * expanded to show each app's status, so users can tell whether the app they are listening to is
+ * covered. Hidden when nothing is connected or the global mix is unconfirmed (a banner says so).
  */
 @Composable
-private fun ConnectionSummary(sessions: List<ConnectedSession>, compatibilityMode: Boolean) {
-    if (compatibilityMode) {
-        SummaryText(stringResource(R.string.summary_compat), MaterialTheme.colorScheme.onSurfaceVariant)
+private fun ConnectionSummary(effects: AudioEffectsState) {
+    if (effects.effectTarget == EffectTarget.GlobalMix) {
+        if (effects.globalSupport == GlobalSupport.Supported) {
+            SummaryText(stringResource(R.string.summary_global), MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         return
     }
+    val sessions = effects.sessions
     if (sessions.isEmpty()) return
 
     var expanded by rememberSaveable { mutableStateOf(false) }

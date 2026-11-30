@@ -12,6 +12,8 @@ import com.soniclibre.app.MainActivity
 import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.EffectStatus
+import com.soniclibre.app.domain.model.EffectTarget
+import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.SessionStatus
 
 /** Builds and updates the ongoing service notification. All text comes from string resources. */
@@ -89,9 +91,10 @@ class EqualizerNotifications(private val context: Context) {
         return when {
             state.status == EffectStatus.Unsupported -> context.getString(R.string.status_unsupported)
             !state.equalizerEnabled -> context.getString(R.string.notification_eq_off)
-            state.compatibilityMode && state.globalStatus == SessionStatus.Active ->
-                context.getString(R.string.summary_compat)
-            state.compatibilityMode -> context.getString(R.string.status_compat_error)
+            state.effectTarget == EffectTarget.GlobalMix && state.status == EffectStatus.Active ->
+                context.getString(
+                    if (state.globalSupport == GlobalSupport.Supported) R.string.summary_global else R.string.summary_global_unverified,
+                )
             active.isNotEmpty() -> {
                 val first = active.first().let { it.appLabel ?: it.packageName }
                     ?: context.getString(R.string.session_unknown_app)

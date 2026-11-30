@@ -5,10 +5,10 @@ enum class EffectStatus {
     /** The background service is not running, so no effects exist (settings can still be edited). */
     Stopped,
 
-    /** No audio session is attached (for example, nothing is playing). */
+    /** Using app sessions and none is attached (for example, nothing is playing). */
     NotConnected,
 
-    /** Effects are attached to at least one audio session and under our control. */
+    /** Effects run on the global mix or on at least one app session, under our control. */
     Active,
 
     /** The device does not provide the equalizer effect. */
@@ -64,11 +64,15 @@ data class AudioEffectsState(
     val preampRangeMillibel: IntRange?,
     val limiterSupported: Boolean,
     val limiterEnabled: Boolean,
-    /** App sessions reported by players, oldest first ([SessionStatus.Bypassed] in compatibility mode). */
+    /** App sessions reported by players, oldest first ([SessionStatus.Bypassed] while the global mix is used). */
     val sessions: List<ConnectedSession>,
-    val compatibilityMode: Boolean,
-    /** Status of the global output mix effects; null when compatibility mode is off or stopped. */
-    val globalStatus: SessionStatus?,
+    val connectionMode: ConnectionMode,
+    /** Where effects run now; null while stopped. */
+    val effectTarget: EffectTarget?,
+    /** Global output mix support; null while stopped or in [ConnectionMode.AppSessionsOnly]. */
+    val globalSupport: GlobalSupport?,
+    /** Debug only: pretend the device rejects global effects, to test the fallback. */
+    val simulateGlobalUnsupported: Boolean,
     /** True while the background service owns the effects. */
     val serviceRunning: Boolean,
 ) {
@@ -92,8 +96,10 @@ data class AudioEffectsState(
             limiterSupported = false,
             limiterEnabled = false,
             sessions = emptyList(),
-            compatibilityMode = false,
-            globalStatus = null,
+            connectionMode = ConnectionMode.Auto,
+            effectTarget = null,
+            globalSupport = null,
+            simulateGlobalUnsupported = false,
             serviceRunning = false,
         )
     }

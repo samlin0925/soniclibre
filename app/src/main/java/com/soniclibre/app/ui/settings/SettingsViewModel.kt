@@ -3,6 +3,7 @@ package com.soniclibre.app.ui.settings
 import androidx.lifecycle.ViewModel
 import com.soniclibre.app.domain.model.AppSettings
 import com.soniclibre.app.domain.model.AudioEffectsState
+import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
@@ -20,7 +21,7 @@ class SettingsViewModel(
 ) : ViewModel() {
     val uiState: StateFlow<AppSettings> = settings.settings
 
-    /** Compatibility mode and the debug-only developer tools. */
+    /** Connection mode, global support and the debug-only developer tools. */
     val effectsState: StateFlow<AudioEffectsState> = effects.state
 
     fun setThemeMode(mode: ThemeMode) = settings.setThemeMode(mode)
@@ -29,7 +30,9 @@ class SettingsViewModel(
 
     fun setPreferredEngine(engine: EqEngineType?) = effects.setPreferredEngine(engine)
 
-    fun setCompatibilityMode(enabled: Boolean) = effects.setCompatibilityMode(enabled)
+    fun setConnectionMode(mode: ConnectionMode) = effects.setConnectionMode(mode)
+
+    fun setSimulateGlobalUnsupported(simulate: Boolean) = effects.setSimulateGlobalUnsupported(simulate)
 
     val overlayPermissionGranted: StateFlow<Boolean> = overlayPermission.granted
 

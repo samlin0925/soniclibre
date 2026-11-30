@@ -2,6 +2,7 @@ package com.soniclibre.app.domain.repository
 
 import com.soniclibre.app.domain.model.AppSettings
 import com.soniclibre.app.domain.model.AudioEffectsState
+import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.PlayerState
 import com.soniclibre.app.domain.model.Preset
@@ -31,10 +32,14 @@ interface AudioEffectsRepository {
     fun setPreferredEngine(engine: EqEngineType?)
 
     /**
-     * Compatibility mode: when on, effects run on the global output mix (session 0) and app
-     * sessions are left untouched; when off, only app sessions are processed.
+     * [ConnectionMode.Auto] puts the effects on the global output mix (session 0) and falls back to
+     * app sessions when the device does not support it; [ConnectionMode.AppSessionsOnly] never
+     * touches the global mix. Audio is never processed by both.
      */
-    fun setCompatibilityMode(enabled: Boolean)
+    fun setConnectionMode(mode: ConnectionMode)
+
+    /** Debug only: pretend the global output mix is unsupported, to test the fallback and its UI. */
+    fun setSimulateGlobalUnsupported(simulate: Boolean)
 
     fun setBassBoostEnabled(enabled: Boolean)
 

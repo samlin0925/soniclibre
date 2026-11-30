@@ -28,16 +28,18 @@
     <string name="status_unsupported">This device does not provide an equalizer.</string>
     <string name="status_no_control">Another app is controlling audio effects. SonicLibre will reapply your settings when control returns.</string>
     <string name="status_error">The equalizer could not be started.</string>
-    <string name="status_compat_no_control">Another app is controlling the system audio effects. SonicLibre will reapply your settings when control returns.</string>
-    <string name="status_compat_error">Compatibility mode does not work on this device. Turn it off in Settings.</string>
+    <string name="status_global_unverified">The equalizer is applied to all audio output, but SonicLibre cannot tell whether this device really supports it. If the sound does not change, choose "Only apps that connect" in Settings.</string>
+    <string name="status_global_unsupported">This device does not support global audio effects. The equalizer only works with apps that connect to SonicLibre.</string>
+    <string name="status_global_unavailable">Global audio effects are unavailable right now, for example because another app is controlling them. Until they return, the equalizer only works with apps that connect to SonicLibre.</string>
 
     <!-- Connected sessions -->
     <string name="session_status_active">Active</string>
     <string name="session_status_no_control">Another app has control</string>
     <string name="session_status_error">Could not apply effects</string>
     <string name="session_unknown_app">Unknown app</string>
-    <string name="session_status_bypassed">Handled by compatibility mode</string>
-    <string name="summary_compat">Compatibility mode · applied to all audio</string>
+    <string name="session_status_bypassed">Handled by the global audio output</string>
+    <string name="summary_global">Applied to all audio</string>
+    <string name="summary_global_unverified">Applied to all audio · not confirmed</string>
     <string name="summary_one_app">Applied to %1$s</string>
     <plurals name="summary_more_apps">
         <item quantity="one">Applied to %1$s and %2$d more app</item>
@@ -128,11 +130,15 @@
     <string name="settings_floating_panel_needs_permission">Needs permission to display over other apps. Tap to allow.</string>
     <string name="settings_floating_panel_unavailable">This device does not provide the setting to display over other apps, so the floating panel is not available.</string>
     <string name="settings_floating_panel_needs_service">Shown while SonicLibre runs in the background</string>
-    <string name="settings_compat_mode">Compatibility mode</string>
-    <string name="settings_compat_mode_summary">Apply the equalizer to all audio, for apps that do not connect to SonicLibre</string>
-    <string name="compat_dialog_title">Turn on compatibility mode?</string>
-    <string name="compat_dialog_body">Compatibility mode applies the equalizer to all audio on the device, including notifications and ringtones, instead of to each app separately.\n\nAndroid no longer recommends this method. Depending on the device it may not work at all, may work only for some apps, or may conflict with the manufacturer\'s sound effects or another equalizer.\n\nIf the sound does not change or the equalizer shows an error, turn it off again.</string>
-    <string name="compat_dialog_confirm">Turn on</string>
+    <string name="settings_connection">Apply to</string>
+    <string name="connection_auto">All audio (recommended)</string>
+    <string name="connection_auto_summary">Works with any app, without settings in the player. Falls back to apps that connect when this device does not support it.</string>
+    <string name="connection_app_sessions">Only apps that connect</string>
+    <string name="connection_app_sessions_summary">Only players that announce their audio to equalizers. Use this if all-audio mode causes problems on this device.</string>
+    <string name="connection_global_supported">All audio is supported on this device.</string>
+    <string name="connection_global_unverified">All audio is in use but not confirmed on this device.</string>
+    <string name="connection_global_unsupported">This device does not support all audio; using apps that connect.</string>
+    <string name="connection_global_unavailable">All audio is unavailable right now; using apps that connect.</string>
     <string name="settings_section_backup">Preset backup</string>
     <string name="settings_section_about">About</string>
     <string name="settings_theme">Theme</string>
@@ -166,6 +172,7 @@
     <!-- Floating panel -->
     <string name="overlay_button_on">SonicLibre floating button. Equalizer on</string>
     <string name="overlay_button_off">SonicLibre floating button. Equalizer off or not applied</string>
+    <string name="overlay_button_unconfirmed">SonicLibre floating button. Equalizer applied to all audio, not confirmed</string>
     <string name="overlay_expand">Open quick panel</string>
     <string name="overlay_collapse">Close quick panel</string>
     <string name="overlay_advanced">Adjust (dB)</string>
@@ -181,6 +188,8 @@
     <string name="dev_engine_dynamics" translatable="false">DynamicsProcessing</string>
     <string name="dev_engine_equalizer" translatable="false">Equalizer</string>
     <string name="dev_engine_none" translatable="false">none</string>
+    <string name="dev_simulate_global_unsupported" translatable="false">Simulate: global audio unsupported</string>
+    <string name="dev_simulate_global_unsupported_summary" translatable="false">Skip session 0 and use the app session fallback</string>
 
     <!-- Content descriptions -->
     <string name="cd_selected">Selected</string>

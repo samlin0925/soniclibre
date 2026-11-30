@@ -12,8 +12,8 @@ enum class SessionStatus {
     Error,
 
     /**
-     * No effects on this session because compatibility mode processes the global output mix
-     * instead; attaching here too would apply the EQ twice.
+     * No effects on this session because the global output mix already processes it;
+     * attaching here too would apply the EQ twice.
      */
     Bypassed,
 }
@@ -51,7 +51,7 @@ class SessionRegistry(private val maxSessions: Int = MAX_SESSIONS) {
     data class Entry(val sessionId: Int, val packageName: String?)
 
     sealed interface OpenResult {
-        /** Session ID ≤ 0: 0 is the global mix (compatibility mode only) and negative is invalid. */
+        /** Session ID ≤ 0: 0 is the global mix (attached by the controller itself) and negative is invalid. */
         data object Invalid : OpenResult
 
         /** Already open; nothing to do. */

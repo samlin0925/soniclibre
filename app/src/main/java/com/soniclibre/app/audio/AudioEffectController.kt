@@ -16,15 +16,21 @@ import android.util.Log
 import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.ConnectedSession
+import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EffectSettings
 import com.soniclibre.app.domain.model.EffectStatus
+import com.soniclibre.app.domain.model.EffectTarget
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.EqualizerBand
 import com.soniclibre.app.domain.model.EqualizerCapabilities
+import com.soniclibre.app.domain.model.GlobalApiCheck
+import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.SessionRegistry
 import com.soniclibre.app.domain.model.SessionStatus
 import com.soniclibre.app.domain.model.StrengthEffectState
 import com.soniclibre.app.domain.model.aggregateSessionStatus
+import com.soniclibre.app.domain.model.chooseEffectTarget
+import com.soniclibre.app.domain.model.evaluateGlobalSupport
 import com.soniclibre.app.domain.model.selectEqEngine
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.AudioSessionBinder
@@ -42,12 +48,16 @@ import java.util.concurrent.Executors
 /**
  * Owns the EQ engine effect, BassBoost and Virtualizer for every attached audio session.
  *
- * - Several sessions (from different apps) can be attached at once, up to
- *   [SessionRegistry.MAX_SESSIONS]; each gets its own set of effects and its own control state.
- *   Every settings change is applied to all of them.
- * - Compatibility mode instead puts one set of effects on the global output mix (session 0) and
- *   leaves app sessions untouched (still tracked for the UI). The two never run together, so no
- *   audio is processed twice.
+ * - Global first ([ConnectionMode.Auto], the default): on activation one set of effects goes on
+ *   the global output mix (session 0), so the EQ works without any player cooperation and
+ *   without "pause and play again". It is checked at the API level ([GlobalApiCheck]); if the
+ *   device rejects it, or it later loses control or fails, the controller falls back to app
+ *   sessions, and switches back when control returns.
+ * - App sessions (fallback, or [ConnectionMode.AppSessionsOnly]): several sessions announced by
+ *   players can be attached at once, up to [SessionRegistry.MAX_SESSIONS]; each gets its own set
+ *   of effects and control state. While the global mix is used they are only tracked
+ *   ([SessionStatus.Bypassed]). The two never carry effects together, so no audio is processed
+ *   twice.
  * - The EQ is reached only through [EqEngine]: `DynamicsProcessing` when available, otherwise the
  *   legacy `Equalizer`. If `DynamicsProcessing` cannot be created, the controller falls back to
  *   `Equalizer` for all sessions.
@@ -99,8 +109,14 @@ class AudioEffectController(
     /** Effects per attached session, in the same (opening) order as [registry]. */
     private val sessions = LinkedHashMap<Int, SessionEffects>()
 
-    /** Effects on the global output mix; non-null only while active in compatibility mode. */
+    /**
+     * Effects on the global output mix. Kept while working, and also while another app holds
+     * control (to be told when it returns); null when not tried, rejected or failed.
+     */
     private var globalMix: SessionEffects? = null
+
+    /** API-level result for the global mix; null when not tried (stopped or app sessions only). */
+    private var globalCheck: GlobalApiCheck? = null
 
     /** True while the owner (foreground service) runs; no effects exist otherwise. */
     private var active = false
@@ -136,13 +152,8 @@ class AudioEffectController(
             if (active) return@launch
             active = true
             logDebug("Activated")
-            if (settings.compatibilityMode) {
-                globalMix = SessionEffects(GLOBAL_MIX_SESSION, packageName = null, appLabel = null)
-            }
-            effectTargets().forEach { target ->
-                createEffects(target)
-                applyAll(target)
-            }
+            startGlobal()
+            attachTargets()
             publish()
         }
     }
@@ -150,8 +161,8 @@ class AudioEffectController(
     override fun deactivate() {
         scope.launch {
             if (!active) return@launch
-            effectTargets().forEach(::releaseEffects)
-            globalMix = null
+            sessions.values.forEach(::releaseEffects)
+            stopGlobal()
             sessions.clear()
             registry.clear()
             active = false
@@ -179,8 +190,8 @@ class AudioEffectController(
                     val label = packageName?.let { runCatching { appLabel(it) }.getOrNull() }
                     val session = SessionEffects(audioSessionId, packageName, label)
                     sessions[audioSessionId] = session
-                    // In compatibility mode the global mix already processes this app's audio.
-                    if (!settings.compatibilityMode) {
+                    // While the global mix is used it already processes this app's audio.
+                    if (effectTarget() == EffectTarget.AppSessions) {
                         createEffects(session)
                         applyAll(session)
                     }
@@ -251,19 +262,19 @@ class AudioEffectController(
         }
     }
 
-    override fun setCompatibilityMode(enabled: Boolean) {
+    override fun setConnectionMode(mode: ConnectionMode) {
         scope.launch {
-            if (settings.compatibilityMode == enabled) return@launch
-            // Release the current targets before the flag flips, then attach the new ones.
-            effectTargets().forEach(::releaseEffects)
-            globalMix = null
-            settings = settings.copy(compatibilityMode = enabled)
-            if (enabled && active) globalMix = SessionEffects(GLOBAL_MIX_SESSION, packageName = null, appLabel = null)
-            logDebug("Compatibility mode ${if (enabled) "on" else "off"}")
-            effectTargets().forEach { target ->
-                createEffects(target)
-                applyAll(target)
-            }
+            if (settings.connectionMode == mode) return@launch
+            rebuildTargets { settings = settings.copy(connectionMode = mode) }
+            logDebug("Connection mode $mode")
+            publish()
+        }
+    }
+
+    override fun setSimulateGlobalUnsupported(simulate: Boolean) {
+        scope.launch {
+            if (settings.simulateGlobalUnsupported == simulate) return@launch
+            rebuildTargets { settings = settings.copy(simulateGlobalUnsupported = simulate) }
             publish()
         }
     }
@@ -299,9 +310,121 @@ class AudioEffectController(
         }
     }
 
-    /** What currently carries effects: the global mix in compatibility mode, otherwise app sessions. */
-    private fun effectTargets(): List<SessionEffects> =
-        if (settings.compatibilityMode) listOfNotNull(globalMix) else sessions.values.toList()
+    private fun globalSupport(): GlobalSupport? =
+        // The listening test answer is not stored yet, so a working global mix stays unverified.
+        globalCheck?.let { evaluateGlobalSupport(it, heard = null) }
+
+    private fun effectTarget(): EffectTarget = chooseEffectTarget(settings.connectionMode, globalSupport())
+
+    /** What currently carries effects: the global mix, or the app sessions. */
+    private fun effectTargets(): List<SessionEffects> = when (effectTarget()) {
+        EffectTarget.GlobalMix -> listOfNotNull(globalMix)
+        EffectTarget.AppSessions -> sessions.values.toList()
+    }
+
+    /** True while [session] is still one of ours (not released or replaced). */
+    private fun isLive(session: SessionEffects): Boolean =
+        session === globalMix || sessions[session.sessionId] === session
+
+    /**
+     * Puts effects on the global mix when running in automatic mode, and records the API check.
+     * The effect is kept while working or while another app holds control (so we are told when
+     * control returns); otherwise it is released and app sessions take over.
+     */
+    private fun startGlobal() {
+        if (!active || settings.connectionMode != ConnectionMode.Auto || globalMix != null) return
+        if (settings.simulateGlobalUnsupported) {
+            globalCheck = GlobalApiCheck.CreationFailed
+            logDebug("Global mix: simulated as unsupported")
+            return
+        }
+        val global = SessionEffects(GLOBAL_MIX_SESSION, packageName = null, appLabel = null)
+        globalMix = global
+        createEffects(global)
+        val check = checkGlobal(global)
+        globalCheck = check
+        if (check != GlobalApiCheck.Working && check != GlobalApiCheck.NoControl) {
+            releaseEffects(global)
+            globalMix = null
+        }
+        logDebug("Global mix check: $check")
+    }
+
+    private fun stopGlobal() {
+        globalMix?.let(::releaseEffects)
+        globalMix = null
+        globalCheck = null
+    }
+
+    /**
+     * API-level check of a freshly created global mix effect. Some devices accept session 0 but
+     * ignore it, which shows as an effect that will not stay enabled. The enabled state is
+     * restored from the settings by the following applyAll.
+     */
+    private fun checkGlobal(global: SessionEffects): GlobalApiCheck {
+        val eq = global.eq ?: return GlobalApiCheck.CreationFailed
+        if (!global.hasControl) return GlobalApiCheck.NoControl
+        return try {
+            eq.setEnabled(true)
+            if (eq.isEnabled()) GlobalApiCheck.Working else GlobalApiCheck.NotEnabled
+        } catch (e: RuntimeException) {
+            logWarn("Global mix enable check failed", e)
+            GlobalApiCheck.NotEnabled
+        }
+    }
+
+    /** Creates and applies the effects on whatever [effectTarget] says should carry them. */
+    private fun attachTargets() {
+        if (!active) return
+        when (effectTarget()) {
+            EffectTarget.GlobalMix -> globalMix?.let(::applyAll)
+            EffectTarget.AppSessions -> sessions.values.forEach { session ->
+                createEffects(session)
+                applyAll(session)
+            }
+        }
+    }
+
+    /**
+     * Releases every effect, runs [change], then tries the global mix again and attaches the new
+     * targets. Releasing first means audio is never processed by both for a moment.
+     */
+    private fun rebuildTargets(change: () -> Unit) {
+        sessions.values.forEach(::releaseEffects)
+        stopGlobal()
+        change()
+        startGlobal()
+        attachTargets()
+    }
+
+    /**
+     * Moves the effects after the global mix changed state ([globalCheck] already updated):
+     * from the global mix to app sessions or back. Does nothing when the target is unchanged.
+     */
+    private fun onGlobalChanged(before: EffectTarget) {
+        val after = effectTarget()
+        if (after == before) return
+        logDebug("Effect target $before -> $after")
+        when (after) {
+            EffectTarget.AppSessions -> sessions.values.forEach { session ->
+                createEffects(session)
+                applyAll(session)
+            }
+            EffectTarget.GlobalMix -> {
+                sessions.values.forEach(::releaseEffects)
+                globalMix?.let(::applyAll)
+            }
+        }
+    }
+
+    /** An effect call on the global mix failed: drop it and fall back to app sessions. */
+    private fun onGlobalFailed() {
+        val before = effectTarget()
+        globalMix?.let(::releaseEffects)
+        globalMix = null
+        globalCheck = GlobalApiCheck.Failed
+        onGlobalChanged(before)
+    }
 
     private fun forEachSession(what: String, block: (SessionEffects) -> Unit) {
         effectTargets().forEach { session -> runEffectCall(session, what) { block(session) } }
@@ -350,14 +473,9 @@ class AudioEffectController(
         }
     }
 
-    /** Re-creates the effects of every target after an engine or band-count change. */
+    /** Re-creates the effects (and re-checks the global mix) after an engine or band-count change. */
     private fun reconfigure() {
-        effectTargets().forEach(::releaseEffects)
-        selectEngine()
-        effectTargets().forEach { session ->
-            createEffects(session)
-            applyAll(session)
-        }
+        rebuildTargets { selectEngine() }
     }
 
     private fun createEffects(session: SessionEffects) {
@@ -373,10 +491,18 @@ class AudioEffectController(
         eq.setControlStatusListener { controlGranted ->
             scope.launch {
                 // Ignore callbacks from effects that were released or replaced meanwhile.
-                if (effectTargets().none { it === session } || session.eq !== eq) return@launch
+                if (!isLive(session) || session.eq !== eq) return@launch
                 logDebug("Session $id: effect control ${if (controlGranted) "granted" else "lost"}")
                 session.hasControl = controlGranted
-                if (controlGranted) applyAll(session)
+                if (session === globalMix) {
+                    val before = effectTarget()
+                    globalCheck = if (controlGranted) GlobalApiCheck.Working else GlobalApiCheck.NoControl
+                    onGlobalChanged(before)
+                    // Regained without a target change: reapply what other apps may have overwritten.
+                    if (controlGranted && before == EffectTarget.GlobalMix) applyAll(session)
+                } else if (controlGranted) {
+                    applyAll(session)
+                }
                 publish()
             }
         }
@@ -420,12 +546,13 @@ class AudioEffectController(
             }
             logWarn("${current.type} also fails on a fresh session; falling back")
             availableEngines -= current.type
-            // Other targets still hold DynamicsProcessing effects; move all of them over.
-            effectTargets().filter { it !== session }.forEach(::releaseEffects)
+            // Other sessions may still hold DynamicsProcessing effects; move those over.
+            val others = (sessions.values + listOfNotNull(globalMix)).filter { it !== session && it.eq != null }
+            others.forEach(::releaseEffects)
             selectEngine()
             val fallback = engine ?: return null
             val fallbackCaps = capabilities ?: return null
-            effectTargets().filter { it !== session }.forEach { other ->
+            others.forEach { other ->
                 createEffects(other)
                 applyAll(other)
             }
@@ -466,6 +593,7 @@ class AudioEffectController(
             } else {
                 logWarn("$what failed for session ${session.sessionId}", e)
                 session.failed = true
+                if (session === globalMix) onGlobalFailed()
             }
         }
     }
@@ -491,19 +619,19 @@ class AudioEffectController(
 
     private fun publish() {
         val caps = capabilities
-        val compatibility = settings.compatibilityMode
+        val target = if (active) effectTarget() else null
         val connected = sessions.values.map {
-            val status = if (compatibility) SessionStatus.Bypassed else it.status
+            val status = if (target == EffectTarget.GlobalMix) SessionStatus.Bypassed else it.status
             ConnectedSession(it.sessionId, it.packageName, it.appLabel, status)
         }
-        val targets = effectTargets()
-        val attached = targets.isNotEmpty()
-        val globalStatus = if (compatibility && active) globalMix?.status ?: SessionStatus.Error else null
+        val targets = if (active) effectTargets() else emptyList()
+        val attached = targets.any { it.eq != null }
         val status = when {
             !anyEqListed -> EffectStatus.Unsupported
             caps == null -> EffectStatus.Error
             !active -> EffectStatus.Stopped
-            globalStatus != null -> aggregateSessionStatus(listOf(globalStatus)) ?: EffectStatus.Error
+            target == EffectTarget.GlobalMix ->
+                aggregateSessionStatus(listOfNotNull(globalMix?.status)) ?: EffectStatus.Error
             else -> aggregateSessionStatus(connected.map { it.status }) ?: EffectStatus.NotConnected
         }
         _state.value = AudioEffectsState(
@@ -536,8 +664,10 @@ class AudioEffectController(
             limiterSupported = caps?.supportsLimiter == true,
             limiterEnabled = settings.limiterEnabled,
             sessions = connected,
-            compatibilityMode = compatibility,
-            globalStatus = globalStatus,
+            connectionMode = settings.connectionMode,
+            effectTarget = target,
+            globalSupport = if (active) globalSupport() else null,
+            simulateGlobalUnsupported = settings.simulateGlobalUnsupported,
             serviceRunning = active,
         )
     }
@@ -558,7 +688,7 @@ class AudioEffectController(
     private companion object {
         const val TAG = "SonicLibre"
 
-        /** The global output mix. Deprecated by Android and unreliable on some devices; opt-in only. */
+        /** The global output mix. Deprecated by Android and unreliable on some devices; always checked. */
         const val GLOBAL_MIX_SESSION = 0
     }
 }

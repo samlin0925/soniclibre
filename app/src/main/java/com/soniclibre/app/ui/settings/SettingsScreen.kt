@@ -42,9 +42,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.R
+import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
+import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.ui.common.ToggleRow
+import com.soniclibre.app.ui.common.settingsSummaryRes
 import com.soniclibre.app.ui.theme.supportsDynamicColor
 
 @Composable
@@ -56,7 +59,7 @@ fun SettingsScreen(
     val effects by viewModel.effectsState.collectAsStateWithLifecycle()
     var showThemeDialog by rememberSaveable { mutableStateOf(false) }
     var showEngineDialog by rememberSaveable { mutableStateOf(false) }
-    var showCompatDialog by rememberSaveable { mutableStateOf(false) }
+    var showConnectionDialog by rememberSaveable { mutableStateOf(false) }
     var startFailed by rememberSaveable { mutableStateOf(false) }
     var overlayUnavailable by rememberSaveable { mutableStateOf(false) }
     val overlayGranted by viewModel.overlayPermissionGranted.collectAsStateWithLifecycle()
@@ -127,15 +130,10 @@ fun SettingsScreen(
                 onClick = { openNotificationSettings(context) },
             )
         }
-        ToggleRow(
-            title = stringResource(R.string.settings_compat_mode),
-            supportingText = stringResource(R.string.settings_compat_mode_summary),
-            checked = effects.compatibilityMode,
-            // Turning it on needs an explanation first; turning it off is immediate.
-            onCheckedChange = { enable ->
-                if (enable) showCompatDialog = true else viewModel.setCompatibilityMode(false)
-            },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        SettingsItem(
+            title = stringResource(R.string.settings_connection),
+            summary = connectionSummary(effects.connectionMode, effects.globalSupport),
+            onClick = { showConnectionDialog = true },
         )
 
         SectionHeader(R.string.settings_section_language)
@@ -174,25 +172,24 @@ fun SettingsScreen(
                 summary = engineSummary(effects.preferredEngine, effects.engine),
                 onClick = { showEngineDialog = true },
             )
+            ToggleRow(
+                title = stringResource(R.string.dev_simulate_global_unsupported),
+                supportingText = stringResource(R.string.dev_simulate_global_unsupported_summary),
+                checked = effects.simulateGlobalUnsupported,
+                onCheckedChange = viewModel::setSimulateGlobalUnsupported,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
         }
     }
 
-    if (showCompatDialog) {
-        AlertDialog(
-            onDismissRequest = { showCompatDialog = false },
-            title = { Text(stringResource(R.string.compat_dialog_title)) },
-            text = { Text(stringResource(R.string.compat_dialog_body)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        viewModel.setCompatibilityMode(true)
-                        showCompatDialog = false
-                    },
-                ) { Text(stringResource(R.string.compat_dialog_confirm)) }
+    if (showConnectionDialog) {
+        ConnectionDialog(
+            current = effects.connectionMode,
+            onSelect = {
+                viewModel.setConnectionMode(it)
+                showConnectionDialog = false
             },
-            dismissButton = {
-                TextButton(onClick = { showCompatDialog = false }) { Text(stringResource(R.string.action_cancel)) }
-            },
+            onDismiss = { showConnectionDialog = false },
         )
     }
 
@@ -236,6 +233,62 @@ private fun openNotificationSettings(context: Context) {
     } catch (_: ActivityNotFoundException) {
         // Some head units and custom ROMs have no such screen; the summary already explains the situation.
     }
+}
+
+@get:StringRes
+private val ConnectionMode.labelRes: Int
+    get() = when (this) {
+        ConnectionMode.Auto -> R.string.connection_auto
+        ConnectionMode.AppSessionsOnly -> R.string.connection_app_sessions
+    }
+
+@get:StringRes
+private val ConnectionMode.summaryRes: Int
+    get() = when (this) {
+        ConnectionMode.Auto -> R.string.connection_auto_summary
+        ConnectionMode.AppSessionsOnly -> R.string.connection_app_sessions_summary
+    }
+
+/** The chosen mode, plus what was found out about the global mix on this device (when tried). */
+@Composable
+private fun connectionSummary(mode: ConnectionMode, support: GlobalSupport?): String {
+    val label = stringResource(mode.labelRes)
+    return if (support == null) label else label + "\n" + stringResource(support.settingsSummaryRes)
+}
+
+@Composable
+private fun ConnectionDialog(current: ConnectionMode, onSelect: (ConnectionMode) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_connection)) },
+        text = {
+            Column(modifier = Modifier.selectableGroup()) {
+                ConnectionMode.entries.forEach { mode ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(selected = mode == current, role = Role.RadioButton, onClick = { onSelect(mode) })
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = mode == current, onClick = null)
+                        Column(modifier = Modifier.padding(start = 16.dp)) {
+                            Text(stringResource(mode.labelRes), style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                stringResource(mode.summaryRes),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
+    )
 }
 
 @StringRes

@@ -167,7 +167,7 @@ internal class FloatingPanel(
             y = dragY + view.height / 2,
             radius = target.size,
         )
-        if (nowCaptured && target != null) {
+        if (nowCaptured) {
             // Magnet: centre the button on the target while the finger stays in range.
             buttonX = target.centerX - view.width / 2
             buttonY = target.centerY - view.height / 2

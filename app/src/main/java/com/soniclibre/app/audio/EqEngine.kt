@@ -42,6 +42,8 @@ internal interface EqEffect {
 
     fun setEnabled(enabled: Boolean)
 
+    fun isEnabled(): Boolean
+
     fun setBandLevel(index: Int, levelMillibel: Int)
 
     /** No-op on engines without a preamp. */
@@ -65,6 +67,8 @@ internal abstract class AudioEffectEqEffect(private val effect: AudioEffect) : E
     override fun setEnabled(enabled: Boolean) {
         effect.enabled = enabled
     }
+
+    override fun isEnabled(): Boolean = effect.enabled
 
     override fun release() {
         runCatching { effect.setControlStatusListener(null) }
