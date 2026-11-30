@@ -6,8 +6,11 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -38,6 +41,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.Preset
+import com.soniclibre.app.ui.adaptive.LocalWindowSize
+import com.soniclibre.app.ui.adaptive.SizeClass
 import com.soniclibre.app.ui.common.PresetNameDialog
 import com.soniclibre.app.ui.common.presetName
 import kotlinx.coroutines.launch
@@ -71,13 +76,21 @@ fun PresetsScreen(
             }
         },
     ) { padding ->
-        LazyColumn(
+        // Expanded width: presets in a grid; headers and the empty hint span the full row.
+        val columns = if (LocalWindowSize.current.width == SizeClass.Expanded) {
+            GridCells.Adaptive(minSize = 280.dp)
+        } else {
+            GridCells.Fixed(1)
+        }
+        val fullRow: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+        LazyVerticalGrid(
+            columns = columns,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
             contentPadding = PaddingValues(bottom = 88.dp),
         ) {
-            item { SectionHeader(stringResource(R.string.presets_built_in)) }
+            item(span = fullRow) { SectionHeader(stringResource(R.string.presets_built_in)) }
             items(state.builtIn, key = { it.id }) { preset ->
                 PresetRow(
                     name = presetName(preset),
@@ -85,9 +98,9 @@ fun PresetsScreen(
                     onClick = { viewModel.select(preset.id) },
                 )
             }
-            item { SectionHeader(stringResource(R.string.presets_custom)) }
+            item(span = fullRow) { SectionHeader(stringResource(R.string.presets_custom)) }
             if (state.custom.isEmpty()) {
-                item {
+                item(span = fullRow) {
                     Text(
                         stringResource(R.string.presets_custom_empty),
                         style = MaterialTheme.typography.bodyMedium,

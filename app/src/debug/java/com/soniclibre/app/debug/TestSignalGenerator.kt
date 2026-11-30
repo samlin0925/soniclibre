@@ -4,12 +4,12 @@ import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** Debug-only test signals used to hear equalizer changes before the real player exists. */
-sealed interface TestSignal {
+/** Debug-only waveforms used to hear equalizer changes. */
+sealed interface Waveform {
     /** Pink noise has equal energy per octave, so every EQ band is clearly audible. */
-    data object PinkNoise : TestSignal
+    data object PinkNoise : Waveform
 
-    data class Tone(val frequencyHz: Double) : TestSignal
+    data class Tone(val frequencyHz: Double) : Waveform
 }
 
 /**
@@ -23,9 +23,9 @@ class TestSignalGenerator(private val sampleRate: Int, private val random: Rando
     private var b2 = 0.0
     private var phase = 0.0
 
-    fun fill(buffer: ShortArray, signal: TestSignal) {
+    fun fill(buffer: ShortArray, signal: Waveform) {
         when (signal) {
-            TestSignal.PinkNoise -> for (i in buffer.indices) {
+            Waveform.PinkNoise -> for (i in buffer.indices) {
                 val white = random.nextDouble(-1.0, 1.0)
                 b0 = 0.99765 * b0 + white * 0.0990460
                 b1 = 0.96300 * b1 + white * 0.2965164
@@ -33,7 +33,7 @@ class TestSignalGenerator(private val sampleRate: Int, private val random: Rando
                 val pink = b0 + b1 + b2 + white * 0.1848
                 buffer[i] = toPcm(pink * PINK_GAIN)
             }
-            is TestSignal.Tone -> {
+            is Waveform.Tone -> {
                 val step = 2 * PI * signal.frequencyHz / sampleRate
                 for (i in buffer.indices) {
                     buffer[i] = toPcm(sin(phase) * TONE_GAIN)

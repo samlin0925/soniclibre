@@ -12,6 +12,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalSlider
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.width
+import com.soniclibre.app.ui.adaptive.MIN_BAND_WIDTH_DP
+import com.soniclibre.app.ui.adaptive.bandsNeedScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -74,7 +80,11 @@ fun EqualizerCurve(
     }
 }
 
-/** One vertical slider per device band, with gain above and center frequency below. */
+/**
+ * One vertical slider per device band, with gain above and center frequency below. Bands share
+ * the width; when they would be narrower than [MIN_BAND_WIDTH_DP] (split screen, many bands) the
+ * row scrolls horizontally instead.
+ */
 @Composable
 fun BandSliders(
     bands: List<EqualizerBand>,
@@ -87,42 +97,46 @@ fun BandSliders(
     modifier: Modifier = Modifier,
     sliderHeight: Dp = 200.dp,
 ) {
-    Row(modifier = modifier.fillMaxWidth()) {
-        bands.forEachIndexed { index, band ->
-            val level = levels.getOrElse(index) { band.levelMillibel }
-            val frequency = frequencyLabel(band.centerFrequencyHz)
-            val gain = gainLabel(level)
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(
-                    gain,
-                    style = MaterialTheme.typography.labelSmall,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                )
-                Box(modifier = Modifier.height(sliderHeight), contentAlignment = Alignment.Center) {
-                    BandSlider(
-                        value = level.toFloat(),
-                        onValueChange = { onLevelChange(index, snapLevel(it)) },
-                        onValueChangeFinished = { onLevelChangeFinished(index) },
-                        valueRange = minLevel.toFloat()..maxLevel.toFloat(),
-                        enabled = enabled,
-                        // Merge so TalkBack announces band and gain on the slider itself.
-                        modifier = Modifier.fillMaxHeight().semantics(mergeDescendants = true) {
-                            contentDescription = frequency
-                            stateDescription = gain
-                        },
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val scroll = bandsNeedScroll(bands.size, maxWidth.value)
+        val rowModifier = if (scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth()
+        Row(modifier = rowModifier) {
+            bands.forEachIndexed { index, band ->
+                val level = levels.getOrElse(index) { band.levelMillibel }
+                val frequency = frequencyLabel(band.centerFrequencyHz)
+                val gain = gainLabel(level)
+                Column(
+                    modifier = if (scroll) Modifier.width(MIN_BAND_WIDTH_DP.dp) else Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        gain,
+                        style = MaterialTheme.typography.labelSmall,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                    )
+                    Box(modifier = Modifier.height(sliderHeight), contentAlignment = Alignment.Center) {
+                        BandSlider(
+                            value = level.toFloat(),
+                            onValueChange = { onLevelChange(index, snapLevel(it)) },
+                            onValueChangeFinished = { onLevelChangeFinished(index) },
+                            valueRange = minLevel.toFloat()..maxLevel.toFloat(),
+                            enabled = enabled,
+                            // Merge so TalkBack announces band and gain on the slider itself.
+                            modifier = Modifier.fillMaxHeight().semantics(mergeDescendants = true) {
+                                contentDescription = frequency
+                                stateDescription = gain
+                            },
+                        )
+                    }
+                    Text(
+                        frequency,
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
                     )
                 }
-                Text(
-                    frequency,
-                    style = MaterialTheme.typography.labelMedium,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                )
             }
         }
     }

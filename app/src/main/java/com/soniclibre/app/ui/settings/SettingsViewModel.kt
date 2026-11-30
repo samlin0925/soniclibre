@@ -11,6 +11,7 @@ import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.ServicePreferencesStore
 import com.soniclibre.app.domain.repository.SettingsRepository
+import com.soniclibre.app.domain.repository.TestSignalPlayer
 import com.soniclibre.app.overlay.OverlayPermission
 import com.soniclibre.app.service.EqualizerServiceLauncher
 import com.soniclibre.app.service.PowerSettings
@@ -26,6 +27,8 @@ class SettingsViewModel(
     private val overlayPermission: OverlayPermission,
     servicePreferencesStore: ServicePreferencesStore,
     private val powerSettings: PowerSettings,
+    /** Debug builds only. */
+    val testSignalPlayer: TestSignalPlayer?,
 ) : ViewModel() {
     val uiState: StateFlow<AppSettings> = settings.settings
 
@@ -88,6 +91,7 @@ class SettingsViewModel(
                 it.overlayPermission,
                 it.servicePreferences,
                 it.powerSettings,
+                it.testSignalPlayer,
             )
         }
     }

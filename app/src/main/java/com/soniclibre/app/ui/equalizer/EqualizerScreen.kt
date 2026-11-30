@@ -1,6 +1,11 @@
 package com.soniclibre.app.ui.equalizer
 
 import androidx.compose.foundation.clickable
+import com.soniclibre.app.ui.adaptive.bandSliderHeightDp
+import com.soniclibre.app.ui.adaptive.MAX_SLIDER_DP
+import com.soniclibre.app.ui.adaptive.LocalWindowSize
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -79,100 +84,52 @@ fun EqualizerScreen(
     var showListeningTest by rememberSaveable { mutableStateOf(false) }
     val effects = state.effects
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
-
-        ScopeBanners(effects, onStart = viewModel::startService, onCheck = { showListeningTest = true })
-
-        ConnectionSummary(effects)
-
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                ToggleRow(
-                    title = stringResource(R.string.eq_enable),
-                    checked = effects.equalizerEnabled,
-                    onCheckedChange = viewModel::setEqualizerEnabled,
-                    enabled = state.canAdjust,
-                )
-                PresetSelector(
-                    presets = state.presets,
-                    selected = state.selectedPreset,
-                    isModified = effects.isModified,
-                    onSelect = viewModel::selectPreset,
-                    onSaveAs = { showSaveDialog = true },
-                    enabled = state.canAdjust,
-                )
-            }
+    val windowSize = LocalWindowSize.current
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        // Short windows (landscape phones, head units): size the sliders to the visible height.
+        val sliderHeight = if (windowSize.isShort) {
+            bandSliderHeightDp(maxHeight.value, reservedDp = SHORT_WINDOW_RESERVED_DP).dp
+        } else {
+            MAX_SLIDER_DP.dp
         }
+        val bands: @Composable () -> Unit = {
+            BandsCard(state, viewModel, showCurve = !windowSize.isShort, sliderHeight = sliderHeight)
+        }
+        val controls: @Composable () -> Unit = {
+            ControlsCard(state, viewModel, onSaveAs = { showSaveDialog = true })
+        }
+        val effectsCards: @Composable () -> Unit = { EffectCards(state, viewModel) }
 
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (effects.bands.isEmpty()) {
-                    Text(
-                        stringResource(R.string.eq_no_bands),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                } else {
-                    val bandsEnabled = state.canAdjust && effects.equalizerEnabled
-                    EqualizerCurve(
-                        levels = state.displayedLevels,
-                        minLevel = effects.minLevelMillibel,
-                        maxLevel = effects.maxLevelMillibel,
-                        enabled = bandsEnabled,
-                    )
-                    BandSliders(
-                        bands = effects.bands,
-                        levels = state.displayedLevels,
-                        minLevel = effects.minLevelMillibel,
-                        maxLevel = effects.maxLevelMillibel,
-                        enabled = bandsEnabled,
-                        onLevelChange = viewModel::onBandLevelChange,
-                        onLevelChangeFinished = viewModel::onBandLevelChangeFinished,
-                    )
-                    TextButton(
-                        onClick = viewModel::resetBands,
-                        enabled = bandsEnabled,
-                        modifier = Modifier.align(Alignment.End),
-                    ) { Text(stringResource(R.string.eq_reset)) }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
+
+            ScopeBanners(effects, onStart = viewModel::startService, onCheck = { showListeningTest = true })
+
+            ConnectionSummary(effects)
+
+            if (windowSize.useTwoPanes) {
+                // Bands on one side, everything else on the other: no switching between pages.
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Column(modifier = Modifier.weight(1.2f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        bands()
+                    }
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        controls()
+                        effectsCards()
+                    }
                 }
+            } else {
+                controls()
+                bands()
+                effectsCards()
             }
         }
-
-        if (effects.engine != null && effects.bands.isNotEmpty()) {
-            AdvancedCard(
-                effects = effects,
-                controllable = state.canAdjust && effects.equalizerEnabled,
-                onBandCountChange = viewModel::setBandCount,
-                onPreampChange = viewModel::setPreamp,
-                onLimiterChange = viewModel::setLimiterEnabled,
-            )
-        }
-
-        StrengthEffectCard(
-            title = stringResource(R.string.effect_bass_boost),
-            unsupportedText = stringResource(R.string.effect_bass_boost_unsupported),
-            hint = null,
-            effect = effects.bassBoost,
-            controllable = state.canAdjust,
-            onEnabledChange = viewModel::setBassBoostEnabled,
-            onStrengthChange = viewModel::setBassBoostStrength,
-        )
-        StrengthEffectCard(
-            title = stringResource(R.string.effect_virtualizer),
-            unsupportedText = stringResource(R.string.effect_virtualizer_unsupported),
-            hint = stringResource(R.string.effect_virtualizer_hint),
-            effect = effects.virtualizer,
-            controllable = state.canAdjust,
-            onEnabledChange = viewModel::setVirtualizerEnabled,
-            onStrengthChange = viewModel::setVirtualizerStrength,
-        )
     }
 
     if (showListeningTest) {
@@ -192,6 +149,108 @@ fun EqualizerScreen(
         )
     }
 }
+
+/** EQ switch and preset choice: the main controls. */
+@Composable
+private fun ControlsCard(state: EqualizerUiState, viewModel: EqualizerViewModel, onSaveAs: () -> Unit) {
+    val effects = state.effects
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            ToggleRow(
+                title = stringResource(R.string.eq_enable),
+                checked = effects.equalizerEnabled,
+                onCheckedChange = viewModel::setEqualizerEnabled,
+                enabled = state.canAdjust,
+            )
+            PresetSelector(
+                presets = state.presets,
+                selected = state.selectedPreset,
+                isModified = effects.isModified,
+                onSelect = viewModel::selectPreset,
+                onSaveAs = onSaveAs,
+                enabled = state.canAdjust,
+            )
+        }
+    }
+}
+
+/** Curve and band sliders. The curve is hidden on short windows to leave room for the sliders. */
+@Composable
+private fun BandsCard(state: EqualizerUiState, viewModel: EqualizerViewModel, showCurve: Boolean, sliderHeight: Dp) {
+    val effects = state.effects
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (effects.bands.isEmpty()) {
+                Text(
+                    stringResource(R.string.eq_no_bands),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                val bandsEnabled = state.canAdjust && effects.equalizerEnabled
+                if (showCurve) {
+                    EqualizerCurve(
+                        levels = state.displayedLevels,
+                        minLevel = effects.minLevelMillibel,
+                        maxLevel = effects.maxLevelMillibel,
+                        enabled = bandsEnabled,
+                    )
+                }
+                BandSliders(
+                    bands = effects.bands,
+                    levels = state.displayedLevels,
+                    minLevel = effects.minLevelMillibel,
+                    maxLevel = effects.maxLevelMillibel,
+                    enabled = bandsEnabled,
+                    onLevelChange = viewModel::onBandLevelChange,
+                    onLevelChangeFinished = viewModel::onBandLevelChangeFinished,
+                    sliderHeight = sliderHeight,
+                )
+                TextButton(
+                    onClick = viewModel::resetBands,
+                    enabled = bandsEnabled,
+                    modifier = Modifier.align(Alignment.End),
+                ) { Text(stringResource(R.string.eq_reset)) }
+            }
+        }
+    }
+}
+
+/** Advanced values, Bass Boost and Virtualizer. */
+@Composable
+private fun EffectCards(state: EqualizerUiState, viewModel: EqualizerViewModel) {
+    val effects = state.effects
+    if (effects.engine != null && effects.bands.isNotEmpty()) {
+        AdvancedCard(
+            effects = effects,
+            controllable = state.canAdjust && effects.equalizerEnabled,
+            onBandCountChange = viewModel::setBandCount,
+            onPreampChange = viewModel::setPreamp,
+            onLimiterChange = viewModel::setLimiterEnabled,
+        )
+    }
+    StrengthEffectCard(
+        title = stringResource(R.string.effect_bass_boost),
+        unsupportedText = stringResource(R.string.effect_bass_boost_unsupported),
+        hint = null,
+        effect = effects.bassBoost,
+        controllable = state.canAdjust,
+        onEnabledChange = viewModel::setBassBoostEnabled,
+        onStrengthChange = viewModel::setBassBoostStrength,
+    )
+    StrengthEffectCard(
+        title = stringResource(R.string.effect_virtualizer),
+        unsupportedText = stringResource(R.string.effect_virtualizer_unsupported),
+        hint = stringResource(R.string.effect_virtualizer_hint),
+        effect = effects.virtualizer,
+        controllable = state.canAdjust,
+        onEnabledChange = viewModel::setVirtualizerEnabled,
+        onStrengthChange = viewModel::setVirtualizerStrength,
+    )
+}
+
+/** Title, banner, card padding, labels and the reset button above and below the sliders. */
+private const val SHORT_WINDOW_RESERVED_DP = 190f
 
 /** Where the EQ applies and what is wrong, if anything (see [scopeNotices]); never overstated. */
 @Composable

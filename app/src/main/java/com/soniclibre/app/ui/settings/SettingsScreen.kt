@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -46,6 +47,7 @@ import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.ThemeMode
+import com.soniclibre.app.domain.repository.TestSignal
 import com.soniclibre.app.ui.common.ToggleRow
 import com.soniclibre.app.ui.common.settingsSummaryRes
 import com.soniclibre.app.ui.listening.ListeningTestDialog
@@ -68,6 +70,7 @@ fun SettingsScreen(
     val overlayGranted by viewModel.overlayPermissionGranted.collectAsStateWithLifecycle()
     val servicePreferences by viewModel.servicePreferences.collectAsStateWithLifecycle()
     var showBackgroundGuide by rememberSaveable { mutableStateOf(false) }
+    var showTestSignalDialog by rememberSaveable { mutableStateOf(false) }
     var ignoringBatteryOptimizations by remember { mutableStateOf(true) }
     val context = LocalContext.current
     // Re-checked whenever the screen resumes, e.g. after returning from system settings.
@@ -79,144 +82,170 @@ fun SettingsScreen(
         onPauseOrDispose { }
     }
 
+    // Wide windows: keep lines readable by limiting the width and centering the content.
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        SectionHeader(R.string.settings_section_appearance, showDivider = false)
-        SettingsItem(
-            title = stringResource(R.string.settings_theme),
-            summary = stringResource(settings.themeMode.labelRes),
-            onClick = { showThemeDialog = true },
-        )
-        if (supportsDynamicColor) {
-            ToggleRow(
-                title = stringResource(R.string.settings_dynamic_color),
-                supportingText = stringResource(R.string.settings_dynamic_color_summary),
-                checked = settings.dynamicColor,
-                onCheckedChange = viewModel::setDynamicColor,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        Column(modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth()) {
+            SectionHeader(R.string.settings_section_appearance, showDivider = false)
+            SettingsItem(
+                title = stringResource(R.string.settings_theme),
+                summary = stringResource(settings.themeMode.labelRes),
+                onClick = { showThemeDialog = true },
             )
-        }
+            if (supportsDynamicColor) {
+                ToggleRow(
+                    title = stringResource(R.string.settings_dynamic_color),
+                    supportingText = stringResource(R.string.settings_dynamic_color_summary),
+                    checked = settings.dynamicColor,
+                    onCheckedChange = viewModel::setDynamicColor,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
 
-        SectionHeader(R.string.settings_section_audio)
-        ToggleRow(
-            title = stringResource(R.string.settings_background_service),
-            supportingText = if (startFailed) {
-                stringResource(R.string.settings_service_start_failed)
-            } else {
-                stringResource(R.string.settings_background_service_summary)
-            },
-            checked = effects.serviceRunning,
-            onCheckedChange = { startFailed = !viewModel.setServiceRunning(it) },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-        )
-        ToggleRow(
-            title = stringResource(R.string.settings_start_on_boot),
-            supportingText = stringResource(R.string.settings_start_on_boot_summary),
-            checked = servicePreferences.startOnBoot,
-            onCheckedChange = viewModel::setStartOnBoot,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-        )
-        SettingsItem(
-            title = stringResource(R.string.settings_background_guide),
-            summary = stringResource(
-                if (ignoringBatteryOptimizations) {
-                    R.string.settings_background_guide_ok
+            SectionHeader(R.string.settings_section_audio)
+            ToggleRow(
+                title = stringResource(R.string.settings_background_service),
+                supportingText = if (startFailed) {
+                    stringResource(R.string.settings_service_start_failed)
                 } else {
-                    R.string.settings_background_guide_optimized
+                    stringResource(R.string.settings_background_service_summary)
                 },
-            ),
-            onClick = { showBackgroundGuide = true },
-        )
-        ToggleRow(
-            title = stringResource(R.string.settings_floating_panel),
-            supportingText = stringResource(
-                when {
-                    overlayUnavailable -> R.string.settings_floating_panel_unavailable
-                    settings.floatingPanelEnabled && !overlayGranted -> R.string.settings_floating_panel_needs_permission
-                    settings.floatingPanelEnabled && !effects.serviceRunning -> R.string.settings_floating_panel_needs_service
-                    else -> R.string.settings_floating_panel_summary
-                },
-            ),
-            // On only when it can actually be shown; otherwise the summary says what is missing.
-            checked = settings.floatingPanelEnabled && overlayGranted,
-            onCheckedChange = { enable ->
-                val wantOn = enable || (settings.floatingPanelEnabled && !overlayGranted)
-                overlayUnavailable = !viewModel.setFloatingPanelEnabled(wantOn)
-            },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-        )
-        if (!notificationsEnabled) {
-            SettingsItem(
-                title = stringResource(R.string.settings_notifications_open),
-                summary = stringResource(R.string.settings_notifications_off),
-                onClick = { openNotificationSettings(context) },
-            )
-        }
-        SettingsItem(
-            title = stringResource(R.string.settings_connection),
-            summary = connectionSummary(effects.connectionMode, effects.globalSupport),
-            onClick = { showConnectionDialog = true },
-        )
-        SettingsItem(
-            title = stringResource(R.string.connection_info_title),
-            summary = stringResource(R.string.connection_info_summary),
-            onClick = onOpenConnectionInfo,
-        )
-        if (effects.connectionMode == ConnectionMode.Auto) {
-            SettingsItem(
-                title = stringResource(R.string.settings_listening_test),
-                summary = stringResource(R.string.settings_listening_test_summary),
-                onClick = { showListeningTest = true },
-            )
-        }
-
-        SectionHeader(R.string.settings_section_language)
-        SettingsItem(
-            title = stringResource(R.string.settings_language),
-            summary = stringResource(R.string.settings_not_available_yet),
-            enabled = false,
-        )
-
-        SectionHeader(R.string.settings_section_backup)
-        SettingsItem(
-            title = stringResource(R.string.settings_export_presets),
-            summary = stringResource(R.string.settings_not_available_yet),
-            enabled = false,
-        )
-        SettingsItem(
-            title = stringResource(R.string.settings_import_presets),
-            summary = stringResource(R.string.settings_not_available_yet),
-            enabled = false,
-        )
-
-        SectionHeader(R.string.settings_section_about)
-        SettingsItem(title = stringResource(R.string.settings_version), summary = BuildConfig.VERSION_NAME)
-        SettingsItem(title = stringResource(R.string.settings_license), summary = stringResource(R.string.settings_license_summary))
-        SettingsItem(title = stringResource(R.string.settings_privacy), summary = stringResource(R.string.settings_privacy_summary))
-        SettingsItem(
-            title = stringResource(R.string.settings_third_party),
-            summary = stringResource(R.string.settings_not_available_yet),
-            enabled = false,
-        )
-
-        if (BuildConfig.DEBUG) {
-            SectionHeader(R.string.dev_section)
-            SettingsItem(
-                title = stringResource(R.string.dev_engine),
-                summary = engineSummary(effects.preferredEngine, effects.engine),
-                onClick = { showEngineDialog = true },
-            )
-            ToggleRow(
-                title = stringResource(R.string.dev_simulate_global_unsupported),
-                supportingText = stringResource(R.string.dev_simulate_global_unsupported_summary),
-                checked = effects.simulateGlobalUnsupported,
-                onCheckedChange = viewModel::setSimulateGlobalUnsupported,
+                checked = effects.serviceRunning,
+                onCheckedChange = { startFailed = !viewModel.setServiceRunning(it) },
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
+            ToggleRow(
+                title = stringResource(R.string.settings_start_on_boot),
+                supportingText = stringResource(R.string.settings_start_on_boot_summary),
+                checked = servicePreferences.startOnBoot,
+                onCheckedChange = viewModel::setStartOnBoot,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            SettingsItem(
+                title = stringResource(R.string.settings_background_guide),
+                summary = stringResource(
+                    if (ignoringBatteryOptimizations) {
+                        R.string.settings_background_guide_ok
+                    } else {
+                        R.string.settings_background_guide_optimized
+                    },
+                ),
+                onClick = { showBackgroundGuide = true },
+            )
+            ToggleRow(
+                title = stringResource(R.string.settings_floating_panel),
+                supportingText = stringResource(
+                    when {
+                        overlayUnavailable -> R.string.settings_floating_panel_unavailable
+                        settings.floatingPanelEnabled && !overlayGranted -> R.string.settings_floating_panel_needs_permission
+                        settings.floatingPanelEnabled && !effects.serviceRunning -> R.string.settings_floating_panel_needs_service
+                        else -> R.string.settings_floating_panel_summary
+                    },
+                ),
+                // On only when it can actually be shown; otherwise the summary says what is missing.
+                checked = settings.floatingPanelEnabled && overlayGranted,
+                onCheckedChange = { enable ->
+                    val wantOn = enable || (settings.floatingPanelEnabled && !overlayGranted)
+                    overlayUnavailable = !viewModel.setFloatingPanelEnabled(wantOn)
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            if (!notificationsEnabled) {
+                SettingsItem(
+                    title = stringResource(R.string.settings_notifications_open),
+                    summary = stringResource(R.string.settings_notifications_off),
+                    onClick = { openNotificationSettings(context) },
+                )
+            }
+            SettingsItem(
+                title = stringResource(R.string.settings_connection),
+                summary = connectionSummary(effects.connectionMode, effects.globalSupport),
+                onClick = { showConnectionDialog = true },
+            )
+            SettingsItem(
+                title = stringResource(R.string.connection_info_title),
+                summary = stringResource(R.string.connection_info_summary),
+                onClick = onOpenConnectionInfo,
+            )
+            if (effects.connectionMode == ConnectionMode.Auto) {
+                SettingsItem(
+                    title = stringResource(R.string.settings_listening_test),
+                    summary = stringResource(R.string.settings_listening_test_summary),
+                    onClick = { showListeningTest = true },
+                )
+            }
+
+            SectionHeader(R.string.settings_section_language)
+            SettingsItem(
+                title = stringResource(R.string.settings_language),
+                summary = stringResource(R.string.settings_not_available_yet),
+                enabled = false,
+            )
+
+            SectionHeader(R.string.settings_section_backup)
+            SettingsItem(
+                title = stringResource(R.string.settings_export_presets),
+                summary = stringResource(R.string.settings_not_available_yet),
+                enabled = false,
+            )
+            SettingsItem(
+                title = stringResource(R.string.settings_import_presets),
+                summary = stringResource(R.string.settings_not_available_yet),
+                enabled = false,
+            )
+
+            SectionHeader(R.string.settings_section_about)
+            SettingsItem(title = stringResource(R.string.settings_version), summary = BuildConfig.VERSION_NAME)
+            SettingsItem(title = stringResource(R.string.settings_license), summary = stringResource(R.string.settings_license_summary))
+            SettingsItem(title = stringResource(R.string.settings_privacy), summary = stringResource(R.string.settings_privacy_summary))
+            SettingsItem(
+                title = stringResource(R.string.settings_third_party),
+                summary = stringResource(R.string.settings_not_available_yet),
+                enabled = false,
+            )
+
+            if (BuildConfig.DEBUG) {
+                SectionHeader(R.string.dev_section)
+                SettingsItem(
+                    title = stringResource(R.string.dev_engine),
+                    summary = engineSummary(effects.preferredEngine, effects.engine),
+                    onClick = { showEngineDialog = true },
+                )
+                viewModel.testSignalPlayer?.let { player ->
+                    val playing by player.playing.collectAsStateWithLifecycle()
+                    SettingsItem(
+                        title = stringResource(R.string.dev_test_signal),
+                        summary = stringResource(testSignalLabelRes(playing)) + "\n" +
+                            stringResource(R.string.dev_test_signal_summary),
+                        onClick = { showTestSignalDialog = true },
+                    )
+                }
+                ToggleRow(
+                    title = stringResource(R.string.dev_simulate_global_unsupported),
+                    supportingText = stringResource(R.string.dev_simulate_global_unsupported_summary),
+                    checked = effects.simulateGlobalUnsupported,
+                    onCheckedChange = viewModel::setSimulateGlobalUnsupported,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
         }
+    }
+
+    val testSignalPlayer = viewModel.testSignalPlayer
+    if (showTestSignalDialog && testSignalPlayer != null) {
+        val playing by testSignalPlayer.playing.collectAsStateWithLifecycle()
+        TestSignalDialog(
+            current = playing,
+            onSelect = {
+                if (it == null) testSignalPlayer.stop() else testSignalPlayer.play(it)
+                showTestSignalDialog = false
+            },
+            onDismiss = { showTestSignalDialog = false },
+        )
     }
 
     if (showBackgroundGuide) {
@@ -356,6 +385,43 @@ private fun engineSummary(preferred: EqEngineType?, active: EqEngineType?): Stri
         stringResource(engineLabelRes(preferred)),
         if (active == null) stringResource(R.string.dev_engine_none) else stringResource(engineLabelRes(active)),
     )
+
+@StringRes
+private fun testSignalLabelRes(signal: TestSignal?): Int = when (signal) {
+    null -> R.string.dev_test_signal_off
+    TestSignal.PinkNoise -> R.string.dev_test_signal_pink
+    TestSignal.Tone60Hz -> R.string.dev_test_signal_60
+    TestSignal.Tone1kHz -> R.string.dev_test_signal_1k
+    TestSignal.Tone10kHz -> R.string.dev_test_signal_10k
+}
+
+/** Debug-only: play a generated signal to hear the equalizer without a streaming app. */
+@Composable
+private fun TestSignalDialog(current: TestSignal?, onSelect: (TestSignal?) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.dev_test_signal)) },
+        text = {
+            Column(modifier = Modifier.selectableGroup()) {
+                (listOf<TestSignal?>(null) + TestSignal.entries).forEach { option ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(selected = option == current, role = Role.RadioButton, onClick = { onSelect(option) }),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = option == current, onClick = null)
+                        Text(stringResource(testSignalLabelRes(option)), modifier = Modifier.padding(start = 16.dp))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
+    )
+}
 
 /** Debug-only: force an EQ engine so both can be verified on one device. */
 @Composable

@@ -12,9 +12,6 @@ data object EqualizerRoute
 data object PresetsRoute
 
 @Serializable
-data object PlayerRoute
-
-@Serializable
 data object SettingsRoute
 
 /** Connected apps and compatibility notes; a child of Settings. */
@@ -29,6 +26,5 @@ enum class TopLevelDestination(
 ) {
     Equalizer(EqualizerRoute, R.string.nav_equalizer, R.drawable.ic_nav_equalizer),
     Presets(PresetsRoute, R.string.nav_presets, R.drawable.ic_nav_presets),
-    Player(PlayerRoute, R.string.nav_player, R.drawable.ic_nav_player),
     Settings(SettingsRoute, R.string.nav_settings, R.drawable.ic_nav_settings),
 }

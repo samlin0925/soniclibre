@@ -5,7 +5,6 @@
     <!-- Navigation -->
     <string name="nav_equalizer">Equalizer</string>
     <string name="nav_presets">Presets</string>
-    <string name="nav_player">Player</string>
     <string name="nav_settings">Settings</string>
 
     <!-- Units -->
@@ -104,17 +103,6 @@
     <string name="preset_acoustic">Acoustic</string>
     <string name="preset_podcast">Podcast</string>
 
-    <!-- Player -->
-    <string name="player_test_signal">Debug test signals for checking the equalizer. Start with a low volume.</string>
-    <string name="player_test_signal_short">Test signal</string>
-    <string name="player_queue">Queue</string>
-    <string name="player_clear_queue">Clear</string>
-    <string name="player_empty_title">No music selected</string>
-    <string name="player_empty_body">Add music files from your device to start listening.</string>
-    <string name="player_picker_unavailable">Choosing music files is not available yet.</string>
-    <string name="player_add_music">Add music</string>
-    <string name="player_unknown_artist">Unknown artist</string>
-    <string name="player_position_of">%1$s of %2$s</string>
 
     <!-- Settings -->
     <string name="settings_section_appearance">Appearance</string>
@@ -246,6 +234,13 @@
     <string name="dev_engine_dynamics" translatable="false">DynamicsProcessing</string>
     <string name="dev_engine_equalizer" translatable="false">Equalizer</string>
     <string name="dev_engine_none" translatable="false">none</string>
+    <string name="dev_test_signal" translatable="false">Test signal</string>
+    <string name="dev_test_signal_summary" translatable="false">Generated audio with its own session, to check the equalizer by ear. Start with a low volume.</string>
+    <string name="dev_test_signal_off" translatable="false">Off</string>
+    <string name="dev_test_signal_pink" translatable="false">Pink noise</string>
+    <string name="dev_test_signal_60" translatable="false">Tone 60 Hz</string>
+    <string name="dev_test_signal_1k" translatable="false">Tone 1 kHz</string>
+    <string name="dev_test_signal_10k" translatable="false">Tone 10 kHz</string>
     <string name="dev_simulate_global_unsupported" translatable="false">Simulate: global audio unsupported</string>
     <string name="dev_simulate_global_unsupported_summary" translatable="false">Skip session 0 and use the app session fallback</string>
 

@@ -5,7 +5,6 @@ import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.AudioPreferences
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EqEngineType
-import com.soniclibre.app.domain.model.PlayerState
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.ServicePreferences
 import com.soniclibre.app.domain.model.ThemeMode
@@ -127,24 +126,20 @@ interface PresetRepository {
 
 data class DeletedPreset(val preset: Preset.Custom, val index: Int)
 
-interface PlayerRepository {
-    val state: StateFlow<PlayerState>
+/** Debug-only signals for checking the equalizer by ear; the app container has none in release builds. */
+enum class TestSignal { PinkNoise, Tone60Hz, Tone1kHz, Tone10kHz }
 
-    fun play()
+/**
+ * Debug-only player for [TestSignal]s. It plays through its own audio session and attaches it to
+ * the effect engine, so the EQ can be heard without a streaming app.
+ */
+interface TestSignalPlayer {
+    /** The signal playing now; null when stopped. */
+    val playing: StateFlow<TestSignal?>
 
-    fun pause()
+    fun play(signal: TestSignal)
 
-    fun skipToNext()
-
-    fun skipToPrevious()
-
-    fun seekTo(positionMs: Long)
-
-    fun playAt(index: Int)
-
-    fun removeAt(index: Int)
-
-    fun clearQueue()
+    fun stop()
 }
 
 interface SettingsRepository {
