@@ -64,7 +64,7 @@
     <string name="eq_preamp">Pré-amplificador</string>
     <string name="eq_preamp_hint">Diminua ao reforçar bandas para evitar distorção</string>
     <string name="eq_limiter">Limitador</string>
-    <string name="eq_limiter_hint">Evita distorção por saturação quando o som fica alto demais</string>
+    <string name="eq_limiter_hint">Evita distorção quando o volume fica alto demais</string>
     <string name="effect_bass_boost">Reforço de graves</string>
     <string name="effect_bass_boost_unsupported">Não compatível com este dispositivo</string>
     <string name="effect_virtualizer">Virtualizador</string>
@@ -295,6 +295,11 @@
     <string name="widget_medium_description">Chave do equalizador, troca de predefinição e painel flutuante</string>
     <string name="widget_preview_status">Controles rápidos do equalizador</string>
     <string name="widget_status_stopped">Parado</string>
+    <string name="widget_short_unsupported">Não compatível</string>
+    <string name="widget_short_eq_off">Desativado</string>
+    <string name="widget_short_global">Todo o áudio</string>
+    <string name="widget_short_global_unverified">Não confirmado</string>
+    <string name="widget_short_waiting">Aguardando música</string>
     <string name="widget_cd_start">Iniciar o SonicLibre com o equalizador ativado</string>
     <string name="widget_cd_eq_on">Ativar o equalizador</string>
     <string name="widget_cd_eq_off">Desativar o equalizador</string>

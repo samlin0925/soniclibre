@@ -5,8 +5,8 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -255,9 +255,14 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
                 )
             }
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // Both labels at the ends when they fit; long translations wrap to a second line
+            // instead of squeezing one button into a letter-wide column.
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 TextButton(onClick = onHide) { Text(stringResource(R.string.overlay_hide)) }
-                Spacer(Modifier.weight(1f))
                 TextButton(onClick = { advanced = !advanced }) {
                     Text(stringResource(if (advanced) R.string.overlay_less else R.string.overlay_advanced))
                 }

@@ -26,7 +26,7 @@
     <string name="status_unsupported">이 기기는 이퀄라이저를 제공하지 않습니다.</string>
     <string name="status_no_control">다른 앱이 오디오 효과를 제어하고 있습니다. 제어권이 돌아오면 SonicLibre가 설정을 다시 적용합니다.</string>
     <string name="status_error">이퀄라이저를 시작할 수 없습니다.</string>
-    <string name="status_global_unverified">이퀄라이저가 모든 오디오 출력에 적용되었지만, 이 기기가 실제로 지원하는지 SonicLibre가 알 수 없습니다. 확인을 탭하여 들어서 확인하세요.</string>
+    <string name="status_global_unverified">이퀄라이저가 모든 오디오 출력에 적용되었지만, 이 기기가 실제로 지원하는지 SonicLibre가 알 수 없습니다. \'확인\'을 탭하고 직접 들어 보세요.</string>
     <string name="status_global_unsupported">이 기기는 전역 오디오 효과를 지원하지 않습니다. 이퀄라이저는 SonicLibre에 연결하는 앱에서만 작동합니다.</string>
     <string name="status_global_unavailable">다른 앱이 제어하는 등의 이유로 지금은 전역 오디오 효과를 사용할 수 없습니다. 다시 사용할 수 있을 때까지 이퀄라이저는 SonicLibre에 연결하는 앱에서만 작동합니다.</string>
 
@@ -88,7 +88,7 @@
     <string name="presets_custom_empty">아직 사용자 지정 프리셋이 없습니다. 이퀄라이저를 조정한 후 프리셋으로 저장하세요.</string>
 
     <string name="preset_flat">플랫</string>
-    <string name="preset_normal">노멀</string>
+    <string name="preset_normal">보통</string>
     <string name="preset_bass_boost">베이스 부스트</string>
     <string name="preset_treble_boost">트레블 부스트</string>
     <string name="preset_vocal">보컬</string>
@@ -157,7 +157,7 @@
     <string name="settings_version">버전</string>
     <string name="settings_license">라이선스</string>
     <string name="settings_license_summary">Apache License 2.0. 무료 오픈소스입니다.</string>
-    <string name="settings_privacy">개인정보</string>
+    <string name="settings_privacy">개인정보 보호</string>
     <string name="settings_privacy_summary">SonicLibre는 어떤 데이터도 수집하거나 전송하지 않으며, 인터넷에 접근하지 않습니다.</string>
     <string name="settings_third_party">서드파티 라이선스</string>
 
@@ -255,7 +255,7 @@
     <string name="listening_now_flat">현재: 일반</string>
     <string name="listening_question">강한 베이스와 일반 소리가 바뀌는 것을 들으셨나요?</string>
     <string name="listening_answer_heard">네, 들었습니다</string>
-    <string name="listening_answer_not_heard">차이가 없습니다</string>
+    <string name="listening_answer_not_heard">차이를 못 느꼈어요</string>
     <string name="listening_again">다시 시도</string>
     <string name="listening_start">시작</string>
     <string name="listening_close">닫기</string>
@@ -279,6 +279,11 @@
     <string name="widget_medium_description">이퀄라이저 스위치, 프리셋 전환, 플로팅 패널</string>
     <string name="widget_preview_status">이퀄라이저 빠른 제어</string>
     <string name="widget_status_stopped">중지됨</string>
+    <string name="widget_short_unsupported">지원 안 됨</string>
+    <string name="widget_short_eq_off">꺼짐</string>
+    <string name="widget_short_global">모든 오디오</string>
+    <string name="widget_short_global_unverified">확인 안 됨</string>
+    <string name="widget_short_waiting">음악 대기 중</string>
     <string name="widget_cd_start">이퀄라이저를 켜고 SonicLibre 시작</string>
     <string name="widget_cd_eq_on">이퀄라이저 켜기</string>
     <string name="widget_cd_eq_off">이퀄라이저 끄기</string>

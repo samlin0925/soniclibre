@@ -20,21 +20,21 @@
     <string name="action_delete">刪除</string>
 
     <!-- Effect status -->
-    <string name="status_stopped">SonicLibre 已停止。你的設定會保留，並在再次執行時套用。</string>
+    <string name="status_stopped">SonicLibre 已停止。你的設定會保留，下次啟動時套用。</string>
     <string name="action_start">啟動</string>
-    <string name="status_not_connected">尚未連接任何 App。音樂開始播放時會套用你的設定；如果音樂已在播放，請暫停後再播放一次。</string>
+    <string name="status_not_connected">尚未與任何 App 連線。開始播放音樂時就會套用你的設定；如果音樂已在播放，請先暫停再重新播放。</string>
     <string name="status_unsupported">這部裝置沒有提供等化器。</string>
-    <string name="status_no_control">另一個 App 正在控制音效。控制權回來後，SonicLibre 會重新套用你的設定。</string>
+    <string name="status_no_control">其他 App 正在控制音效。取回控制權後，SonicLibre 會重新套用你的設定。</string>
     <string name="status_error">無法啟動等化器。</string>
-    <string name="status_global_unverified">等化器已套用到所有音訊輸出，但 SonicLibre 無法得知這部裝置是否真的支援。輕觸「檢查」以聆聽確認。</string>
-    <string name="status_global_unsupported">這部裝置不支援全域音效。等化器只對會連接 SonicLibre 的 App 有效。</string>
-    <string name="status_global_unavailable">目前無法使用全域音效，例如另一個 App 正在控制。恢復前，等化器只對會連接 SonicLibre 的 App 有效。</string>
+    <string name="status_global_unverified">等化器已套用到所有音訊輸出，但 SonicLibre 無法判斷這部裝置是否真的支援。輕觸「檢查」，用耳朵確認一下。</string>
+    <string name="status_global_unsupported">這部裝置不支援全域音效。等化器只對支援與 SonicLibre 連線的 App 有效。</string>
+    <string name="status_global_unavailable">目前無法使用全域音效，可能是其他 App 正在控制。恢復之前，等化器只對支援與 SonicLibre 連線的 App 有效。</string>
 
     <!-- Connected sessions -->
     <string name="session_status_active">作用中</string>
-    <string name="session_status_no_control">由另一個 App 控制</string>
+    <string name="session_status_no_control">由其他 App 控制</string>
     <string name="session_status_error">無法套用音效</string>
-    <string name="session_unknown_app">不明的 App</string>
+    <string name="session_unknown_app">未知的 App</string>
     <string name="session_status_bypassed">由全域音訊輸出處理</string>
     <string name="summary_global">已套用到所有音訊</string>
     <string name="summary_global_unverified">已套用到所有音訊 · 未確認</string>
@@ -47,20 +47,20 @@
 
     <!-- Equalizer -->
     <string name="eq_enable">等化器</string>
-    <string name="eq_no_bands">SonicLibre 連接到音訊後，等化器頻段會顯示在這裡。</string>
+    <string name="eq_no_bands">SonicLibre 開始處理音訊後，等化器頻段會顯示在這裡。</string>
     <string name="eq_reset">重設為 0 dB</string>
     <string name="eq_advanced">進階</string>
     <string name="eq_engine_dynamics">引擎：動態處理</string>
     <string name="eq_engine_equalizer">引擎：裝置等化器</string>
-    <string name="eq_engine_equalizer_hint">頻段數、前級增益和限幅器需要動態處理，但這裡無法使用。頻段由裝置提供。</string>
+    <string name="eq_engine_equalizer_hint">頻段數、前級增益和限幅器需要「動態處理」引擎，但目前無法使用。現有頻段由裝置提供。</string>
     <string name="eq_band_count">頻段</string>
     <plurals name="eq_band_count_option">
         <item quantity="other">%1$d 段</item>
     </plurals>
     <string name="eq_preamp">前級增益</string>
-    <string name="eq_preamp_hint">提高頻段時請調低，以免失真</string>
+    <string name="eq_preamp_hint">提高頻段增益時請調低，以免失真</string>
     <string name="eq_limiter">限幅器</string>
-    <string name="eq_limiter_hint">聲音過大時防止削波失真</string>
+    <string name="eq_limiter_hint">音量過大時防止破音</string>
     <string name="effect_bass_boost">低音增強</string>
     <string name="effect_bass_boost_unsupported">這部裝置不支援</string>
     <string name="effect_virtualizer">虛擬環繞</string>
@@ -75,7 +75,7 @@
     <string name="preset_save_current">儲存目前設定</string>
     <string name="preset_save_title">儲存預設集</string>
     <string name="preset_rename_title">重新命名預設集</string>
-    <string name="preset_update_current">以目前的 EQ 更新</string>
+    <string name="preset_update_current">以目前的等化器設定更新</string>
     <string name="preset_name_label">名稱</string>
     <string name="preset_name_error_blank">請輸入名稱</string>
     <plurals name="preset_name_error_too_long">
@@ -85,7 +85,7 @@
     <string name="preset_deleted">已刪除「%1$s」</string>
     <string name="presets_built_in">內建</string>
     <string name="presets_custom">自訂</string>
-    <string name="presets_custom_empty">還沒有自訂預設集。調整等化器後，即可儲存為預設集。</string>
+    <string name="presets_custom_empty">還沒有自訂預設集。調整好等化器後，就能儲存為預設集。</string>
 
     <string name="preset_flat">平坦</string>
     <string name="preset_normal">標準</string>
@@ -106,41 +106,41 @@
     <string name="settings_section_audio">音訊</string>
     <string name="settings_background_service">在背景執行</string>
     <string name="settings_background_service_summary">使用其他 App 時讓等化器持續運作</string>
-    <string name="settings_service_start_failed">Android 不允許 SonicLibre 啟動。請開啟 SonicLibre 後再試一次。</string>
-    <string name="settings_notifications_off">通知已關閉，因此不會在通知欄顯示快速控制項。等化器仍會運作。</string>
+    <string name="settings_service_start_failed">Android 系統不允許 SonicLibre 啟動。請開啟 SonicLibre 後再試一次。</string>
+    <string name="settings_notifications_off">通知已關閉，因此通知欄不會顯示快速控制項，但等化器仍會正常運作。</string>
     <string name="settings_notifications_open">通知設定</string>
     <string name="settings_floating_panel">浮動面板</string>
     <string name="settings_floating_panel_summary">在其他 App 上方顯示按鈕，快速調整等化器</string>
     <string name="settings_floating_panel_needs_permission">需要「顯示在其他應用程式上層」權限。輕觸即可允許。</string>
     <string name="settings_floating_panel_unavailable">這部裝置沒有提供「顯示在其他應用程式上層」設定，因此無法使用浮動面板。</string>
     <string name="settings_floating_panel_needs_service">SonicLibre 在背景執行時顯示</string>
-    <string name="settings_start_on_boot">重新啟動後自動開啟</string>
-    <string name="settings_start_on_boot_summary">裝置開機時啟動等化器，例如每次發動車子時。部分手機還需要在系統設定中允許 SonicLibre 自動啟動。</string>
+    <string name="settings_start_on_boot">開機時自動啟動</string>
+    <string name="settings_start_on_boot_summary">裝置開機時自動啟動等化器，例如每次車子發動時。部分手機還需要在系統設定中允許 SonicLibre 自動啟動。</string>
     <string name="settings_background_guide">讓 SonicLibre 持續執行</string>
     <string name="settings_background_guide_ok">SonicLibre 的電池最佳化已關閉。輕觸查看自動啟動提示。</string>
-    <string name="settings_background_guide_optimized">電池最佳化可能會讓等化器在背景停止。輕觸查看如何允許。</string>
+    <string name="settings_background_guide_optimized">電池最佳化可能會讓等化器在背景停止。輕觸查看設定方式。</string>
     <string name="guide_title">讓 SonicLibre 持續執行</string>
-    <string name="guide_intro">部分手機會為了省電關閉背景 App，即使該 App 正在顯示通知。如果等化器一段時間後停止，請在以下設定中允許 SonicLibre。</string>
+    <string name="guide_intro">部分手機為了省電，會關閉在背景執行的 App，即使該 App 正在顯示通知也一樣。如果等化器過一陣子就停止，請在以下設定中允許 SonicLibre。</string>
     <string name="guide_battery_title">1. 電池最佳化</string>
     <string name="guide_battery_optimized">目前對 SonicLibre 開啟中。請在開啟的清單中找到 SonicLibre，選擇「不要最佳化」（或「不受限制」）。</string>
-    <string name="guide_battery_ok">SonicLibre 已關閉此功能。</string>
+    <string name="guide_battery_ok">已對 SonicLibre 關閉。</string>
     <string name="guide_battery_open">開啟電池設定</string>
     <string name="guide_autostart_title">2. 自動啟動與背景活動</string>
-    <string name="guide_autostart_vendor">這部手機有自己的自動啟動設定。請在其中允許 SonicLibre，讓它能持續執行並在重新啟動後開啟。畫面與名稱會因系統版本而不同。</string>
-    <string name="guide_autostart_generic">部分手機的應用程式資訊畫面有額外開關，例如「自動啟動」、「背景活動」或「電池：不受限制」。看到時請為 SonicLibre 開啟。</string>
+    <string name="guide_autostart_vendor">這支手機有自己的自動啟動設定。請在其中允許 SonicLibre，它才能持續執行並在開機後啟動。畫面與名稱會因系統版本而異。</string>
+    <string name="guide_autostart_generic">部分手機的「應用程式資訊」畫面有額外開關，例如「自動啟動」、「背景活動」或「電池：不受限制」。如果有看到，請為 SonicLibre 開啟。</string>
     <string name="guide_autostart_open">開啟自動啟動設定</string>
     <string name="guide_app_info_open">開啟應用程式資訊</string>
-    <string name="guide_recents">3. 在小米、華為等手機上，也可以在最近使用的 App 畫面中鎖定 SonicLibre。</string>
+    <string name="guide_recents">3. 在小米、華為等手機上，也可以在「最近使用的應用程式」畫面中鎖定 SonicLibre。</string>
     <string name="guide_not_available">這部裝置沒有這個設定畫面。</string>
     <string name="settings_connection">套用到</string>
     <string name="connection_auto">所有音訊（建議）</string>
-    <string name="connection_auto_summary">適用任何 App，不需在播放器中設定。這部裝置不支援時，會改用會連接的 App。</string>
-    <string name="connection_app_sessions">只有會連接的 App</string>
-    <string name="connection_app_sessions_summary">只有會向等化器公告音訊的播放器。如果「所有音訊」模式在這部裝置上造成問題，請使用這個選項。</string>
+    <string name="connection_auto_summary">任何 App 都適用，不需在播放器中設定。這部裝置不支援時，會改為只套用到支援連線的 App。</string>
+    <string name="connection_app_sessions">僅限支援連線的 App</string>
+    <string name="connection_app_sessions_summary">僅限會主動開放音訊給等化器的播放器。如果「所有音訊」模式在這部裝置上造成問題，請改用這個選項。</string>
     <string name="connection_global_supported">這部裝置支援「所有音訊」。</string>
     <string name="connection_global_unverified">「所有音訊」使用中，但尚未在這部裝置上確認。</string>
-    <string name="connection_global_unsupported">這部裝置不支援「所有音訊」，改用會連接的 App。</string>
-    <string name="connection_global_unavailable">目前無法使用「所有音訊」，改用會連接的 App。</string>
+    <string name="connection_global_unsupported">這部裝置不支援「所有音訊」，已改用支援連線的 App。</string>
+    <string name="connection_global_unavailable">目前無法使用「所有音訊」，已改用支援連線的 App。</string>
     <string name="settings_section_backup">預設集備份</string>
     <string name="settings_section_about">關於</string>
     <string name="settings_theme">主題</string>
@@ -149,16 +149,16 @@
     <string name="theme_dark">深色</string>
     <string name="settings_dynamic_color">動態色彩</string>
     <string name="settings_dynamic_color_summary">使用桌布的顏色</string>
-    <string name="settings_language">App 語言</string>
-    <string name="language_system">跟隨系統</string>
+    <string name="settings_language">應用程式語言</string>
+    <string name="language_system">使用系統語言</string>
     <string name="settings_export_presets">匯出自訂預設集</string>
     <string name="settings_import_presets">匯入自訂預設集</string>
     <string name="settings_not_available_yet">尚未提供</string>
     <string name="settings_version">版本</string>
     <string name="settings_license">授權</string>
-    <string name="settings_license_summary">Apache License 2.0。免費且開放原始碼。</string>
+    <string name="settings_license_summary">Apache License 2.0。免費的開放原始碼軟體。</string>
     <string name="settings_privacy">隱私權</string>
-    <string name="settings_privacy_summary">SonicLibre 不會收集或傳送任何資料，也沒有網路存取權。</string>
+    <string name="settings_privacy_summary">SonicLibre 不會收集或傳送任何資料，也沒有網路存取權限。</string>
     <string name="settings_third_party">第三方授權</string>
 
     <!-- Service notification -->
@@ -179,7 +179,7 @@
     <string name="overlay_expand">開啟快速面板</string>
     <string name="overlay_collapse">關閉快速面板</string>
     <string name="overlay_advanced">調整（dB）</string>
-    <string name="overlay_less">較少控制項</string>
+    <string name="overlay_less">收合控制項</string>
     <string name="overlay_hide">隱藏按鈕</string>
     <string name="overlay_hidden_hint">已隱藏浮動按鈕。可從通知或設定重新開啟。</string>
 
@@ -194,16 +194,16 @@
     <plurals name="backup_exported">
         <item quantity="other">已匯出 %1$d 個預設集。</item>
     </plurals>
-    <string name="backup_export_failed">無法寫入檔案。請換個位置再試。</string>
+    <string name="backup_export_failed">無法寫入檔案，請換個位置再試一次。</string>
     <plurals name="backup_review_count">
         <item quantity="other">可匯入 %1$d 個預設集。</item>
     </plurals>
     <plurals name="backup_review_conflicts">
         <item quantity="other">其中 %1$d 個與你現有的預設集同名：</item>
     </plurals>
-    <string name="backup_conflict_rename">兩者都保留（名稱加上編號）</string>
+    <string name="backup_conflict_rename">兩者都保留（在名稱後加上編號）</string>
     <string name="backup_conflict_skip">略過</string>
-    <string name="backup_conflict_overwrite">以匯入的取代我的</string>
+    <string name="backup_conflict_overwrite">以匯入的預設集取代現有的</string>
     <string name="backup_import_confirm">匯入</string>
     <string name="backup_imported">新增：%1$d · 取代：%2$d · 略過：%3$d</string>
     <plurals name="backup_rejected">
@@ -212,10 +212,10 @@
     <string name="backup_rejected_item">#%1$d %2$s：%3$s</string>
     <string name="backup_unnamed">（無名稱）</string>
     <string name="backup_error_read">無法開啟檔案。</string>
-    <string name="backup_error_too_large">檔案過大（超過 1 MB），不是預設集檔案。</string>
+    <string name="backup_error_too_large">檔案過大（超過 1 MB），不可能是預設集檔案。</string>
     <string name="backup_error_not_json">這不是有效的預設集檔案。</string>
     <string name="backup_error_format">這不是 SonicLibre 預設集檔案。</string>
-    <string name="backup_error_version">這個預設集檔案來自較新版本的 SonicLibre。請更新 App 後再匯入。</string>
+    <string name="backup_error_version">這個預設集檔案來自較新版本的 SonicLibre。請先更新 App 再匯入。</string>
     <string name="backup_error_no_presets">檔案中沒有可匯入的預設集。</string>
     <string name="backup_error_too_many">檔案中的預設集過多（超過 500 個）。</string>
     <string name="backup_reject_name">缺少名稱</string>
@@ -229,44 +229,44 @@
     <string name="backup_reject_strength">音效強度超出 0–1000</string>
 
     <!-- Connected apps and compatibility -->
-    <string name="connection_info_title">已連接的 App 與相容性</string>
-    <string name="connection_info_summary">等化器套用在哪裡，以及部分 App 可能未涵蓋的原因</string>
+    <string name="connection_info_title">已連線的 App 與相容性</string>
+    <string name="connection_info_summary">等化器套用的範圍，以及部分 App 可能沒有作用的原因</string>
     <string name="connection_info_status_title">目前狀態</string>
     <string name="connection_info_status_stopped">SonicLibre 已停止，等化器沒有套用到任何地方。</string>
     <string name="connection_info_status_global">等化器已套用到所有音訊輸出。</string>
-    <string name="connection_info_status_apps">等化器只套用到會連接 SonicLibre 的 App。</string>
-    <string name="connection_info_apps_title">已公告音訊的 App</string>
-    <string name="connection_info_apps_empty">還沒有 App 公告音訊。請開始播放音樂；如果已在播放，請暫停後再播放一次。</string>
-    <string name="connection_info_apps_empty_global">目前沒有。在「所有音訊」模式下，所有 App 都會被涵蓋；公告音訊的 App 只會列在這裡。</string>
-    <string name="connection_info_apps_global_note">所有音訊已經透過全域輸出處理，因此這些 App 不會另外套用音效（否則等化器會套用兩次）。</string>
-    <string name="connection_info_how_title">SonicLibre 如何作用於你的音樂</string>
-    <string name="connection_info_how_body">所有音訊：SonicLibre 將等化器套用到裝置的全域音訊輸出，因此不需在播放器中設定，任何 App 都適用。Android 已不再建議這種方式，所以是否有效取決於裝置；SonicLibre 會進行檢查，並請你聆聽確認一次。\n\n會連接的 App：部分播放器開始播放時會向等化器公告音訊，SonicLibre 便只對該 App 套用等化器。當「所有音訊」在裝置上無效，或你在「套用到」中選擇此方式時使用。</string>
-    <string name="connection_info_fallback_title">如果某個 App 未被涵蓋</string>
-    <string name="connection_info_fallback_body">• 只有會公告音訊的播放器才能連接。許多音樂播放器會這麼做，部分影片與串流 App 則不會。\n• 部分播放器需要先在設定中開啟「等化器」、「音效」或「使用系統等化器」等選項才會連接。\n• 播放器在開始播放時公告音訊。如果音樂在 SonicLibre 啟動前就已播放，請暫停後再播放一次。\n• 如果 App 顯示「由另一個 App 控制」，表示另一個等化器或製造商的音效正在使用同一個音效。對方釋放後，SonicLibre 會重新接手。</string>
+    <string name="connection_info_status_apps">等化器只套用到支援與 SonicLibre 連線的 App。</string>
+    <string name="connection_info_apps_title">已開放音訊的 App</string>
+    <string name="connection_info_apps_empty">還沒有 App 開放音訊。請開始播放音樂；如果已在播放，請先暫停再重新播放。</string>
+    <string name="connection_info_apps_empty_global">目前沒有。在「所有音訊」模式下，所有 App 都已涵蓋；這裡只是列出有開放音訊的 App。</string>
+    <string name="connection_info_apps_global_note">所有音訊都已經透過全域輸出處理，因此這些 App 不會另外套用音效（否則等化器會套用兩次）。</string>
+    <string name="connection_info_how_title">SonicLibre 如何作用在你的音樂上</string>
+    <string name="connection_info_how_body">所有音訊：SonicLibre 將等化器套用到裝置的全域音訊輸出，因此任何 App 都適用，不需在播放器中設定。Android 已不再建議這種做法，所以是否有效取決於裝置；SonicLibre 會自動檢查，並請你用耳朵確認一次。\n\n支援連線的 App：部分播放器開始播放時，會主動開放音訊給等化器，SonicLibre 便只對該 App 套用等化器。當「所有音訊」在裝置上無效，或你在「套用到」中選擇此方式時，就會使用這個方式。</string>
+    <string name="connection_info_fallback_title">如果某個 App 沒有作用</string>
+    <string name="connection_info_fallback_body">• 只有會開放音訊的播放器才能連線。許多音樂播放器都支援，但部分影音與串流 App 不支援。\n• 部分播放器需要先在設定中開啟「等化器」、「音效」或「使用系統等化器」等選項才會連線。\n• 播放器會在開始播放時開放音訊。如果在 SonicLibre 啟動前音樂就已在播放，請先暫停再重新播放。\n• 如果 App 顯示「由其他 App 控制」，表示有其他等化器或原廠音效正在使用同一個音效。對方釋放後，SonicLibre 會重新接手。</string>
     <string name="connection_info_limits_title">已知限制</string>
-    <string name="connection_info_limits_body">• 在「所有音訊」模式下，等化器也會影響通知、鈴聲和其他系統音效。\n• 製造商的音效（例如 Dolby）和其他等化器 App 可能與 SonicLibre 疊加或衝突。\n• 結果會因裝置與系統版本而不同。系統更新可能改變結果，此時 SonicLibre 會請你再次確認。\n• SonicLibre 從不錄製或讀取音訊內容，因此無法量測結果，由你的耳朵判斷。</string>
+    <string name="connection_info_limits_body">• 在「所有音訊」模式下，等化器也會影響通知音、鈴聲和其他系統音效。\n• 原廠音效（例如 Dolby）和其他等化器 App 可能會與 SonicLibre 效果疊加或互相衝突。\n• 實際效果會因裝置與系統版本而異。系統更新後效果可能改變，屆時 SonicLibre 會請你再確認一次。\n• SonicLibre 不會錄製或讀取音訊內容，因此無法量測實際效果，請以你的耳朵為準。</string>
     <string name="action_back">返回</string>
 
     <!-- Listening test -->
     <string name="listening_title">檢查「所有音訊」支援</string>
     <string name="listening_preparing">準備中…</string>
-    <string name="listening_intro">請在任一 App 播放音樂，然後輕觸「開始」。SonicLibre 會在大約 12 秒內交替切換強烈低音與一般聲音，結束後還原你的設定。</string>
-    <string name="listening_now_boosted">目前：強烈低音</string>
-    <string name="listening_now_flat">目前：一般</string>
-    <string name="listening_question">你有聽到聲音在強烈低音與一般之間切換嗎？</string>
+    <string name="listening_intro">請在任一 App 播放音樂，然後輕觸「開始」。SonicLibre 會在約 12 秒內交替切換「低音加強」與「正常」聲音，結束後還原你的設定。</string>
+    <string name="listening_now_boosted">目前：低音加強</string>
+    <string name="listening_now_flat">目前：正常</string>
+    <string name="listening_question">你有聽到聲音在「低音加強」與「正常」之間切換嗎？</string>
     <string name="listening_answer_heard">有，我聽到了</string>
-    <string name="listening_answer_not_heard">沒有差別</string>
+    <string name="listening_answer_not_heard">聽不出差別</string>
     <string name="listening_again">再試一次</string>
     <string name="listening_start">開始</string>
     <string name="listening_close">關閉</string>
     <string name="listening_done_heard">已確認。等化器在這部裝置上會套用到所有音訊。</string>
-    <string name="listening_done_not_heard">謝謝。SonicLibre 現在只對會連接的 App 套用等化器。你可以在設定中再次檢查。</string>
-    <string name="listening_not_possible_stopped">SonicLibre 已停止。請先啟動，再重新檢查。</string>
+    <string name="listening_done_not_heard">謝謝。SonicLibre 現在只對支援連線的 App 套用等化器。你可以隨時在設定中重新檢查。</string>
+    <string name="listening_not_possible_stopped">SonicLibre 已停止。請先啟動後再檢查。</string>
     <string name="listening_not_possible_mode">請先在設定的「套用到」中選擇「所有音訊」。</string>
-    <string name="listening_not_possible_rejected">這部裝置目前無法使用「所有音訊」音效，因此沒有可檢查的項目。</string>
+    <string name="listening_not_possible_rejected">這部裝置目前無法使用「所有音訊」音效，因此無法檢查。</string>
     <string name="action_check">檢查</string>
     <string name="settings_listening_test">檢查「所有音訊」支援</string>
-    <string name="settings_listening_test_summary">聆聽短暫的變化，確認等化器能作用於所有音訊</string>
+    <string name="settings_listening_test_summary">聆聽短暫的聲音變化，確認等化器是否作用於所有音訊</string>
 
     <!-- Content descriptions -->
     <string name="cd_selected">已選取</string>
@@ -275,10 +275,15 @@
     <!-- Home widget -->
     <string name="widget_small_label">等化器開關</string>
     <string name="widget_small_description">開啟或關閉等化器，並查看套用範圍</string>
-    <string name="widget_medium_label">等化器控制</string>
+    <string name="widget_medium_label">等化器控制項</string>
     <string name="widget_medium_description">等化器開關、切換預設集及浮動面板</string>
-    <string name="widget_preview_status">等化器快速控制</string>
+    <string name="widget_preview_status">等化器快速控制項</string>
     <string name="widget_status_stopped">已停止</string>
+    <string name="widget_short_unsupported">不支援</string>
+    <string name="widget_short_eq_off">已關閉</string>
+    <string name="widget_short_global">所有音訊</string>
+    <string name="widget_short_global_unverified">未確認</string>
+    <string name="widget_short_waiting">等待音樂</string>
     <string name="widget_cd_start">啟動 SonicLibre 並開啟等化器</string>
     <string name="widget_cd_eq_on">開啟等化器</string>
     <string name="widget_cd_eq_off">關閉等化器</string>
@@ -287,5 +292,5 @@
     <string name="widget_cd_show_panel">顯示浮動面板</string>
     <string name="widget_cd_hide_panel">隱藏浮動面板</string>
     <string name="widget_cd_open_app">開啟 SonicLibre</string>
-    <string name="widget_start_failed">SonicLibre 無法在背景啟動。請開啟 App 來啟動。</string>
+    <string name="widget_start_failed">SonicLibre 無法在背景啟動，請開啟 App 手動啟動。</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home widget, small: power button, preset name and where the equalizer applies.
+<!-- Home widget, small: power button, preset name and where the equalizer applies. The status
+     gets two lines so qualifiers such as "not confirmed" are never cut off in long languages.
      Default texts double as the widget picker preview (previewLayout). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
@@ -33,14 +34,16 @@
             style="@style/Widget.SonicLibre.Title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/app_name" />
+            android:text="@string/app_name"
+            android:textSize="14sp" />
 
         <TextView
             android:id="@+id/widget_status"
             style="@style/Widget.SonicLibre.Status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:text="@string/widget_preview_status" />
+            android:maxLines="2"
+            android:text="@string/widget_preview_status"
+            android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

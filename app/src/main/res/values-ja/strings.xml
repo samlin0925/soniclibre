@@ -22,7 +22,7 @@
     <!-- Effect status -->
     <string name="status_stopped">SonicLibre は停止しています。設定は保持され、次に実行したときに適用されます。</string>
     <string name="action_start">開始</string>
-    <string name="status_not_connected">まだどのアプリにも接続していません。音楽の再生が始まると設定が適用されます。すでに再生中の場合は、一度停止してからもう一度再生してください。</string>
+    <string name="status_not_connected">まだどのアプリにも接続していません。音楽の再生が始まると設定が適用されます。すでに再生中の場合は、一時停止してから再生し直してください。</string>
     <string name="status_unsupported">このデバイスにはイコライザーがありません。</string>
     <string name="status_no_control">別のアプリがオーディオエフェクトを制御しています。制御が戻ると、SonicLibre が設定を再適用します。</string>
     <string name="status_error">イコライザーを開始できませんでした。</string>
@@ -60,7 +60,7 @@
     <string name="eq_preamp">プリアンプ</string>
     <string name="eq_preamp_hint">バンドを上げるときは、歪みを防ぐために下げてください</string>
     <string name="eq_limiter">リミッター</string>
-    <string name="eq_limiter_hint">音が大きくなりすぎたときのクリッピングを防ぎます</string>
+    <string name="eq_limiter_hint">音量が大きすぎるときの音割れ（クリッピング）を防ぎます</string>
     <string name="effect_bass_boost">低音ブースト</string>
     <string name="effect_bass_boost_unsupported">このデバイスでは非対応</string>
     <string name="effect_virtualizer">バーチャライザー</string>
@@ -83,7 +83,7 @@
     </plurals>
     <string name="preset_name_error_duplicate">同じ名前のプリセットがすでにあります</string>
     <string name="preset_deleted">「%1$s」を削除しました</string>
-    <string name="presets_built_in">内蔵</string>
+    <string name="presets_built_in">標準</string>
     <string name="presets_custom">カスタム</string>
     <string name="presets_custom_empty">カスタムプリセットはまだありません。イコライザーを調整して、プリセットとして保存してください。</string>
 
@@ -236,13 +236,13 @@
     <string name="connection_info_status_global">イコライザーはすべてのオーディオ出力に適用されています。</string>
     <string name="connection_info_status_apps">イコライザーは SonicLibre に接続するアプリにのみ適用されています。</string>
     <string name="connection_info_apps_title">オーディオを通知したアプリ</string>
-    <string name="connection_info_apps_empty">まだオーディオを通知したアプリはありません。音楽を再生してください。すでに再生中の場合は、一度停止してからもう一度再生してください。</string>
+    <string name="connection_info_apps_empty">まだオーディオを通知したアプリはありません。音楽を再生してください。すでに再生中の場合は、一時停止してから再生し直してください。</string>
     <string name="connection_info_apps_empty_global">まだありません。「すべてのオーディオ」モードではすべてのアプリが対象です。オーディオを通知したアプリはここに表示されるだけです。</string>
     <string name="connection_info_apps_global_note">すべてのオーディオはグローバル出力ですでに処理されているため、これらのアプリには個別のエフェクトを適用しません（イコライザーが二重にかかるため）。</string>
     <string name="connection_info_how_title">SonicLibre が音楽に届く仕組み</string>
     <string name="connection_info_how_body">すべてのオーディオ: SonicLibre はデバイスのグローバルオーディオ出力にイコライザーを適用するため、プレーヤー側の設定なしでどのアプリでも機能します。この方法は Android で推奨されなくなったため、動作するかはデバイスによって異なります。SonicLibre が確認し、一度だけ聞いて確かめるようお願いします。\n\n接続するアプリ: 一部のプレーヤーは再生開始時にイコライザーへオーディオを通知します。SonicLibre はそのアプリにだけイコライザーを適用します。「すべてのオーディオ」がデバイスで機能しない場合や、「適用先」でこれを選んだ場合に使われます。</string>
     <string name="connection_info_fallback_title">アプリが対象にならない場合</string>
-    <string name="connection_info_fallback_body">• 接続できるのは、オーディオを通知するプレーヤーだけです。多くの音楽プレーヤーは通知しますが、一部の動画・ストリーミングアプリは通知しません。\n• プレーヤーによっては、設定で「イコライザー」「オーディオエフェクト」「システムのイコライザーを使用」などをオンにしないと接続しません。\n• プレーヤーは再生開始時にオーディオを通知します。SonicLibre の起動前から音楽が再生中だった場合は、一度停止してからもう一度再生してください。\n• アプリに「別のアプリが制御中」と表示される場合、別のイコライザーやメーカーのサウンドエフェクトが同じエフェクトを使っています。それが解放されると SonicLibre が再び制御します。</string>
+    <string name="connection_info_fallback_body">• 接続できるのは、オーディオを通知するプレーヤーだけです。多くの音楽プレーヤーは通知しますが、一部の動画・ストリーミングアプリは通知しません。\n• プレーヤーによっては、設定で「イコライザー」「オーディオエフェクト」「システムのイコライザーを使用」などをオンにしないと接続しません。\n• プレーヤーは再生開始時にオーディオを通知します。SonicLibre の起動前から音楽が再生中だった場合は、一時停止してから再生し直してください。\n• アプリに「別のアプリが制御中」と表示される場合、別のイコライザーやメーカー独自のサウンドエフェクトが同じエフェクトを使っています。それが解放されると SonicLibre が再び制御します。</string>
     <string name="connection_info_limits_title">既知の制限</string>
     <string name="connection_info_limits_body">• 「すべてのオーディオ」モードでは、通知音、着信音などのシステム音にもイコライザーがかかります。\n• メーカーのサウンドエフェクト（Dolby など）や他のイコライザーアプリは、SonicLibre と重なったり競合したりすることがあります。\n• 結果はデバイスやシステムのバージョンによって異なります。システムアップデートで変わることがあり、その場合 SonicLibre は再確認をお願いします。\n• SonicLibre はオーディオを録音したり読み取ったりしないため、結果を測定できません。判断するのはあなたの耳です。</string>
     <string name="action_back">戻る</string>
@@ -255,7 +255,7 @@
     <string name="listening_now_flat">現在: 通常</string>
     <string name="listening_question">強い低音と通常の音が切り替わるのが聞こえましたか？</string>
     <string name="listening_answer_heard">はい、聞こえました</string>
-    <string name="listening_answer_not_heard">違いはありません</string>
+    <string name="listening_answer_not_heard">違いは分かりませんでした</string>
     <string name="listening_again">もう一度試す</string>
     <string name="listening_start">開始</string>
     <string name="listening_close">閉じる</string>
@@ -279,6 +279,11 @@
     <string name="widget_medium_description">イコライザーのスイッチ、プリセットの切り替え、フローティングパネル</string>
     <string name="widget_preview_status">イコライザーのクイック操作</string>
     <string name="widget_status_stopped">停止中</string>
+    <string name="widget_short_unsupported">非対応</string>
+    <string name="widget_short_eq_off">オフ</string>
+    <string name="widget_short_global">すべてのオーディオ</string>
+    <string name="widget_short_global_unverified">未確認</string>
+    <string name="widget_short_waiting">音楽を待機中</string>
     <string name="widget_cd_start">イコライザーをオンにして SonicLibre を開始</string>
     <string name="widget_cd_eq_on">イコライザーをオンにする</string>
     <string name="widget_cd_eq_off">イコライザーをオフにする</string>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget picker preview of the 4x2 widget before Android 12 and on launchers that ignore
+     previewLayout (for example HyperOS): status lines above previous / power / next / panel. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="88dp"
+    android:viewportWidth="250"
+    android:viewportHeight="110">
+    <path android:fillColor="@color/widget_surface" android:pathData="M16,0h218a16,16 0,0 1,16 16v78a16,16 0,0 1,-16 16h-218a16,16 0,0 1,-16 -16v-78a16,16 0,0 1,16 -16z" />
+    <path android:fillColor="@color/widget_on_surface" android:pathData="M16,16h80a5,5 0,0 1,0 10h-80a5,5 0,0 1,0 -10z" />
+    <path android:fillColor="@color/widget_on_surface_variant" android:pathData="M16,34h150a3,3 0,0 1,0 6h-150a3,3 0,0 1,0 -6z" />
+    <!-- previous -->
+    <path android:fillColor="@color/widget_on_surface" android:pathData="M37.4,71.4L36,70l-6,6 6,6 1.4,-1.4L32.8,76z" />
+    <!-- power button -->
+    <path android:fillColor="@color/widget_accent" android:pathData="M94,58a18,18 0,1 1,0 36a18,18 0,1 1,0 -36z" />
+    <group android:translateX="82" android:translateY="64">
+        <path android:fillColor="@color/widget_on_accent" android:pathData="M13,3h-2v10h2L13,3zM17.83,5.17l-1.42,1.42C17.99,7.86 19,9.81 19,12c0,3.87 -3.13,7 -7,7s-7,-3.13 -7,-7c0,-2.19 1.01,-4.14 2.58,-5.42L6.17,5.17C4.23,6.82 3,9.26 3,12c0,4.97 4.03,9 9,9s9,-4.03 9,-9c0,-2.74 -1.23,-5.18 -3.17,-6.83z" />
+    </group>
+    <!-- next -->
+    <path android:fillColor="@color/widget_on_surface" android:pathData="M150,70L148.6,71.4 153.2,76l-4.6,4.6L150,82l6,-6z" />
+    <!-- panel -->
+    <path android:fillColor="@color/widget_on_surface" android:pathData="M213,75h-8v6h8v-6zM217,83L217,68.98C217,67.88 216.1,67 215,67L197,67c-1.1,0 -2,0.88 -2,1.98L195,83c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2zM215,83.02L197,83.02L197,68.97h18v14.05z" />
+</vector>

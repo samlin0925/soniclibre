@@ -317,6 +317,14 @@
     <string name="widget_medium_description">Equalizer switch, preset switching and the floating panel</string>
     <string name="widget_preview_status">Equalizer quick controls</string>
     <string name="widget_status_stopped">Stopped</string>
+    <!-- Short status for the 2x1 widget, where the full sentence does not fit. "Not confirmed"
+         must stay visible: it is the all-audio state that is not verified by listening. -->
+    <string name="widget_short_unsupported">Not supported</string>
+    <string name="widget_short_eq_off">Off</string>
+    <string name="widget_short_global">All audio</string>
+    <string name="widget_short_global_unverified">Not confirmed</string>
+    <string name="widget_short_waiting">Waiting for music</string>
+    <string name="widget_short_apps_more" translatable="false">%1$s +%2$d</string>
     <string name="widget_cd_start">Start SonicLibre with the equalizer on</string>
     <string name="widget_cd_eq_on">Turn the equalizer on</string>
     <string name="widget_cd_eq_off">Turn the equalizer off</string>

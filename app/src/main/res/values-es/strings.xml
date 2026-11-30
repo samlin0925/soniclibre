@@ -64,7 +64,7 @@
     <string name="eq_preamp">Preamplificador</string>
     <string name="eq_preamp_hint">Bájalo al subir bandas para evitar distorsión</string>
     <string name="eq_limiter">Limitador</string>
-    <string name="eq_limiter_hint">Evita la saturación cuando el sonido es demasiado fuerte</string>
+    <string name="eq_limiter_hint">Evita la distorsión cuando el volumen es demasiado alto</string>
     <string name="effect_bass_boost">Refuerzo de graves</string>
     <string name="effect_bass_boost_unsupported">No compatible con este dispositivo</string>
     <string name="effect_virtualizer">Virtualizador</string>
@@ -147,7 +147,7 @@
     <string name="connection_global_unverified">«Todo el audio» está en uso, pero no se ha confirmado en este dispositivo.</string>
     <string name="connection_global_unsupported">Este dispositivo no admite «Todo el audio»; se usan las apps que se conectan.</string>
     <string name="connection_global_unavailable">«Todo el audio» no está disponible ahora; se usan las apps que se conectan.</string>
-    <string name="settings_section_backup">Copia de preajustes</string>
+    <string name="settings_section_backup">Copia de seguridad de preajustes</string>
     <string name="settings_section_about">Acerca de</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Predeterminado del sistema</string>
@@ -295,6 +295,11 @@
     <string name="widget_medium_description">Interruptor del ecualizador, cambio de preajuste y panel flotante</string>
     <string name="widget_preview_status">Controles rápidos del ecualizador</string>
     <string name="widget_status_stopped">Detenido</string>
+    <string name="widget_short_unsupported">No compatible</string>
+    <string name="widget_short_eq_off">Desactivado</string>
+    <string name="widget_short_global">Todo el audio</string>
+    <string name="widget_short_global_unverified">Sin confirmar</string>
+    <string name="widget_short_waiting">Esperando música</string>
     <string name="widget_cd_start">Iniciar SonicLibre con el ecualizador activado</string>
     <string name="widget_cd_eq_on">Activar el ecualizador</string>
     <string name="widget_cd_eq_off">Desactivar el ecualizador</string>

@@ -36,8 +36,8 @@
     <string name="session_status_error">Effekte konnten nicht angewendet werden</string>
     <string name="session_unknown_app">Unbekannte App</string>
     <string name="session_status_bypassed">Von der globalen Audioausgabe verarbeitet</string>
-    <string name="summary_global">Auf gesamten Ton angewendet</string>
-    <string name="summary_global_unverified">Auf gesamten Ton angewendet · nicht bestätigt</string>
+    <string name="summary_global">Systemweit angewendet</string>
+    <string name="summary_global_unverified">Systemweit angewendet · nicht bestätigt</string>
     <string name="summary_one_app">Angewendet auf %1$s</string>
     <plurals name="summary_more_apps">
         <item quantity="one">Angewendet auf %1$s und %2$d weitere App</item>
@@ -62,7 +62,7 @@
     <string name="eq_preamp">Vorverstärkung</string>
     <string name="eq_preamp_hint">Beim Anheben von Bändern verringern, um Verzerrungen zu vermeiden</string>
     <string name="eq_limiter">Limiter</string>
-    <string name="eq_limiter_hint">Verhindert Übersteuerung, wenn es zu laut wird</string>
+    <string name="eq_limiter_hint">Verhindert Übersteuerung bei zu hoher Lautstärke</string>
     <string name="effect_bass_boost">Bassverstärkung</string>
     <string name="effect_bass_boost_unsupported">Auf diesem Gerät nicht unterstützt</string>
     <string name="effect_virtualizer">Virtualizer</string>
@@ -136,14 +136,14 @@
     <string name="guide_recents">3. Auf Xiaomi-, Huawei- und ähnlichen Smartphones kannst du SonicLibre außerdem in der Übersicht der zuletzt verwendeten Apps sperren.</string>
     <string name="guide_not_available">Dieses Gerät hat keinen solchen Einstellungsbildschirm.</string>
     <string name="settings_connection">Anwenden auf</string>
-    <string name="connection_auto">Gesamter Ton (empfohlen)</string>
+    <string name="connection_auto">Systemweit (empfohlen)</string>
     <string name="connection_auto_summary">Funktioniert mit jeder App, ohne Einstellungen im Player. Weicht auf verbindende Apps aus, wenn dieses Gerät es nicht unterstützt.</string>
     <string name="connection_app_sessions">Nur Apps, die sich verbinden</string>
-    <string name="connection_app_sessions_summary">Nur Player, die ihr Audio an Equalizer melden. Verwende dies, wenn der Modus „Gesamter Ton“ auf diesem Gerät Probleme verursacht.</string>
-    <string name="connection_global_supported">„Gesamter Ton“ wird auf diesem Gerät unterstützt.</string>
-    <string name="connection_global_unverified">„Gesamter Ton“ ist aktiv, aber auf diesem Gerät nicht bestätigt.</string>
-    <string name="connection_global_unsupported">Dieses Gerät unterstützt „Gesamter Ton“ nicht; es werden verbindende Apps verwendet.</string>
-    <string name="connection_global_unavailable">„Gesamter Ton“ ist gerade nicht verfügbar; es werden verbindende Apps verwendet.</string>
+    <string name="connection_app_sessions_summary">Nur Player, die ihr Audio an Equalizer melden. Verwende dies, wenn der Modus „Systemweit“ auf diesem Gerät Probleme verursacht.</string>
+    <string name="connection_global_supported">„Systemweit“ wird auf diesem Gerät unterstützt.</string>
+    <string name="connection_global_unverified">„Systemweit“ ist aktiv, aber auf diesem Gerät nicht bestätigt.</string>
+    <string name="connection_global_unsupported">Dieses Gerät unterstützt „Systemweit“ nicht; es werden verbindende Apps verwendet.</string>
+    <string name="connection_global_unavailable">„Systemweit“ ist gerade nicht verfügbar; es werden verbindende Apps verwendet.</string>
     <string name="settings_section_backup">Preset-Sicherung</string>
     <string name="settings_section_about">Über</string>
     <string name="settings_theme">Design</string>
@@ -172,15 +172,15 @@
     <string name="notification_action_eq_on">Einschalten</string>
     <string name="notification_action_eq_off">Ausschalten</string>
     <string name="notification_action_stop">Beenden</string>
-    <string name="notification_action_show_panel">Bedienfeld anzeigen</string>
-    <string name="notification_action_hide_panel">Bedienfeld ausblenden</string>
+    <string name="notification_action_show_panel">Panel einblenden</string>
+    <string name="notification_action_hide_panel">Panel ausblenden</string>
 
     <!-- Floating panel -->
     <string name="overlay_button_on">Schwebende SonicLibre-Schaltfläche. Equalizer an</string>
     <string name="overlay_button_off">Schwebende SonicLibre-Schaltfläche. Equalizer aus oder nicht angewendet</string>
-    <string name="overlay_button_unconfirmed">Schwebende SonicLibre-Schaltfläche. Equalizer auf gesamten Ton angewendet, nicht bestätigt</string>
-    <string name="overlay_expand">Schnellfeld öffnen</string>
-    <string name="overlay_collapse">Schnellfeld schließen</string>
+    <string name="overlay_button_unconfirmed">Schwebende SonicLibre-Schaltfläche. Equalizer systemweit angewendet, nicht bestätigt</string>
+    <string name="overlay_expand">Schnellbedienfeld öffnen</string>
+    <string name="overlay_collapse">Schnellbedienfeld schließen</string>
     <string name="overlay_advanced">Anpassen (dB)</string>
     <string name="overlay_less">Weniger Regler</string>
     <string name="overlay_hide">Schaltfläche ausblenden</string>
@@ -245,18 +245,18 @@
     <string name="connection_info_status_apps">Der Equalizer wird nur auf Apps angewendet, die sich mit SonicLibre verbinden.</string>
     <string name="connection_info_apps_title">Apps, die ihr Audio gemeldet haben</string>
     <string name="connection_info_apps_empty">Noch hat keine App ihr Audio gemeldet. Starte Musik; lief sie bereits, pausiere sie und spiele sie erneut ab.</string>
-    <string name="connection_info_apps_empty_global">Bisher keine. Im Modus „Gesamter Ton“ sind ohnehin alle Apps erfasst; Apps, die ihr Audio melden, werden hier nur aufgelistet.</string>
+    <string name="connection_info_apps_empty_global">Bisher keine. Im Modus „Systemweit“ sind ohnehin alle Apps erfasst; Apps, die ihr Audio melden, werden hier nur aufgelistet.</string>
     <string name="connection_info_apps_global_note">Der gesamte Ton läuft bereits über die globale Ausgabe, daher erhalten diese Apps keinen eigenen Effekt (sonst würde der Equalizer doppelt wirken).</string>
     <string name="connection_info_how_title">Wie SonicLibre deine Musik erreicht</string>
-    <string name="connection_info_how_body">Gesamter Ton: SonicLibre wendet den Equalizer auf die globale Audioausgabe des Geräts an und funktioniert so mit jeder App, ohne Einstellungen im Player. Android empfiehlt diese Methode nicht mehr, daher hängt es vom Gerät ab, ob sie funktioniert; SonicLibre prüft das und bittet dich, es einmal durch Zuhören zu bestätigen.\n\nApps, die sich verbinden: Manche Player melden ihr Audio an Equalizer, wenn die Wiedergabe startet. SonicLibre wendet den Equalizer dann nur auf diese App an. Das wird verwendet, wenn „Gesamter Ton“ auf dem Gerät nicht funktioniert oder du es unter „Anwenden auf“ auswählst.</string>
+    <string name="connection_info_how_body">Systemweit: SonicLibre wendet den Equalizer auf die globale Audioausgabe des Geräts an und funktioniert so mit jeder App, ohne Einstellungen im Player. Android empfiehlt diese Methode nicht mehr, daher hängt es vom Gerät ab, ob sie funktioniert; SonicLibre prüft das und bittet dich, es einmal durch Zuhören zu bestätigen.\n\nApps, die sich verbinden: Manche Player melden ihr Audio an Equalizer, wenn die Wiedergabe startet. SonicLibre wendet den Equalizer dann nur auf diese App an. Das wird verwendet, wenn „Systemweit“ auf dem Gerät nicht funktioniert oder du es unter „Anwenden auf“ auswählst.</string>
     <string name="connection_info_fallback_title">Wenn eine App nicht erfasst wird</string>
     <string name="connection_info_fallback_body">• Nur Player, die ihr Audio melden, können sich verbinden. Viele Musik-Player tun das, manche Video- und Streaming-Apps nicht.\n• Manche Player verbinden sich erst, wenn du in ihren Einstellungen eine Option wie „Equalizer“, „Audioeffekte“ oder „System-Equalizer verwenden“ einschaltest.\n• Player melden ihr Audio beim Start der Wiedergabe. Lief die Musik schon vor dem Start von SonicLibre, pausiere sie und spiele sie erneut ab.\n• Zeigt eine App „Von einer anderen App gesteuert“, nutzt ein anderer Equalizer oder die Soundeffekte des Herstellers denselben Effekt. SonicLibre übernimmt wieder, sobald dieser freigegeben wird.</string>
     <string name="connection_info_limits_title">Bekannte Einschränkungen</string>
-    <string name="connection_info_limits_body">• Im Modus „Gesamter Ton“ wirkt der Equalizer auch auf Benachrichtigungen, Klingeltöne und andere Systemklänge.\n• Soundeffekte des Herstellers (zum Beispiel Dolby) und andere Equalizer-Apps können sich mit SonicLibre addieren oder mit ihm in Konflikt geraten.\n• Die Ergebnisse unterscheiden sich je nach Gerät und Systemversion. Ein Systemupdate kann sie ändern; SonicLibre bittet dich dann um eine erneute Bestätigung.\n• SonicLibre nimmt den Ton nie auf und liest ihn nicht, kann das Ergebnis also nicht messen. Deine Ohren entscheiden.</string>
+    <string name="connection_info_limits_body">• Im Modus „Systemweit“ wirkt der Equalizer auch auf Benachrichtigungen, Klingeltöne und andere Systemklänge.\n• Soundeffekte des Herstellers (zum Beispiel Dolby) und andere Equalizer-Apps können sich mit SonicLibre addieren oder mit ihm in Konflikt geraten.\n• Die Ergebnisse unterscheiden sich je nach Gerät und Systemversion. Ein Systemupdate kann sie ändern; SonicLibre bittet dich dann um eine erneute Bestätigung.\n• SonicLibre nimmt den Ton nie auf und liest ihn nicht, kann das Ergebnis also nicht messen. Deine Ohren entscheiden.</string>
     <string name="action_back">Zurück</string>
 
     <!-- Listening test -->
-    <string name="listening_title">Unterstützung für gesamten Ton prüfen</string>
+    <string name="listening_title">Systemweite Wirkung prüfen</string>
     <string name="listening_preparing">Wird vorbereitet…</string>
     <string name="listening_intro">Spiele in einer beliebigen App Musik ab und tippe dann auf Starten. Etwa 12 Sekunden lang wechselt SonicLibre zwischen kräftigem Bass und normalem Klang. Danach werden deine Einstellungen wiederhergestellt.</string>
     <string name="listening_now_boosted">Jetzt: kräftiger Bass</string>
@@ -267,14 +267,14 @@
     <string name="listening_again">Erneut versuchen</string>
     <string name="listening_start">Starten</string>
     <string name="listening_close">Schließen</string>
-    <string name="listening_done_heard">Bestätigt. Der Equalizer wirkt auf diesem Gerät auf den gesamten Ton.</string>
+    <string name="listening_done_heard">Bestätigt. Der Equalizer wirkt auf diesem Gerät systemweit.</string>
     <string name="listening_done_not_heard">Danke. SonicLibre wendet den Equalizer jetzt nur auf Apps an, die sich verbinden. Du kannst es in den Einstellungen erneut prüfen.</string>
     <string name="listening_not_possible_stopped">SonicLibre ist beendet. Starte es und prüfe dann erneut.</string>
-    <string name="listening_not_possible_mode">Wähle zuerst in den Einstellungen unter „Anwenden auf“ die Option „Gesamter Ton“.</string>
-    <string name="listening_not_possible_rejected">Effekte für den gesamten Ton sind auf diesem Gerät gerade nicht verfügbar, daher gibt es nichts zu prüfen.</string>
+    <string name="listening_not_possible_mode">Wähle zuerst in den Einstellungen unter „Anwenden auf“ die Option „Systemweit“.</string>
+    <string name="listening_not_possible_rejected">Systemweite Effekte sind auf diesem Gerät gerade nicht verfügbar, daher gibt es nichts zu prüfen.</string>
     <string name="action_check">Prüfen</string>
-    <string name="settings_listening_test">Unterstützung für gesamten Ton prüfen</string>
-    <string name="settings_listening_test_summary">Höre auf eine kurze Änderung, um zu bestätigen, dass der Equalizer den gesamten Ton erreicht</string>
+    <string name="settings_listening_test">Systemweite Wirkung prüfen</string>
+    <string name="settings_listening_test_summary">Höre auf eine kurze Änderung, um zu bestätigen, dass der Equalizer systemweit wirkt</string>
 
     <!-- Content descriptions -->
     <string name="cd_selected">Ausgewählt</string>
@@ -287,6 +287,11 @@
     <string name="widget_medium_description">Equalizer-Schalter, Preset-Wechsel und schwebendes Bedienfeld</string>
     <string name="widget_preview_status">Equalizer-Schnellsteuerung</string>
     <string name="widget_status_stopped">Beendet</string>
+    <string name="widget_short_unsupported">Nicht unterstützt</string>
+    <string name="widget_short_eq_off">Aus</string>
+    <string name="widget_short_global">Systemweit</string>
+    <string name="widget_short_global_unverified">Nicht bestätigt</string>
+    <string name="widget_short_waiting">Wartet auf Musik</string>
     <string name="widget_cd_start">SonicLibre mit eingeschaltetem Equalizer starten</string>
     <string name="widget_cd_eq_on">Equalizer einschalten</string>
     <string name="widget_cd_eq_off">Equalizer ausschalten</string>

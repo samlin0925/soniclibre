@@ -15,6 +15,7 @@ import com.soniclibre.app.domain.model.HomeWidgetState
 import com.soniclibre.app.domain.model.PresetLabel
 import com.soniclibre.app.locale.AppLocales
 import com.soniclibre.app.service.scopeText
+import com.soniclibre.app.service.shortScopeText
 import com.soniclibre.app.ui.common.labelRes
 
 /**
@@ -54,10 +55,14 @@ class HomeWidgetRenderer(private val appContext: Context) {
     private fun build(state: HomeWidgetState, @LayoutRes layout: Int): RemoteViews =
         RemoteViews(context.packageName, layout).apply {
             setTextViewText(R.id.widget_preset, presetText(state))
-            setTextViewText(R.id.widget_status, scopeText(context, state.scope))
+            val medium = layout == R.layout.widget_medium
+            setTextViewText(
+                R.id.widget_status,
+                if (medium) scopeText(context, state.scope) else shortScopeText(context, state.scope),
+            )
             setOnClickPendingIntent(R.id.widget_info, openApp())
             bindPower(state)
-            if (layout == R.layout.widget_medium) {
+            if (medium) {
                 bindPresetButton(R.id.widget_previous, HomeWidgetActionReceiver.ACTION_PREVIOUS_PRESET, state.previousPresetId, state)
                 bindPresetButton(R.id.widget_next, HomeWidgetActionReceiver.ACTION_NEXT_PRESET, state.nextPresetId, state)
                 bindPanel(state)

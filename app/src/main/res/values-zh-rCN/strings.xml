@@ -27,8 +27,8 @@
     <string name="status_no_control">另一个应用正在控制音效。控制权恢复后，SonicLibre 会重新应用你的设置。</string>
     <string name="status_error">无法启动均衡器。</string>
     <string name="status_global_unverified">均衡器已应用到所有音频输出，但 SonicLibre 无法确定此设备是否真正支持。点按“检查”以通过聆听确认。</string>
-    <string name="status_global_unsupported">此设备不支持全局音效。均衡器只对会连接 SonicLibre 的应用有效。</string>
-    <string name="status_global_unavailable">全局音效暂时不可用，例如另一个应用正在控制。恢复之前，均衡器只对会连接 SonicLibre 的应用有效。</string>
+    <string name="status_global_unsupported">此设备不支持全局音效。均衡器只对支持连接 SonicLibre 的应用有效。</string>
+    <string name="status_global_unavailable">全局音效暂时不可用，可能是其他应用正在控制。恢复之前，均衡器只对支持连接 SonicLibre 的应用有效。</string>
 
     <!-- Connected sessions -->
     <string name="session_status_active">生效中</string>
@@ -60,7 +60,7 @@
     <string name="eq_preamp">前置增益</string>
     <string name="eq_preamp_hint">提升频段时请调低，以免失真</string>
     <string name="eq_limiter">限幅器</string>
-    <string name="eq_limiter_hint">声音过大时防止削波失真</string>
+    <string name="eq_limiter_hint">音量过大时防止破音</string>
     <string name="effect_bass_boost">低音增强</string>
     <string name="effect_bass_boost_unsupported">此设备不支持</string>
     <string name="effect_virtualizer">虚拟环绕</string>
@@ -114,7 +114,7 @@
     <string name="settings_floating_panel_needs_permission">需要“显示在其他应用的上层”权限。点按即可允许。</string>
     <string name="settings_floating_panel_unavailable">此设备不提供“显示在其他应用的上层”设置，因此无法使用悬浮面板。</string>
     <string name="settings_floating_panel_needs_service">SonicLibre 在后台运行时显示</string>
-    <string name="settings_start_on_boot">重启后自动启动</string>
+    <string name="settings_start_on_boot">开机自启动</string>
     <string name="settings_start_on_boot_summary">设备开机时启动均衡器，例如每次启动汽车时。部分手机还需要在系统设置中允许 SonicLibre 自启动。</string>
     <string name="settings_background_guide">让 SonicLibre 保持运行</string>
     <string name="settings_background_guide_ok">SonicLibre 的电池优化已关闭。点按查看自启动提示。</string>
@@ -134,13 +134,13 @@
     <string name="guide_not_available">此设备没有这个设置界面。</string>
     <string name="settings_connection">应用到</string>
     <string name="connection_auto">所有音频（推荐）</string>
-    <string name="connection_auto_summary">适用于任何应用，无需在播放器中设置。此设备不支持时，改用会连接的应用。</string>
-    <string name="connection_app_sessions">仅限会连接的应用</string>
-    <string name="connection_app_sessions_summary">仅限会向均衡器公布音频的播放器。如果“所有音频”模式在此设备上造成问题，请使用此选项。</string>
+    <string name="connection_auto_summary">适用于任何应用，无需在播放器中设置。此设备不支持时，改为仅应用到支持连接的应用。</string>
+    <string name="connection_app_sessions">仅限支持连接的应用</string>
+    <string name="connection_app_sessions_summary">仅限会向均衡器开放音频会话的播放器。如果“所有音频”模式在此设备上造成问题，请使用此选项。</string>
     <string name="connection_global_supported">此设备支持“所有音频”。</string>
     <string name="connection_global_unverified">“所有音频”正在使用，但尚未在此设备上确认。</string>
-    <string name="connection_global_unsupported">此设备不支持“所有音频”，改用会连接的应用。</string>
-    <string name="connection_global_unavailable">“所有音频”暂时不可用，改用会连接的应用。</string>
+    <string name="connection_global_unsupported">此设备不支持“所有音频”，已改用支持连接的应用。</string>
+    <string name="connection_global_unavailable">“所有音频”暂时不可用，已改用支持连接的应用。</string>
     <string name="settings_section_backup">预设备份</string>
     <string name="settings_section_about">关于</string>
     <string name="settings_theme">主题</string>
@@ -234,15 +234,15 @@
     <string name="connection_info_status_title">当前状态</string>
     <string name="connection_info_status_stopped">SonicLibre 已停止，均衡器没有应用到任何地方。</string>
     <string name="connection_info_status_global">均衡器已应用到所有音频输出。</string>
-    <string name="connection_info_status_apps">均衡器仅应用到会连接 SonicLibre 的应用。</string>
-    <string name="connection_info_apps_title">已公布音频的应用</string>
-    <string name="connection_info_apps_empty">还没有应用公布音频。请开始播放音乐；如果已在播放，请暂停后再播放一次。</string>
-    <string name="connection_info_apps_empty_global">目前没有。在“所有音频”模式下，所有应用都会被覆盖；公布音频的应用只会列在这里。</string>
+    <string name="connection_info_status_apps">均衡器仅应用到支持连接 SonicLibre 的应用。</string>
+    <string name="connection_info_apps_title">已开放音频会话的应用</string>
+    <string name="connection_info_apps_empty">还没有应用开放音频会话。请开始播放音乐；如果已在播放，请暂停后再播放一次。</string>
+    <string name="connection_info_apps_empty_global">目前没有。在“所有音频”模式下，所有应用都已覆盖；这里只列出开放了音频会话的应用。</string>
     <string name="connection_info_apps_global_note">所有音频已通过全局输出处理，因此这些应用不会另外应用音效（否则均衡器会应用两次）。</string>
     <string name="connection_info_how_title">SonicLibre 如何作用于你的音乐</string>
-    <string name="connection_info_how_body">所有音频：SonicLibre 将均衡器应用到设备的全局音频输出，因此无需在播放器中设置，任何应用都适用。Android 已不再推荐这种方式，所以是否有效取决于设备；SonicLibre 会进行检查，并请你聆听确认一次。\n\n会连接的应用：部分播放器开始播放时会向均衡器公布音频，SonicLibre 便只对该应用应用均衡器。当“所有音频”在设备上无效，或你在“应用到”中选择此方式时使用。</string>
+    <string name="connection_info_how_body">所有音频：SonicLibre 将均衡器应用到设备的全局音频输出，因此无需在播放器中设置，任何应用都适用。Android 已不再推荐这种方式，所以是否有效取决于设备；SonicLibre 会进行检查，并请你聆听确认一次。\n\n支持连接的应用：部分播放器开始播放时会向均衡器开放音频会话，SonicLibre 便只对该应用应用均衡器。当“所有音频”在设备上无效，或你在“应用到”中选择此方式时使用。</string>
     <string name="connection_info_fallback_title">如果某个应用未被覆盖</string>
-    <string name="connection_info_fallback_body">• 只有会公布音频的播放器才能连接。许多音乐播放器会这样做，部分视频和流媒体应用则不会。\n• 部分播放器需要先在设置中开启“均衡器”、“音效”或“使用系统均衡器”等选项才会连接。\n• 播放器在开始播放时公布音频。如果音乐在 SonicLibre 启动前就已播放，请暂停后再播放一次。\n• 如果应用显示“由另一个应用控制”，表示另一个均衡器或厂商音效正在使用同一个音效。对方释放后，SonicLibre 会重新接管。</string>
+    <string name="connection_info_fallback_body">• 只有会开放音频会话的播放器才能连接。许多音乐播放器支持，部分视频和流媒体应用则不支持。\n• 部分播放器需要先在设置中开启“均衡器”、“音效”或“使用系统均衡器”等选项才会连接。\n• 播放器在开始播放时开放音频会话。如果音乐在 SonicLibre 启动前就已播放，请暂停后再播放一次。\n• 如果应用显示“由另一个应用控制”，表示另一个均衡器或厂商音效正在使用同一个音效。对方释放后，SonicLibre 会重新接管。</string>
     <string name="connection_info_limits_title">已知限制</string>
     <string name="connection_info_limits_body">• 在“所有音频”模式下，均衡器也会影响通知、铃声和其他系统声音。\n• 厂商音效（例如 Dolby）和其他均衡器应用可能与 SonicLibre 叠加或冲突。\n• 结果因设备和系统版本而异。系统更新可能改变结果，此时 SonicLibre 会请你再次确认。\n• SonicLibre 从不录制或读取音频内容，因此无法测量结果，由你的耳朵判断。</string>
     <string name="action_back">返回</string>
@@ -260,7 +260,7 @@
     <string name="listening_start">开始</string>
     <string name="listening_close">关闭</string>
     <string name="listening_done_heard">已确认。均衡器在此设备上会应用到所有音频。</string>
-    <string name="listening_done_not_heard">谢谢。SonicLibre 现在只对会连接的应用应用均衡器。你可以在设置中再次检查。</string>
+    <string name="listening_done_not_heard">谢谢。SonicLibre 现在只对支持连接的应用应用均衡器。你可以在设置中再次检查。</string>
     <string name="listening_not_possible_stopped">SonicLibre 已停止。请先启动，再重新检查。</string>
     <string name="listening_not_possible_mode">请先在设置的“应用到”中选择“所有音频”。</string>
     <string name="listening_not_possible_rejected">此设备目前无法使用“所有音频”音效，因此没有可检查的内容。</string>
@@ -279,6 +279,11 @@
     <string name="widget_medium_description">均衡器开关、切换预设和悬浮面板</string>
     <string name="widget_preview_status">均衡器快捷控制</string>
     <string name="widget_status_stopped">已停止</string>
+    <string name="widget_short_unsupported">不支持</string>
+    <string name="widget_short_eq_off">已关闭</string>
+    <string name="widget_short_global">所有音频</string>
+    <string name="widget_short_global_unverified">未确认</string>
+    <string name="widget_short_waiting">等待音乐</string>
     <string name="widget_cd_start">启动 SonicLibre 并开启均衡器</string>
     <string name="widget_cd_eq_on">开启均衡器</string>
     <string name="widget_cd_eq_off">关闭均衡器</string>
