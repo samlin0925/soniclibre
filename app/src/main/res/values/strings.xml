@@ -199,6 +199,25 @@
     <string name="overlay_hidden_hint">Floating button hidden. Turn it back on from the notification or Settings.</string>
 
     <!-- Developer tools (debug builds only, not translated) -->
+    <!-- Connected apps and compatibility -->
+    <string name="connection_info_title">Connected apps and compatibility</string>
+    <string name="connection_info_summary">Where the equalizer applies, and why some apps may not be covered</string>
+    <string name="connection_info_status_title">Right now</string>
+    <string name="connection_info_status_stopped">SonicLibre is stopped, so the equalizer is not applied anywhere.</string>
+    <string name="connection_info_status_global">The equalizer is applied to all audio output.</string>
+    <string name="connection_info_status_apps">The equalizer is applied only to apps that connect to SonicLibre.</string>
+    <string name="connection_info_apps_title">Apps that announced their audio</string>
+    <string name="connection_info_apps_empty">No app has announced its audio yet. Start playing music; if it was already playing, pause and play it again.</string>
+    <string name="connection_info_apps_empty_global">None so far. In all-audio mode every app is covered anyway; apps that announce their audio are only listed here.</string>
+    <string name="connection_info_apps_global_note">All audio is already processed through the global output, so these apps get no separate effect (that would apply the equalizer twice).</string>
+    <string name="connection_info_how_title">How SonicLibre reaches your music</string>
+    <string name="connection_info_how_body">All audio: SonicLibre applies the equalizer to the device\'s global audio output, so it works with any app without settings in the player. Android no longer recommends this method, so whether it works depends on the device; SonicLibre checks it and asks you to confirm it once by listening.\n\nApps that connect: some players announce their audio to equalizers when they start playing. SonicLibre then applies the equalizer to that app only. This is used when all audio does not work on the device, or when you choose it in \"Apply to\".</string>
+    <string name="connection_info_fallback_title">If an app is not covered</string>
+    <string name="connection_info_fallback_body">• Only players that announce their audio can connect. Many music players do; some video and streaming apps do not.\n• Some players connect only after you turn on an option such as \"Equalizer\", \"Audio effects\" or \"Use system equalizer\" in their settings.\n• Players announce their audio when playback starts. If music was already playing before SonicLibre started, pause and play it again.\n• If an app shows \"Another app has control\", another equalizer or the manufacturer\'s sound effects are using the same effect. SonicLibre takes over again when they release it.</string>
+    <string name="connection_info_limits_title">Known limitations</string>
+    <string name="connection_info_limits_body">• In all-audio mode the equalizer also affects notifications, ringtones and other system sounds.\n• Manufacturer sound effects (for example Dolby) and other equalizer apps may add to, or conflict with, SonicLibre.\n• Results differ between devices and system versions. A system update can change them; SonicLibre then asks you to confirm again.\n• SonicLibre never records or reads the audio itself, so it cannot measure the result. Your ears decide.</string>
+    <string name="action_back">Back</string>
+
     <!-- Listening test -->
     <string name="listening_title">Check all-audio support</string>
     <string name="listening_preparing">Getting ready…</string>

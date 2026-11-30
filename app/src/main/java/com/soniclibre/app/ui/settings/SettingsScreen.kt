@@ -53,6 +53,7 @@ import com.soniclibre.app.ui.theme.supportsDynamicColor
 
 @Composable
 fun SettingsScreen(
+    onOpenConnectionInfo: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory),
 ) {
@@ -158,6 +159,11 @@ fun SettingsScreen(
             title = stringResource(R.string.settings_connection),
             summary = connectionSummary(effects.connectionMode, effects.globalSupport),
             onClick = { showConnectionDialog = true },
+        )
+        SettingsItem(
+            title = stringResource(R.string.connection_info_title),
+            summary = stringResource(R.string.connection_info_summary),
+            onClick = onOpenConnectionInfo,
         )
         if (effects.connectionMode == ConnectionMode.Auto) {
             SettingsItem(

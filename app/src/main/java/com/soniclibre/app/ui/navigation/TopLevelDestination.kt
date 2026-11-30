@@ -17,6 +17,10 @@ data object PlayerRoute
 @Serializable
 data object SettingsRoute
 
+/** Connected apps and compatibility notes; a child of Settings. */
+@Serializable
+data object ConnectionInfoRoute
+
 /** Destinations shown in the bottom navigation bar, in display order. */
 enum class TopLevelDestination(
     val route: Any,

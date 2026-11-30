@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.soniclibre.app.ui.connection.ConnectionInfoScreen
 import com.soniclibre.app.ui.equalizer.EqualizerScreen
 import com.soniclibre.app.ui.player.PlayerScreen
 import com.soniclibre.app.ui.presets.PresetsScreen
@@ -23,6 +24,11 @@ fun SonicLibreNavHost(
         composable<EqualizerRoute> { EqualizerScreen() }
         composable<PresetsRoute> { PresetsScreen() }
         composable<PlayerRoute> { PlayerScreen() }
-        composable<SettingsRoute> { SettingsScreen() }
+        composable<SettingsRoute> {
+            SettingsScreen(onOpenConnectionInfo = { navController.navigate(ConnectionInfoRoute) { launchSingleTop = true } })
+        }
+        composable<ConnectionInfoRoute> {
+            ConnectionInfoScreen(onBack = { navController.popBackStack() })
+        }
     }
 }

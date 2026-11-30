@@ -59,6 +59,8 @@ import com.soniclibre.app.ui.common.PresetNameDialog
 import com.soniclibre.app.ui.common.StatusBanner
 import com.soniclibre.app.ui.common.ToggleRow
 import com.soniclibre.app.ui.common.gainLabel
+import com.soniclibre.app.ui.common.labelRes
+import com.soniclibre.app.ui.common.sessionStatusColor
 import com.soniclibre.app.ui.common.messageRes
 import com.soniclibre.app.ui.common.tone
 import com.soniclibre.app.ui.listening.ListeningTestDialog
@@ -285,17 +287,6 @@ private fun SummaryText(text: String, color: Color) {
 
 @Composable
 private fun SessionRow(name: String, status: SessionStatus) {
-    val statusRes = when (status) {
-        SessionStatus.Active -> R.string.session_status_active
-        SessionStatus.NoControl -> R.string.session_status_no_control
-        SessionStatus.Error -> R.string.session_status_error
-        SessionStatus.Bypassed -> R.string.session_status_bypassed
-    }
-    val statusColor = when (status) {
-        SessionStatus.Active -> MaterialTheme.colorScheme.primary
-        SessionStatus.NoControl, SessionStatus.Bypassed -> MaterialTheme.colorScheme.onSurfaceVariant
-        SessionStatus.Error -> MaterialTheme.colorScheme.error
-    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -310,7 +301,7 @@ private fun SessionRow(name: String, status: SessionStatus) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(stringResource(statusRes), style = MaterialTheme.typography.labelLarge, color = statusColor)
+        Text(stringResource(status.labelRes), style = MaterialTheme.typography.labelLarge, color = sessionStatusColor(status))
     }
 }
 

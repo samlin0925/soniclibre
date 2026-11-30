@@ -1,9 +1,13 @@
 package com.soniclibre.app.ui.common
 
 import androidx.annotation.StringRes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.ScopeNotice
+import com.soniclibre.app.domain.model.SessionStatus
 
 /** Message for a [ScopeNotice]; shared by the Equalizer screen and the floating panel. */
 @get:StringRes
@@ -34,3 +38,19 @@ val GlobalSupport.settingsSummaryRes: Int
         GlobalSupport.Unsupported -> R.string.connection_global_unsupported
         GlobalSupport.Unavailable -> R.string.connection_global_unavailable
     }
+
+@get:StringRes
+val SessionStatus.labelRes: Int
+    get() = when (this) {
+        SessionStatus.Active -> R.string.session_status_active
+        SessionStatus.NoControl -> R.string.session_status_no_control
+        SessionStatus.Error -> R.string.session_status_error
+        SessionStatus.Bypassed -> R.string.session_status_bypassed
+    }
+
+@Composable
+fun sessionStatusColor(status: SessionStatus): Color = when (status) {
+    SessionStatus.Active -> MaterialTheme.colorScheme.primary
+    SessionStatus.NoControl, SessionStatus.Bypassed -> MaterialTheme.colorScheme.onSurfaceVariant
+    SessionStatus.Error -> MaterialTheme.colorScheme.error
+}

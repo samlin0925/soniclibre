@@ -22,6 +22,7 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.soniclibre.app.ui.navigation.ConnectionInfoRoute
 import com.soniclibre.app.ui.navigation.PlayerRoute
 import com.soniclibre.app.ui.navigation.SonicLibreNavHost
 import com.soniclibre.app.ui.navigation.TopLevelDestination
@@ -50,7 +51,10 @@ fun SonicLibreApp() {
                 NavigationBar {
                     TopLevelDestination.entries.forEach { destination ->
                         NavigationBarItem(
-                            selected = currentDestination?.isOn(destination.route::class) == true,
+                            selected = currentDestination?.isOn(destination.route::class) == true ||
+                                // Child screens keep their parent tab selected.
+                                (destination == TopLevelDestination.Settings &&
+                                    currentDestination?.isOn(ConnectionInfoRoute::class) == true),
                             onClick = { navController.navigateToTopLevel(destination) },
                             icon = { Icon(painterResource(destination.iconRes), contentDescription = null) },
                             // Single line: with large font scales, labels must not break mid-word.
