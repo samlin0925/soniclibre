@@ -112,3 +112,74 @@
 | Minor | Session 廣播 receiver 必須 exported，任何 App 都能送出假的 session 廣播，最多占用 8 個 session 並淘汰較早的 | Android 音效 session 協定本身的限制（其他 EQ App 也一樣）；只影響後備模式，不會崩潰。記錄為已知事項 |
 | Minor（只有 debug） | 測試訊號 `AudioTrack.write` 失敗時寫入執行緒結束，但狀態仍是「播放中」，要先按停止才能重新播放 | Release 版不包含，不修正 |
 | — | `DataStoreSettingsRepository` 在主執行緒用 `runBlocking` 讀第一筆設定 | 刻意的設計（避免第一個畫面閃出預設主題，檔案很小），維持現狀 |
+
+## 4. UI（模擬器）
+
+**未測試**：電腦上沒有安裝 Android Emulator（2026-12-01 決定先跳過）。手機橫式、平板、車機尺寸、字體縮放、分割畫面的檢查都列在 `docs/MANUAL_TEST_CHECKLIST.md`。不可在使用者手機上用 `wm size`／`wm density`（HyperOS 桌面會永久重新分頁）。
+
+2026-11-30 以前在實機確認過的 UI 項目：四頁導覽、EQ 拖曳、深淺色、字體 200%、九種語言主要頁面截圖。2026-11-30 在實機上用 `wm size` 看過平板 2560×1600／1600×2560 與車機 1920×720／1280×720 的 Navigation Rail 和雙欄版面，之後才發現會打亂 HyperOS 桌面，所以不再使用這個方法。
+
+## 5. 各類別測試狀態總表
+
+依 `prompts/09_TESTING_QA.md` 的分類。「✅ 實機」是 2026-11-29～30 在 Xiaomi 14T Pro 上確認過的；「⏳」是還沒測，原因寫在備註。
+
+| 類別 | 項目 | 狀態 | 備註 |
+|---|---|---|---|
+| Build | 完整建置、Release（R8）、Lint、Kotlin 警告 | ✅ | 第 1 節 |
+| Build | 權限、依賴、APK 大小 | ✅ | 第 1 節 |
+| Unit Test | 純邏輯、Repository、ViewModel | ✅ | 第 2 節，182 項 |
+| Instrumented Test | DataStore、Compose UI、AudioEffect 能力查詢 | ⏳ | 專案還沒有 `androidTest`；需要裝置或模擬器 |
+| Release 版 | R8 後 kotlinx.serialization 實際讀寫 | ⏳ | mapping 已確認保留 serializer；要裝 Release 版實際驗證 |
+| AudioEffect | 初始化、釋放、頻段與增益範圍、啟用停用 | ✅ 實機 | audio_flinger 確認 ACTIVE 與釋放 |
+| AudioEffect | DynamicsProcessing／Equalizer 切換、5／10 段、前級增益、限幅器 | 部分 ✅ 實機 | 切換與重建已確認；前級增益、限幅器的聆聽確認 ⏳ |
+| AudioEffect | 全域優先（2026-11-30 改版後的程式） | ⏳ | 改版前的 session 0 實驗已聆聽確認；改版後的程式未實機測試 |
+| AudioEffect | 聆聽測試、四種全域支援狀態的文字 | ⏳ | 只有 Unit Test |
+| AudioEffect | 廣播後備（多個 App、切歌、暫停、關閉） | ✅ 實機（改版前） | Spotify＋測試訊號；改版後未重測 |
+| AudioEffect | 控制權被搶與恢復、不支援裝置、DynamicsProcessing 失敗時退回 | ⏳ | 測試機無法自然觸發 |
+| 背景服務 | 前景服務、通知按鈕、背景接收廣播 | ✅ 實機 | |
+| 背景服務 | 鎖定螢幕／切換 App 30 分鐘、長時間 2 小時 | ⏳ | |
+| 背景服務 | 被系統終止後重建；重建被拒絕時停止（2026-12-01 修正） | ⏳ | |
+| 浮動面板 | 授權、拖曳、吸附、展開、進階頻段 | ✅ 實機 | |
+| 浮動面板 | 拖曳到移除區關閉、旋轉後位置 | ⏳ | |
+| 桌面小工具 | 放置、同步、服務停止時啟動、App 更新後狀態 | ✅ 實機 | HyperOS |
+| 桌面小工具 | 重開機後、Android 11 以下、平板與車機桌面 | ⏳ | |
+| 開機自動啟動、省電引導 | | ⏳ | |
+| 多語言 | 九種語言主要頁面、語言切換、通知與小工具同步 | ✅ 實機 | 對話框、浮動面板逐語言截圖 ⏳；母語校對 ⏳ |
+| UI | 橫式、平板、車機、分割畫面、字體縮放 | ⏳ | 需要模擬器（第 4 節） |
+| UI | TalkBack | ⏳ | 需要人工操作 |
+| 資料 | 狀態還原、自訂預設、JSON 匯入匯出 | ⏳ | 只有 Unit Test（錯誤 JSON、越界值、超大檔、版本不相容都有 Unit Test） |
+| 相容性 | Spotify、YouTube | ✅ 實機（改版前） | `docs/COMPATIBILITY.md` |
+| 相容性 | YouTube Music、KKBOX、第三個串流 App | ⏳ | 09 要求至少三個 |
+
+## 6. 裝置矩陣
+
+| 裝置 | Android | EQ 引擎 | 頻段數 | BassBoost／Virtualizer | 全域音效支援 | 狀態 |
+|---|---|---|---|---|---|---|
+| Xiaomi 14T Pro（2407FPN8EG，HyperOS 3.0） | 16（API 36） | DynamicsProcessing（Equalizer 也可用） | DynamicsProcessing 5／10 段（App 定義）；Equalizer 的裝置頻段數未記錄 | 未記錄 | ✅ Supported（2026-11-29 實驗程式聆聽確認） | 已測（喇叭輸出；藍牙、有線耳機未測） |
+| Pixel、Samsung 等其他廠牌 | — | — | — | — | — | **未測試**：沒有裝置 |
+| 平板 | — | — | — | — | — | **未測試**：沒有裝置 |
+| 一般 Android 車機 | — | — | — | — | — | **未測試**：沒有裝置 |
+| API 26–27（沒有 DynamicsProcessing） | — | — | — | — | — | **未測試**：沒有裝置 |
+
+下次接上 Xiaomi 14T Pro 時補上 Equalizer 引擎的裝置頻段數與 BassBoost／Virtualizer 支援情況（Settings → Developer tools 或 `dumpsys media.audio_flinger`）。
+
+## 7. 未解決問題
+
+| 嚴重度 | 問題 | 來源 |
+|---|---|---|
+| Major | 2026-11-30 改版後的主要流程（全域優先、聆聽測試、開機自動啟動、拖曳移除）還沒有任何實機測試 | TASKS.md「未測試」 |
+| Minor | 車機矮螢幕（約 1280×480 dp）上 EQ 滑桿要捲動才看得到 | TASKS.md「已知事項」 |
+| Minor | 浮動面板顯示「輕觸檢查」，但面板內沒有檢查按鈕 | TASKS.md「已知事項」，待使用者決定 |
+| Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | TASKS.md「已知事項」，待母語校對 |
+| Minor | 匯出用的 `"wt"` 模式在少數 DocumentsProvider 可能失敗（不會崩潰） | 第 3 節 |
+| Minor | 假的 session 廣播可以占用 session（Android 協定限制） | 第 3 節 |
+
+## 8. 正式發布前風險
+
+1. **全域音效依裝置而異**：只在一台小米手機上確認過。其他廠牌可能完全無效或只部分生效；App 會偵測並請使用者聆聽確認，但不同裝置上的使用體驗還沒驗證過。
+2. **背景存活**：各廠商的省電限制（小米、華為、OPPO、vivo、三星）可能讓服務被終止。省電引導頁面只寫好程式，還沒有在任何一個廠牌上驗證。
+3. **Release 版**：R8 混淆後還沒有實際安裝執行，DataStore 讀寫與 Navigation 路由可能因混淆出錯（mapping 看起來正常）。
+4. **翻譯**：九種語言都是 AI 初稿，沒有母語者校對。
+5. **Virtualizer 已 deprecated（API 35+）**：保留與否還沒決定；未來 Android 版本可能移除。
+6. **商店政策**：`SYSTEM_ALERT_WINDOW` 與 `FOREGROUND_SERVICE_SPECIAL_USE` 上架時都需要說明用途。
+7. **沒有儀器測試**：DataStore、Compose UI 只能靠手動測試，日後修改容易造成回歸。
