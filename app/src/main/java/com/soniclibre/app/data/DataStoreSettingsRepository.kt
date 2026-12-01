@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.data
 
 import android.content.Context
@@ -37,12 +40,18 @@ import java.io.IOException
  * the first frame already uses the saved theme instead of flashing the default one. Changes
  * update the in-memory state at once and are written in the background.
  */
-class DataStoreSettingsRepository(context: Context, private val scope: CoroutineScope) : SettingsRepository {
+class DataStoreSettingsRepository(
+    context: Context,
+    private val scope: CoroutineScope,
+    // Tests use their own file and close the DataStore to read it back like a restarted app.
+    fileName: String = FILE_NAME,
+    dataStoreScope: CoroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
+) : SettingsRepository {
 
     private val dataStore = PreferenceDataStoreFactory.create(
         corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-        scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
-        produceFile = { context.applicationContext.preferencesDataStoreFile(FILE_NAME) },
+        scope = dataStoreScope,
+        produceFile = { context.applicationContext.preferencesDataStoreFile(fileName) },
     )
 
     private val stored = dataStore.data

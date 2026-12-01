@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.data
 
 import android.content.Context
@@ -36,13 +39,16 @@ class DataStorePresetRepository(
     context: Context,
     private val scope: CoroutineScope,
     private val newId: () -> String = { "custom." + UUID.randomUUID() },
+    // Tests use their own file and close the DataStore to read it back like a restarted app.
+    fileName: String = FILE_NAME,
+    dataStoreScope: CoroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
 ) : PresetRepository {
 
     private val dataStore = DataStoreFactory.create(
         serializer = JsonSerializer(StoredPresets.serializer(), defaultValue = StoredPresets()),
         corruptionHandler = ReplaceFileCorruptionHandler { StoredPresets() },
-        scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
-        produceFile = { context.applicationContext.dataStoreFile(FILE_NAME) },
+        scope = dataStoreScope,
+        produceFile = { context.applicationContext.dataStoreFile(fileName) },
     )
 
     private val builtIns: List<Preset> = BuiltInPreset.entries.map { Preset.BuiltIn(it) }
