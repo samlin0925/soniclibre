@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <string name="app_name" translatable="false">SonicLibre</string>
 
@@ -168,13 +170,47 @@
     <string name="language_name_pt_br" translatable="false">Português (Brasil)</string>
     <string name="settings_export_presets">Export custom presets</string>
     <string name="settings_import_presets">Import custom presets</string>
-    <string name="settings_not_available_yet">Not available yet</string>
-    <string name="settings_version">Version</string>
     <string name="settings_license">License</string>
-    <string name="settings_license_summary">Apache License 2.0. Free and open source.</string>
     <string name="settings_privacy">Privacy</string>
     <string name="settings_privacy_summary">SonicLibre does not collect or send any data. It has no internet access.</string>
     <string name="settings_third_party">Third-party licenses</string>
+
+    <!-- About screen. Names, address and legal lines are the same in every language. -->
+    <string name="about_author_name" translatable="false">Sam Lin</string>
+    <string name="about_contact_email" translatable="false">samlin0925@gmail.com</string>
+    <string name="about_copyright" translatable="false">Copyright © 2026 %1$s</string>
+    <string name="about_license_name" translatable="false">GNU General Public License v3.0 or later</string>
+    <string name="about_third_party_license_name" translatable="false">Apache License 2.0</string>
+    <string name="about_protobuf_license_name" translatable="false">BSD 3-Clause License</string>
+    <!-- Required by the Section 7(b) additional term in NOTICE; keep this exact wording. -->
+    <string name="about_original_author" translatable="false">Original author: %1$s</string>
+    <string-array name="about_third_party_components" translatable="false">
+        <item>AndroidX (Jetpack Compose, Material 3, Activity, Core, Lifecycle, Navigation, DataStore) · The Android Open Source Project · Apache License 2.0</item>
+        <item>Material Icons · Google LLC · Apache License 2.0</item>
+        <item>Kotlin Standard Library · JetBrains s.r.o. · Apache License 2.0</item>
+        <item>kotlinx.coroutines, kotlinx.serialization · JetBrains s.r.o. · Apache License 2.0</item>
+        <item>JetBrains Java Annotations · JetBrains s.r.o. · Apache License 2.0</item>
+        <item>Okio · Square, Inc. · Apache License 2.0</item>
+        <item>Guava ListenableFuture · The Guava Authors · Apache License 2.0</item>
+        <item>JSpecify · The JSpecify Authors · Apache License 2.0</item>
+        <item>Protocol Buffers (inside DataStore Preferences) · Google Inc. · BSD 3-Clause License</item>
+    </string-array>
+    <string name="about_email_body" translatable="false">\n\n---\nSonicLibre %1$s\nAndroid %2$s (API %3$d)\n%4$s</string>
+    <string name="about_settings_item">About SonicLibre</string>
+    <string name="about_settings_summary">Version %1$s · developer, contact and license</string>
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_developer_title">Developer</string>
+    <string name="about_developer">Author</string>
+    <string name="about_contact">Contact and feedback</string>
+    <string name="about_license_body">SonicLibre is free software. You may use, study, share and change it for free. If you distribute a modified version, you must publish its source code under the same license, mark it as changed and keep the original author credit (%1$s) on its About screen.</string>
+    <string name="about_no_warranty">To the extent permitted by law, this program comes with no warranty.</string>
+    <string name="about_third_party_body">SonicLibre uses these open-source components:</string>
+    <string name="about_third_party_view">View %1$s</string>
+    <string name="about_license_view">View full license</string>
+    <string name="about_license_english_note">Only the original English text below is legally binding.</string>
+    <string name="about_email_subject">SonicLibre %1$s feedback</string>
+    <string name="about_no_email_app">No email app found. The address has been copied.</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">Equalizer status</string>
@@ -267,6 +303,7 @@
     <string name="connection_info_limits_title">Known limitations</string>
     <string name="connection_info_limits_body">• In all-audio mode the equalizer also affects notifications, ringtones and other system sounds.\n• Manufacturer sound effects (for example Dolby) and other equalizer apps may add to, or conflict with, SonicLibre.\n• Results differ between devices and system versions. A system update can change them; SonicLibre then asks you to confirm again.\n• SonicLibre never records or reads the audio itself, so it cannot measure the result. Your ears decide.</string>
     <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
 
     <!-- Listening test -->
     <string name="listening_title">Check all-audio support</string>

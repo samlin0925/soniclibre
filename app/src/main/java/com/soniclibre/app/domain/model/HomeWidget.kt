@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.domain.model
 
 /** The selected preset as the home widget names it; display names of built-ins come from resources. */

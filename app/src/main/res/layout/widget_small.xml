@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Home widget, small: power button, preset name and where the equalizer applies. The status
      gets two lines so qualifiers such as "not confirmed" are never cut off in long languages.
      Default texts double as the widget picker preview (previewLayout). -->

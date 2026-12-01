@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Virtualizer is deprecated since API 35 in favor of android.media.Spatializer, which is a
 // system-level spatial-audio switch rather than an adjustable effect. Virtualizer is part of the
 // first-release scope and still works on devices that provide it, so it is used only when the

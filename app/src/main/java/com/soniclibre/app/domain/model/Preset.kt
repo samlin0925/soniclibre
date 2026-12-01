@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.domain.model
 
 /** Built-in presets. Display names come from string resources; curves are in [BuiltInPresetCurves]. */

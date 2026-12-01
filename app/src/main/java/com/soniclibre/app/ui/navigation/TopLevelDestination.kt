@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.ui.navigation
 
 import androidx.annotation.DrawableRes
@@ -17,6 +20,10 @@ data object SettingsRoute
 /** Connected apps and compatibility notes; a child of Settings. */
 @Serializable
 data object ConnectionInfoRoute
+
+/** Version, author, contact and license; a child of Settings. */
+@Serializable
+data object AboutRoute
 
 /** Destinations shown in the bottom navigation bar, in display order. */
 enum class TopLevelDestination(

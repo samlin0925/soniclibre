@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Auto Backup rules for Android 11 and lower. Settings and presets are user data and may be backed up. -->
 <full-backup-content>
     <include domain="file" path="datastore/" />

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- 4x2 home widget. Updated only on state changes (updatePeriodMillis = 0). -->
 <!-- previewLayout and targetCell* are read on Android 12+ only; older launchers use
      previewImage and minWidth / minHeight. -->

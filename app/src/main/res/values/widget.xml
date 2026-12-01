@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Home widget styling. Colors follow light / dark mode; Android 12+ uses the system (wallpaper)
      palette and corner radius instead (values-v31). Touch targets are at least 48dp. -->
 <resources>

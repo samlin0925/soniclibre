@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- 简体中文。AI 生成的翻译初稿（2026-11-30），待母语者校对；术语见 docs/GLOSSARY.md。 -->
 <resources>
     <!-- Navigation -->
@@ -153,13 +155,25 @@
     <string name="language_system">跟随系统</string>
     <string name="settings_export_presets">导出自定义预设</string>
     <string name="settings_import_presets">导入自定义预设</string>
-    <string name="settings_not_available_yet">暂未提供</string>
-    <string name="settings_version">版本</string>
     <string name="settings_license">许可</string>
-    <string name="settings_license_summary">Apache License 2.0。免费且开源。</string>
     <string name="settings_privacy">隐私</string>
     <string name="settings_privacy_summary">SonicLibre 不收集或发送任何数据，也没有网络访问权限。</string>
     <string name="settings_third_party">第三方许可</string>
+    <string name="about_settings_item">关于 SonicLibre</string>
+    <string name="about_settings_summary">版本 %1$s · 开发者、联系方式与许可</string>
+    <string name="about_title">关于</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_developer_title">开发者</string>
+    <string name="about_developer">作者</string>
+    <string name="about_contact">联系与反馈</string>
+    <string name="about_license_body">SonicLibre 是自由软件，你可以免费使用、研究、分享和修改。如果分发修改版，必须以相同许可公开源代码、注明已修改，并在“关于”页面保留原作者（%1$s）的署名。</string>
+    <string name="about_no_warranty">在法律允许的范围内，本程序不提供任何担保。</string>
+    <string name="about_third_party_body">SonicLibre 使用以下开源组件：</string>
+    <string name="about_third_party_view">查看 %1$s</string>
+    <string name="about_license_view">查看完整许可协议</string>
+    <string name="about_license_english_note">以下英文原文为唯一具有法律效力的版本。</string>
+    <string name="about_email_subject">SonicLibre %1$s 反馈</string>
+    <string name="about_no_email_app">未找到电子邮件应用，已复制邮箱地址。</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">均衡器状态</string>
@@ -246,6 +260,7 @@
     <string name="connection_info_limits_title">已知限制</string>
     <string name="connection_info_limits_body">• 在“所有音频”模式下，均衡器也会影响通知、铃声和其他系统声音。\n• 厂商音效（例如 Dolby）和其他均衡器应用可能与 SonicLibre 叠加或冲突。\n• 结果因设备和系统版本而异。系统更新可能改变结果，此时 SonicLibre 会请你再次确认。\n• SonicLibre 从不录制或读取音频内容，因此无法测量结果，由你的耳朵判断。</string>
     <string name="action_back">返回</string>
+    <string name="action_close">关闭</string>
 
     <!-- Listening test -->
     <string name="listening_title">检查“所有音频”支持</string>

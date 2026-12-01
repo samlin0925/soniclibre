@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-FileCopyrightText: Google LLC -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later AND Apache-2.0 -->
 <!-- Widget picker preview before Android 12 (Android 12+ shows the real layout via previewLayout):
      a rounded card with the power button and two text lines. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.ui
 
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -32,6 +35,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.soniclibre.app.ui.adaptive.LocalWindowSize
 import com.soniclibre.app.ui.adaptive.WindowSize
+import com.soniclibre.app.ui.navigation.AboutRoute
 import com.soniclibre.app.ui.navigation.ConnectionInfoRoute
 import com.soniclibre.app.ui.navigation.SonicLibreNavHost
 import com.soniclibre.app.ui.navigation.TopLevelDestination
@@ -109,7 +113,7 @@ private fun NavLabel(destination: TopLevelDestination) {
 private fun NavDestination?.isSelected(destination: TopLevelDestination): Boolean {
     if (this == null) return false
     if (isOn(destination.route::class)) return true
-    return destination == TopLevelDestination.Settings && isOn(ConnectionInfoRoute::class)
+    return destination == TopLevelDestination.Settings && (isOn(ConnectionInfoRoute::class) || isOn(AboutRoute::class))
 }
 
 private fun NavDestination.isOn(route: kotlin.reflect.KClass<*>): Boolean = hierarchy.any { it.hasRoute(route) }

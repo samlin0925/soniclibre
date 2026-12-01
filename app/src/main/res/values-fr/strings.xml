@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Français. Ébauche de traduction générée par IA (2026-11-30), à faire relire par un locuteur natif. Termes dans docs/GLOSSARY.md. -->
 <resources>
     <!-- Navigation -->
@@ -159,13 +161,25 @@
     <string name="language_system">Langue du système</string>
     <string name="settings_export_presets">Exporter les préréglages personnalisés</string>
     <string name="settings_import_presets">Importer des préréglages personnalisés</string>
-    <string name="settings_not_available_yet">Pas encore disponible</string>
-    <string name="settings_version">Version</string>
     <string name="settings_license">Licence</string>
-    <string name="settings_license_summary">Apache License 2.0. Gratuit et open source.</string>
     <string name="settings_privacy">Confidentialité</string>
     <string name="settings_privacy_summary">SonicLibre ne collecte ni n’envoie aucune donnée. Il n’a pas accès à Internet.</string>
     <string name="settings_third_party">Licences tierces</string>
+    <string name="about_settings_item">À propos de SonicLibre</string>
+    <string name="about_settings_summary">Version %1$s · développeur, contact et licence</string>
+    <string name="about_title">À propos</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_developer_title">Développeur</string>
+    <string name="about_developer">Auteur</string>
+    <string name="about_contact">Contact et commentaires</string>
+    <string name="about_license_body">SonicLibre est un logiciel libre. Vous pouvez l’utiliser, l’étudier, le partager et le modifier gratuitement. Si vous distribuez une version modifiée, vous devez publier son code source sous la même licence, indiquer qu’elle a été modifiée et conserver la mention de l’auteur original (%1$s) dans l’écran À propos.</string>
+    <string name="about_no_warranty">Dans les limites permises par la loi, ce programme est fourni sans aucune garantie.</string>
+    <string name="about_third_party_body">SonicLibre utilise les composants open source suivants :</string>
+    <string name="about_third_party_view">Afficher %1$s</string>
+    <string name="about_license_view">Voir la licence complète</string>
+    <string name="about_license_english_note">Seul le texte original en anglais ci-dessous fait foi.</string>
+    <string name="about_email_subject">Commentaires sur SonicLibre %1$s</string>
+    <string name="about_no_email_app">Aucune app de messagerie trouvée. L’adresse a été copiée.</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">État de l’égaliseur</string>
@@ -262,6 +276,7 @@
     <string name="connection_info_limits_title">Limites connues</string>
     <string name="connection_info_limits_body">• En mode « Tout l’audio », l’égaliseur s’applique aussi aux notifications, sonneries et autres sons du système.\n• Les effets sonores du fabricant (par exemple Dolby) et d’autres applis d’égaliseur peuvent s’ajouter à SonicLibre ou entrer en conflit avec lui.\n• Les résultats varient selon l’appareil et la version du système. Une mise à jour du système peut les modifier ; SonicLibre vous demande alors de confirmer à nouveau.\n• SonicLibre n’enregistre ni ne lit jamais l’audio lui-même ; il ne peut donc pas mesurer le résultat. Vos oreilles décident.</string>
     <string name="action_back">Retour</string>
+    <string name="action_close">Fermer</string>
 
     <!-- Listening test -->
     <string name="listening_title">Vérifier la prise en charge de tout l’audio</string>

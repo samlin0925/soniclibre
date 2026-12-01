@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <lint>
     <issue id="NewerVersionAvailable">
         <!-- Kept at the kotlinx-coroutines version AndroidX resolves for the app, so unit tests run

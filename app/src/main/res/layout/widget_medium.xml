@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Home widget, medium: status on top; previous preset, power, next preset and the floating
      panel (or open app) buttons below. Each button sits in an equal-width cell. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

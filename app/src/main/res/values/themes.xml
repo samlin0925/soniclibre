@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <!-- Window theme only; all in-app styling is done by Compose Material 3. -->
     <style name="Theme.SonicLibre" parent="android:Theme.Material.Light.NoActionBar">

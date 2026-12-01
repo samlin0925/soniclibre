@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-FileCopyrightText: Google LLC -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later AND Apache-2.0 -->
 <!-- Widget picker preview of the 4x2 widget before Android 12 and on launchers that ignore
      previewLayout (for example HyperOS): status lines above previous / power / next / panel. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

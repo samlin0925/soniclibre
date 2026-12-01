@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- 繁體中文（台灣）。AI 產生的翻譯初稿（2026-11-30），待母語者校對；術語見 docs/GLOSSARY.md。 -->
 <resources>
     <!-- Navigation -->
@@ -153,13 +155,25 @@
     <string name="language_system">使用系統語言</string>
     <string name="settings_export_presets">匯出自訂預設集</string>
     <string name="settings_import_presets">匯入自訂預設集</string>
-    <string name="settings_not_available_yet">尚未提供</string>
-    <string name="settings_version">版本</string>
     <string name="settings_license">授權</string>
-    <string name="settings_license_summary">Apache License 2.0。免費的開放原始碼軟體。</string>
     <string name="settings_privacy">隱私權</string>
     <string name="settings_privacy_summary">SonicLibre 不會收集或傳送任何資料，也沒有網路存取權限。</string>
     <string name="settings_third_party">第三方授權</string>
+    <string name="about_settings_item">關於 SonicLibre</string>
+    <string name="about_settings_summary">版本 %1$s · 開發者、聯絡方式與授權</string>
+    <string name="about_title">關於</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_developer_title">開發者</string>
+    <string name="about_developer">作者</string>
+    <string name="about_contact">聯絡與意見回饋</string>
+    <string name="about_license_body">SonicLibre 是自由軟體，你可以免費使用、研究、分享及修改。若要散布修改版，必須以相同授權公開原始碼、標明已修改，並在「關於」頁面保留原作者（%1$s）的標示。</string>
+    <string name="about_no_warranty">在法律允許的範圍內，本程式不提供任何擔保。</string>
+    <string name="about_third_party_body">SonicLibre 使用下列開放原始碼元件：</string>
+    <string name="about_third_party_view">查看 %1$s</string>
+    <string name="about_license_view">查看完整授權條款</string>
+    <string name="about_license_english_note">以下英文原文為唯一具法律效力的版本。</string>
+    <string name="about_email_subject">SonicLibre %1$s 意見回饋</string>
+    <string name="about_no_email_app">找不到電子郵件 App，已複製信箱地址。</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">等化器狀態</string>
@@ -246,6 +260,7 @@
     <string name="connection_info_limits_title">已知限制</string>
     <string name="connection_info_limits_body">• 在「所有音訊」模式下，等化器也會影響通知音、鈴聲和其他系統音效。\n• 原廠音效（例如 Dolby）和其他等化器 App 可能會與 SonicLibre 效果疊加或互相衝突。\n• 實際效果會因裝置與系統版本而異。系統更新後效果可能改變，屆時 SonicLibre 會請你再確認一次。\n• SonicLibre 不會錄製或讀取音訊內容，因此無法量測實際效果，請以你的耳朵為準。</string>
     <string name="action_back">返回</string>
+    <string name="action_close">關閉</string>
 
     <!-- Listening test -->
     <string name="listening_title">檢查「所有音訊」支援</string>

@@ -4,7 +4,7 @@
 
 - 所有翻譯目前都是 **AI 產生的初稿（2026-11-30）**，待母語者校對，見 [TRANSLATION_REVIEW.md](TRANSLATION_REVIEW.md)。
 - 單位符號 Hz、kHz、dB 在所有語言中保持不變；數字的小數點符號依語系格式化（例如德文 `1,5 kHz`）。
-- `SonicLibre`、`Dolby`、`Android`、`Apache License 2.0` 及品牌名稱（Xiaomi、Huawei）不翻譯。
+- `SonicLibre`、`Dolby`、`Android`、`Apache License 2.0`、`GNU General Public License` 及品牌名稱（Xiaomi、Huawei）不翻譯。
 
 ## 核心用語
 

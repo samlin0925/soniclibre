@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- 日本語。AI が生成した翻訳の初稿（2026-11-30）。ネイティブスピーカーによる校正待ち。用語は docs/GLOSSARY.md を参照。 -->
 <resources>
     <!-- Navigation -->
@@ -153,13 +155,25 @@
     <string name="language_system">システムに従う</string>
     <string name="settings_export_presets">カスタムプリセットをエクスポート</string>
     <string name="settings_import_presets">カスタムプリセットをインポート</string>
-    <string name="settings_not_available_yet">まだ利用できません</string>
-    <string name="settings_version">バージョン</string>
     <string name="settings_license">ライセンス</string>
-    <string name="settings_license_summary">Apache License 2.0。無料のオープンソースです。</string>
     <string name="settings_privacy">プライバシー</string>
     <string name="settings_privacy_summary">SonicLibre はデータを収集・送信しません。インターネットにもアクセスしません。</string>
     <string name="settings_third_party">サードパーティのライセンス</string>
+    <string name="about_settings_item">SonicLibre について</string>
+    <string name="about_settings_summary">バージョン %1$s · 開発者、連絡先、ライセンス</string>
+    <string name="about_title">このアプリについて</string>
+    <string name="about_version">バージョン %1$s</string>
+    <string name="about_developer_title">開発者</string>
+    <string name="about_developer">作者</string>
+    <string name="about_contact">お問い合わせ・フィードバック</string>
+    <string name="about_license_body">SonicLibre はフリーソフトウェアです。無料で使用、研究、共有、改変できます。改変版を配布する場合は、同じライセンスでソースコードを公開し、改変したことを明記し、「このアプリについて」画面に原作者（%1$s）の表示を残す必要があります。</string>
+    <string name="about_no_warranty">法律で認められる範囲において、本プログラムは無保証です。</string>
+    <string name="about_third_party_body">SonicLibre は以下のオープンソース コンポーネントを使用しています：</string>
+    <string name="about_third_party_view">%1$s を表示</string>
+    <string name="about_license_view">ライセンス全文を表示</string>
+    <string name="about_license_english_note">法的に有効なのは以下の英語の原文のみです。</string>
+    <string name="about_email_subject">SonicLibre %1$s フィードバック</string>
+    <string name="about_no_email_app">メールアプリが見つかりません。アドレスをコピーしました。</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">イコライザーの状態</string>
@@ -246,6 +260,7 @@
     <string name="connection_info_limits_title">既知の制限</string>
     <string name="connection_info_limits_body">• 「すべてのオーディオ」モードでは、通知音、着信音などのシステム音にもイコライザーがかかります。\n• メーカーのサウンドエフェクト（Dolby など）や他のイコライザーアプリは、SonicLibre と重なったり競合したりすることがあります。\n• 結果はデバイスやシステムのバージョンによって異なります。システムアップデートで変わることがあり、その場合 SonicLibre は再確認をお願いします。\n• SonicLibre はオーディオを録音したり読み取ったりしないため、結果を測定できません。判断するのはあなたの耳です。</string>
     <string name="action_back">戻る</string>
+    <string name="action_close">閉じる</string>
 
     <!-- Listening test -->
     <string name="listening_title">「すべてのオーディオ」の対応を確認</string>

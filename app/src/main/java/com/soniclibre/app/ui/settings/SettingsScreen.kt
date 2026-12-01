@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.ui.settings
 
 import android.content.ActivityNotFoundException
@@ -58,6 +61,7 @@ import com.soniclibre.app.ui.theme.supportsDynamicColor
 @Composable
 fun SettingsScreen(
     onOpenConnectionInfo: () -> Unit,
+    onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory),
 ) {
@@ -195,13 +199,10 @@ fun SettingsScreen(
             PresetBackupSection()
 
             SectionHeader(R.string.settings_section_about)
-            SettingsItem(title = stringResource(R.string.settings_version), summary = BuildConfig.VERSION_NAME)
-            SettingsItem(title = stringResource(R.string.settings_license), summary = stringResource(R.string.settings_license_summary))
-            SettingsItem(title = stringResource(R.string.settings_privacy), summary = stringResource(R.string.settings_privacy_summary))
             SettingsItem(
-                title = stringResource(R.string.settings_third_party),
-                summary = stringResource(R.string.settings_not_available_yet),
-                enabled = false,
+                title = stringResource(R.string.about_settings_item),
+                summary = stringResource(R.string.about_settings_summary, BuildConfig.VERSION_NAME),
+                onClick = onOpenAbout,
             )
 
             if (BuildConfig.DEBUG) {
