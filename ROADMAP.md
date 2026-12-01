@@ -13,14 +13,15 @@ The features in [CHANGELOG.md](CHANGELOG.md) under "Unreleased", plus:
 
 ## After 0.1.0
 
-Being considered; not decided yet:
+Planned:
 
 - F-Droid listing (metadata, and checking whether builds can be made reproducible)
+- Quick Settings tile to turn the equalizer on and off
+
+Being considered; not decided yet:
+
 - Export of selected custom presets (currently all are exported)
-- Previous/next preset buttons in the notification
-- Larger touch targets for head units
-- Quick Settings tile
-- Home screen widgets that follow the app's Dynamic Color setting
+- Larger touch targets for head units, after testing in cars
 - Fine-tuning the built-in preset curves by listening
 
 ## Not planned
