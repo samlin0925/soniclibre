@@ -11,7 +11,7 @@
 | 工具鏈 | AGP 9.5.3、Kotlin 2.4.21、Gradle 9.9.3 |
 | 開發機 | Windows 10 Pro 19045 |
 | 實機 | 2026-11-30 檢查過的實機：Xiaomi 14T Pro（2407FPN8EG，Android 16／API 36，HyperOS）；2026-12-01 沒有接上實機 |
-| 模擬器 | 未安裝 Android Emulator 套件，SDK 只有空的 `android-37.0/google_apis_playstore` 目錄，目前無法使用 |
+| 模擬器 | 2026-12-01 安裝 Emulator 37.3.10 與 `system-images;android-36;google_apis;x86_64`，AVD `SonicLibre_Phone`（Pixel 7，1080×2400、420 dpi），WHPX 加速可開機；在這台筆電上開機約 2～5 分鐘且同時建置時很慢，UI 檢查暫緩 |
 
 ## 1. 建置與靜態檢查（2026-12-01）
 
@@ -115,7 +115,7 @@
 
 ## 4. UI（模擬器）
 
-**未測試**：電腦上沒有安裝 Android Emulator（2026-12-01 決定先跳過）。手機橫式、平板、車機尺寸、字體縮放、分割畫面的檢查都列在 `docs/MANUAL_TEST_CHECKLIST.md`。不可在使用者手機上用 `wm size`／`wm density`（HyperOS 桌面會永久重新分頁）。
+**未測試**：2026-12-01 已安裝模擬器並確認可開機（見「測試環境」），但在這台筆電上太慢，決定暫緩，尚未安裝 App、尚未截圖。手機橫式、平板、車機尺寸、字體縮放、分割畫面的檢查都列在 `docs/MANUAL_TEST_CHECKLIST.md`。不可在使用者手機上用 `wm size`／`wm density`（HyperOS 桌面會永久重新分頁）。
 
 2026-11-30 以前在實機確認過的 UI 項目：四頁導覽、EQ 拖曳、深淺色、字體 200%、九種語言主要頁面截圖。2026-11-30 在實機上用 `wm size` 看過平板 2560×1600／1600×2560 與車機 1920×720／1280×720 的 Navigation Rail 和雙欄版面，之後才發現會打亂 HyperOS 桌面，所以不再使用這個方法。
 
@@ -128,7 +128,7 @@
 | Build | 完整建置、Release（R8）、Lint、Kotlin 警告 | ✅ | 第 1 節 |
 | Build | 權限、依賴、APK 大小 | ✅ | 第 1 節 |
 | Unit Test | 純邏輯、Repository、ViewModel | ✅ | 第 2 節，182 項 |
-| Instrumented Test | DataStore、Compose UI、AudioEffect 能力查詢 | ⏳ | 專案還沒有 `androidTest`；需要裝置或模擬器 |
+| Instrumented Test | DataStore、Compose UI、AudioEffect 能力查詢 | ⏳ | 2026-12-01 已寫 DataStore 與 Compose 對話框測試（`app/src/androidTest`），可編譯但未在裝置上執行；AudioEffect 能力查詢未寫 |
 | Release 版 | R8 後 kotlinx.serialization 實際讀寫 | ⏳ | mapping 已確認保留 serializer；要裝 Release 版實際驗證 |
 | AudioEffect | 初始化、釋放、頻段與增益範圍、啟用停用 | ✅ 實機 | audio_flinger 確認 ACTIVE 與釋放 |
 | AudioEffect | DynamicsProcessing／Equalizer 切換、5／10 段、前級增益、限幅器 | 部分 ✅ 實機 | 切換與重建已確認；前級增益、限幅器的聆聽確認 ⏳ |
@@ -168,7 +168,7 @@
 | 嚴重度 | 問題 | 來源 |
 |---|---|---|
 | Major | 2026-11-30 改版後的主要流程（全域優先、聆聽測試、開機自動啟動、拖曳移除）還沒有任何實機測試 | TASKS.md「未測試」 |
-| Minor | 車機矮螢幕（約 1280×480 dp）上 EQ 滑桿要捲動才看得到 | TASKS.md「已知事項」 |
+| Minor | 車機矮螢幕（約 1280×480 dp）上 EQ 滑桿要捲動才看得到 | 2026-12-01 已改程式（600 dp 短視窗門檻、狀態移到右欄），畫面待驗證 |
 | Minor | 浮動面板顯示「輕觸檢查」，但面板內沒有檢查按鈕 | TASKS.md「已知事項」，待使用者決定 |
 | Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | TASKS.md「已知事項」，待母語校對 |
 | Minor | 匯出用的 `"wt"` 模式在少數 DocumentsProvider 可能失敗（不會崩潰） | 第 3 節 |
