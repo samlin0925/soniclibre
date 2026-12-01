@@ -21,7 +21,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -35,6 +39,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.soniclibre.app.ui.adaptive.LocalWindowSize
 import com.soniclibre.app.ui.adaptive.WindowSize
+import com.soniclibre.app.ui.listening.ListeningTestDialog
 import com.soniclibre.app.ui.navigation.AboutRoute
 import com.soniclibre.app.ui.navigation.ConnectionInfoRoute
 import com.soniclibre.app.ui.navigation.SonicLibreNavHost
@@ -44,9 +49,20 @@ import com.soniclibre.app.ui.navigation.TopLevelDestination
  * Root composable: measures the window, provides [LocalWindowSize], and shows the navigation as a
  * bottom bar (compact width) or a side rail (wide or short windows: tablets, landscape phones,
  * head units).
+ *
+ * [listeningTestRequests] goes up when the floating panel's Check button opens the app; each new
+ * value shows the listening test over whatever screen is open.
  */
 @Composable
-fun SonicLibreApp() {
+fun SonicLibreApp(listeningTestRequests: Int = 0) {
+    var showListeningTest by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(listeningTestRequests) {
+        if (listeningTestRequests > 0) showListeningTest = true
+    }
+    if (showListeningTest) {
+        ListeningTestDialog(onDismiss = { showListeningTest = false })
+    }
+
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination

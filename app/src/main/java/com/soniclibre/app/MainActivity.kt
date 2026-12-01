@@ -5,6 +5,7 @@ package com.soniclibre.app
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
@@ -17,6 +18,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soniclibre.app.domain.model.ThemeMode
@@ -32,6 +35,10 @@ class MainActivity : ComponentActivity() {
     // missing when notifications are off.
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
+    // Goes up each time the floating panel asks for the listening test. Not saved: after a
+    // configuration change the dialog keeps its own saved visibility, and must not reopen.
+    private var listeningTestRequests by mutableIntStateOf(0)
+
     /** Android 8–12: apply the in-app language (Android 13+ does it itself). */
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLocales.wrap(newBase))
@@ -41,7 +48,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val settingsRepository = container.settingsRepository
-        if (savedInstanceState == null) requestNotificationPermissionIfNeeded()
+        if (savedInstanceState == null) {
+            requestNotificationPermissionIfNeeded()
+            handleIntent(intent)
+        }
 
         setContent {
             val settings by settingsRepository.settings.collectAsStateWithLifecycle()
@@ -61,7 +71,7 @@ class MainActivity : ComponentActivity() {
             }
 
             SonicLibreTheme(darkTheme = darkTheme, dynamicColor = settings.dynamicColor) {
-                SonicLibreApp()
+                SonicLibreApp(listeningTestRequests = listeningTestRequests)
             }
         }
     }
@@ -74,6 +84,15 @@ class MainActivity : ComponentActivity() {
         container.serviceLauncher.startIfWanted()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        if (intent?.action == ACTION_CHECK_ALL_AUDIO) listeningTestRequests++
+    }
+
     private fun requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val permission = Manifest.permission.POST_NOTIFICATIONS
@@ -82,9 +101,17 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private companion object {
+    companion object {
+        private const val ACTION_CHECK_ALL_AUDIO = "com.soniclibre.app.action.CHECK_ALL_AUDIO"
+
         // Default scrims used by enableEdgeToEdge for 3-button navigation.
-        val LIGHT_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
-        val DARK_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+        private val LIGHT_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
+        private val DARK_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+
+        /** Opens the app with the all-audio listening test shown; usable from a non-activity context. */
+        fun checkAllAudioIntent(context: Context): Intent =
+            Intent(context, MainActivity::class.java)
+                .setAction(ACTION_CHECK_ALL_AUDIO)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
 }

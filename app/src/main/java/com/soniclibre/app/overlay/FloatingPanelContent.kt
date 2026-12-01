@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.soniclibre.app.MainActivity
 import com.soniclibre.app.R
 import com.soniclibre.app.SonicLibreApplication
 import com.soniclibre.app.domain.model.AppliedLevel
@@ -192,6 +193,7 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
                 }
             }
             // Stopped never shows here: the panel exists only while the service runs.
+            val context = LocalContext.current
             scopeNotices(effects).filter { it != ScopeNotice.Stopped }.forEach { notice ->
                 // Hints (unconfirmed, not connected) are not errors.
                 val color = if (notice.tone == BannerTone.Info) {
@@ -200,6 +202,17 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
                     MaterialTheme.colorScheme.error
                 }
                 Text(stringResource(notice.messageRes), style = MaterialTheme.typography.bodyMedium, color = color)
+                if (notice == ScopeNotice.GlobalUnverified) {
+                    // The message says "Tap Check". The test is a dialog in the app, so open it there.
+                    TextButton(
+                        onClick = {
+                            onCollapse()
+                            context.startActivity(MainActivity.checkAllAudioIntent(context))
+                        },
+                    ) {
+                        Text(stringResource(R.string.action_check))
+                    }
+                }
             }
             ToggleRow(
                 title = stringResource(R.string.eq_enable),
