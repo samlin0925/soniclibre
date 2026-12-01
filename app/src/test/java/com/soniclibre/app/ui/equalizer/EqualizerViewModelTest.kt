@@ -10,6 +10,7 @@ import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
 import com.soniclibre.app.ui.FakeAudioEffectsRepository
 import com.soniclibre.app.ui.MainDispatcherRule
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -22,6 +23,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class EqualizerViewModelTest {
     @get:Rule
     val main = MainDispatcherRule()

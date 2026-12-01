@@ -9,6 +9,7 @@ import com.soniclibre.app.domain.model.ListeningTest
 import com.soniclibre.app.ui.FakeAudioEffectsRepository
 import com.soniclibre.app.ui.MainDispatcherRule
 import com.soniclibre.app.ui.listening.ListeningTestStep.Reason
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
@@ -18,6 +19,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class ListeningTestViewModelTest {
     @get:Rule
     val main = MainDispatcherRule()
