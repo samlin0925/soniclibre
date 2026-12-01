@@ -91,6 +91,7 @@ keyPassword=...
    - `versionName` 改成新版本（例如 `0.1.0`）；
    - `versionCode` 加 1（每個發布的 APK 都加 1，含 pre-release；見 CONTRIBUTING.md）。
 3. 在 `CHANGELOG.md` 把 `## [Unreleased]` 的內容移到 `## [0.1.0] - YYYY-MM-DD`，並留下空的 `## [Unreleased]`。
+   同時為 F-Droid 新增 `fastlane/metadata/android/<語言>/changelogs/<versionCode>.txt`（每種語言一份，500 字元以內）。
 4. 提交並推送：`git commit -m "chore(release): 0.1.0"`。
 5. 建立並推送 tag：
 
@@ -150,7 +151,81 @@ apksigner verify --print-certs SonicLibre-v0.1.0.apk
 - 確認沒有 `*.jks`、`*.keystore`、`keystore.properties`、`local.properties` 被追蹤：`git ls-files | grep -iE "jks|keystore|local.properties"`。
 - 確認 Release 說明列出支援範圍、已知限制（全域音效依裝置而異、後備模式只涵蓋送出 session 廣播的播放器、不支援 Android Auto／AAOS）與 `docs/COMPATIBILITY.md` 連結。這些內容來自 CHANGELOG 的版本章節，寫 CHANGELOG 時就要包含。
 
-## 尚未處理
+## F-Droid
 
-- F-Droid：`fastlane/metadata/android/<locale>/` 與 Reproducible Build 評估（見 ROADMAP.md）。
-- Google Play：第一版不處理。
+### Metadata（在本 repository）
+
+`fastlane/metadata/android/<語言>/`，F-Droid 建置時直接讀取：
+
+| 檔案 | 限制 |
+|---|---|
+| `title.txt` | 50 字元 |
+| `short_description.txt` | 80 字元 |
+| `full_description.txt` | 4000 字元，可用簡單 HTML（`<b>`、`<i>`、`<ul><li>`） |
+| `changelogs/<versionCode>.txt` | 500 字元，每個版本一份 |
+| `images/icon.png` | 512×512；沒有時使用 APK 內的圖示 |
+| `images/phoneScreenshots/1.png`… | 手機截圖；另有 `sevenInchScreenshots`、`tenInchScreenshots`（平板）、`featureGraphic.png`（1024×500） |
+
+目前有 `en-US`（沒有對應語言時的預設）與 `zh-TW`。其他七種語言等翻譯校對後再加入（目錄名稱 `zh-CN`、`ja-JP`、`ko-KR`、`es-ES`、`fr-FR`、`de-DE`、`pt-BR`）。內容與 README 的功能、限制一致，修改時兩邊一起改。
+
+**尚缺**：截圖（待模擬器 UI 檢查或實機）與正式圖示。
+
+### Reproducible Build 評估（2026-12-01）
+
+目標是讓 F-Droid 自行建置後與 GitHub Release 的 APK 比對，一致時直接發布**我們簽章**的 APK。好處是使用者可在 GitHub 版與 F-Droid 版之間直接更新（簽章相同），F-Droid 也不需要另外保管金鑰。
+
+已處理或確認：
+
+- `dependenciesInfo { includeInApk = false }`：AGP 預設把以 Google 金鑰加密的依賴清單放進簽章區塊，F-Droid 不接受（2026-12-01 已關閉）。
+- `.gitattributes` 統一 LF，Windows 與 Linux 取出的原始碼相同。
+- APK 內檔案時間固定為 1981-01-01；`META-INF/version-control-info.textproto` 只含 commit hash，同一個 tag 結果相同。
+- 同一台電腦（Windows、Temurin 21）`clean` 後建置兩次，未簽章 Release APK 的 SHA-256 完全相同。
+- 不使用 NDK（沒有原生程式碼）、沒有專有依賴、沒有追蹤或網路功能，不會被標 Anti-Features。
+
+尚未確認（**未測試**）：
+
+- **跨環境**是否一致：需要比對 F-Droid 建置伺服器（Debian、OpenJDK）與 GitHub Actions 的輸出。可先下載兩次 CI 產物或與本機建置比較；不一致時用 `diffoscope` 找差異。已知風險：`assets/dexopt/baseline.prof`（ART 設定檔）在部分 AGP 版本曾有不穩定的排序。
+- F-Droid 建置環境是否已支援 Gradle 9.9.3、JDK 21 與 `platforms;android-37.2`；不支援時要在 build recipe 中安裝或等候更新。
+
+### 提交到 fdroiddata（第一次發布後）
+
+F-Droid 的 build recipe 放在 [fdroiddata](https://gitlab.com/fdroid/fdroiddata) 的 `metadata/com.soniclibre.app.yml`，以 Merge Request 提交。草稿：
+
+```yaml
+Categories:
+  - Multimedia  # 依 fdroiddata 目前的分類清單確認
+License: GPL-3.0-or-later
+AuthorName: Sam Lin
+SourceCode: https://github.com/OWNER/soniclibre
+IssueTracker: https://github.com/OWNER/soniclibre/issues
+Changelog: https://github.com/OWNER/soniclibre/blob/main/CHANGELOG.md
+
+AutoName: SonicLibre
+
+RepoType: git
+Repo: https://github.com/OWNER/soniclibre.git
+Binaries: https://github.com/OWNER/soniclibre/releases/download/v%v/SonicLibre-v%v.apk
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    subdir: app
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: <簽章憑證 SHA-256，小寫、不含冒號>
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1
+```
+
+- 提交前用 `fdroid lint` 與 `fdroid build -v -l com.soniclibre.app`（[fdroidserver](https://gitlab.com/fdroid/fdroidserver)）在本機或 Docker 試建。
+- 有 `Binaries` 與 `AllowedAPKSigningKeys` 時，F-Droid 會比對建置結果，不一致就不發布該版本。
+- `UpdateCheckMode: Tags` 讓 F-Droid 在新 tag 出現時自動加入新版本。
+
+## Google Play
+
+第一版不處理（見 ROADMAP.md）。

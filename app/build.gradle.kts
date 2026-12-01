@@ -102,6 +102,13 @@ android {
         buildConfig = true
     }
 
+    dependenciesInfo {
+        // AGP otherwise adds a dependency list encrypted with Google's key to the APK signing
+        // block. F-Droid rejects it because nobody else can read it, and it is not needed.
+        includeInApk = false
+        includeInBundle = false
+    }
+
     bundle {
         // The in-app language picker needs every language in the install, not only the device's.
         language {

@@ -1,0 +1,9 @@
+First public version.
+
+- System-wide equalizer: all audio where the device supports it, otherwise apps that announce their audio session
+- 5 or 10 bands, preamp, limiter, Bass Boost and Virtualizer
+- Built-in and custom presets, JSON import and export
+- Notification, floating panel and two home screen widgets
+- Optional start after restart
+- Layouts for phones, tablets and head units
+- Nine languages

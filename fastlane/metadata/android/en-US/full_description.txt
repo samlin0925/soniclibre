@@ -1,0 +1,34 @@
+SonicLibre is a free, open-source equalizer that runs in the background and shapes the sound of whatever you are listening to. You don't need to pick a player first: open the app and adjust the EQ.
+
+No ads, no in-app purchases, no account, no internet permission, and it does not collect any data.
+
+<b>Features</b>
+
+<ul>
+<li><b>All audio first.</b> SonicLibre applies the equalizer to the device's global output when the device supports it, and falls back to apps that announce their audio session when it does not. It always shows where the EQ is actually applied.</li>
+<li><b>Equalizer:</b> 5 or 10 bands (DynamicsProcessing on Android 9 and later, the device's Equalizer on Android 8), preamp, limiter, Bass Boost and Virtualizer where the device supports them.</li>
+<li><b>Presets:</b> built-in curves, your own presets, and JSON import and export.</li>
+<li><b>Quick controls:</b> a notification, a floating panel over other apps, and two home screen widgets.</li>
+<li><b>Start after restart</b> (optional), useful on head units that start with the car.</li>
+<li><b>Adaptive layout</b> for phones, tablets and wide, short head unit screens.</li>
+<li><b>Nine languages:</b> English, 繁體中文, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil).</li>
+</ul>
+
+<b>Limitations</b>
+
+<ul>
+<li>Whether the EQ reaches all audio depends on the device. Android lets apps request it, but some manufacturers ignore or limit it. SonicLibre checks what it can and asks you to confirm once by listening; it never records audio to check.</li>
+<li>When all-audio EQ is not available, only players that announce their audio session are covered. Start SonicLibre before playing, or pause and play again.</li>
+<li>Android Auto and Android Automotive OS are not supported. SonicLibre works on head units that run regular Android.</li>
+</ul>
+
+<b>Permissions</b>
+
+<ul>
+<li>Change audio settings: apply the audio effects.</li>
+<li>Foreground service and notifications: keep the equalizer running in the background and show its controls.</li>
+<li>Display over other apps (optional): the floating panel.</li>
+<li>Run at startup (optional, off by default): start after the device restarts.</li>
+</ul>
+
+SonicLibre is licensed under GPL-3.0-or-later.

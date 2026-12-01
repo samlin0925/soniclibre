@@ -17,6 +17,7 @@ path = [
     ".vscode/**",
     "NOTICE",
     "config/allowed-licenses.json",
+    "fastlane/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Sam Lin"
