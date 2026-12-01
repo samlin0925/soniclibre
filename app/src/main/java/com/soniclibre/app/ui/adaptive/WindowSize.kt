@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.ui.adaptive
 
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -31,8 +34,12 @@ data class WindowSize(val widthDp: Float, val heightDp: Float) {
     /** Equalizer: bands on one side, the other controls on the other side. */
     val useTwoPanes: Boolean get() = width == SizeClass.Expanded || (width == SizeClass.Medium && height == SizeClass.Compact)
 
-    /** Short window: hide the curve and size the band sliders to fit without scrolling. */
-    val isShort: Boolean get() = height == SizeClass.Compact
+    /**
+     * Short window: hide the curve and size the band sliders to fit without scrolling. Taller
+     * than the compact height class, so head units around 480–600 dp tall (for example
+     * 1920×720 px at 240 dpi) also keep the sliders on the first screen.
+     */
+    val isShort: Boolean get() = heightDp < SHORT_HEIGHT_DP
 
     companion object {
         /** A typical portrait phone, used for previews and before the first measurement. */
@@ -46,6 +53,9 @@ data class WindowSize(val widthDp: Float, val heightDp: Float) {
  */
 fun bandSliderHeightDp(availableHeightDp: Float, reservedDp: Float): Float =
     (availableHeightDp - reservedDp).coerceIn(MIN_SLIDER_DP, MAX_SLIDER_DP)
+
+/** Below this height the curve and full-height sliders no longer fit on the first screen. */
+const val SHORT_HEIGHT_DP = 600f
 
 /** Below this a slider is hard to operate precisely. */
 const val MIN_SLIDER_DP = 96f

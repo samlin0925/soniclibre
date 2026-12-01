@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.ui.adaptive
 
 import org.junit.Assert.assertEquals
@@ -65,6 +68,18 @@ class WindowSizeTest {
         // 1920x720 px at mdpi: very wide and short.
         val wide = WindowSize(1920f, 720f)
         assertTrue(wide.useTwoPanes)
+    }
+
+    @Test
+    fun headUnits_belowShortHeight_fitSlidersToScreen() {
+        // 1920x720 px at 240 dpi is 1280x480 dp; the window is a little shorter than the screen.
+        val hdpiWide = WindowSize(1232f, 456f)
+        assertTrue(hdpiWide.isShort)
+        // 1024x600 px at mdpi minus the status bar: medium height class, still short for the EQ.
+        val mdpi = WindowSize(944f, 576f)
+        assertEquals(SizeClass.Medium, mdpi.height)
+        assertTrue(mdpi.isShort)
+        assertFalse(WindowSize(1280f, SHORT_HEIGHT_DP).isShort)
     }
 
     @Test

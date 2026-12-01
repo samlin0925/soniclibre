@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sam Lin
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package com.soniclibre.app.ui.equalizer
 
 import androidx.compose.foundation.clickable
@@ -109,22 +112,27 @@ fun EqualizerScreen(
         ) {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
 
-            ScopeBanners(effects, onStart = viewModel::startService, onCheck = { showListeningTest = true })
-
-            ConnectionSummary(effects)
+            val status: @Composable () -> Unit = {
+                ScopeBanners(effects, onStart = viewModel::startService, onCheck = { showListeningTest = true })
+                ConnectionSummary(effects)
+            }
 
             if (windowSize.useTwoPanes) {
                 // Bands on one side, everything else on the other: no switching between pages.
+                // Status goes on the right so the sliders start right below the title on short
+                // windows such as head units.
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Column(modifier = Modifier.weight(1.2f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         bands()
                     }
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        status()
                         controls()
                         effectsCards()
                     }
                 }
             } else {
+                status()
                 controls()
                 bands()
                 effectsCards()
@@ -249,7 +257,7 @@ private fun EffectCards(state: EqualizerUiState, viewModel: EqualizerViewModel) 
     )
 }
 
-/** Title, banner, card padding, labels and the reset button above and below the sliders. */
+/** Title, page and card padding, labels and the reset button above and below the sliders. */
 private const val SHORT_WINDOW_RESERVED_DP = 190f
 
 /** Where the EQ applies and what is wrong, if anything (see [scopeNotices]); never overstated. */
