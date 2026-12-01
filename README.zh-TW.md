@@ -28,6 +28,23 @@ SonicLibre 在背景運作，調整你正在聽的聲音。不需要先選擇播
 
 權限與資料處理請見 [PRIVACY.md](PRIVACY.md)。
 
+## 下載與驗證
+
+正式發布後，已簽章的 APK 會放在 [GitHub Releases](https://github.com/OWNER/soniclibre/releases)，每個 APK 附有 `.sha256` 校驗檔。自行建置的 Debug 版與正式版簽章不同，彼此切換時需要先解除安裝。
+
+驗證下載的檔案：
+
+```sh
+sha256sum -c SonicLibre-vX.Y.Z.apk.sha256          # Windows：Get-FileHash SonicLibre-vX.Y.Z.apk -Algorithm SHA256
+apksigner verify --print-certs SonicLibre-vX.Y.Z.apk  # apksigner 在 Android SDK 的 build-tools 內
+```
+
+`Signer #1 certificate SHA-256 digest` 必須是：
+
+```
+（第一次發布時公布）
+```
+
 ## 從原始碼建置
 
 需要 JDK 17 以上（專案使用 Temurin 21），以及含 platform 37 的 Android SDK。
@@ -45,7 +62,7 @@ APK 會產生在 `app/build/outputs/apk/debug/app-debug.apk`。其他常用工�
 | `./gradlew test` | Unit Test |
 | `./gradlew lint` | Android Lint（缺少翻譯視為錯誤） |
 | `./gradlew connectedDebugAndroidTest` | 在已連接的裝置或模擬器上執行儀器測試 |
-| `./gradlew assembleRelease` | Release 版（設定簽章前為未簽署） |
+| `./gradlew assembleRelease` | Release 版（未設定簽章金鑰時為未簽署，見 [docs/RELEASE.md](docs/RELEASE.md)） |
 
 ## 安裝到 Android 車機（側載）
 
@@ -56,6 +73,10 @@ APK 會產生在 `app/build/outputs/apk/debug/app-debug.apk`。其他常用工�
    沒有檔案管理器時，開啟 USB 偵錯（或無線偵錯），從電腦執行 `adb install app-debug.apk`。
 3. 打開 SonicLibre 一次。Android 只會把「開機完成」通知送給至少開啟過一次的 App。
 4. 在 SonicLibre 的**設定**中，若要每次發動車子都自動執行，開啟**開機時自動啟動**，並依照**讓 SonicLibre 持續執行**關閉它的電池最佳化。
+
+## 參與貢獻
+
+歡迎回報問題、提供裝置測試結果與修正翻譯。請見 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）、[開發藍圖](ROADMAP.md)與[行為準則](CODE_OF_CONDUCT.md)。安全性問題請依 [SECURITY.md](SECURITY.md) 私下回報。版本變更記錄在 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 授權
 
@@ -72,6 +93,6 @@ SonicLibre 是自由軟體，採用 [GNU General Public License v3.0 or later](L
 
 ## 聯絡
 
-意見回饋與問題回報：請使用 App 內的**設定 > 關於 SonicLibre > 聯絡與意見回饋**。
+意見回饋：請使用 App 內的**設定 > 關於 SonicLibre > 聯絡與意見回饋**。問題回報與功能建議：[GitHub Issues](https://github.com/OWNER/soniclibre/issues)。
 
 （英文版 [README.md](README.md) 為主要版本；兩者內容不一致時以英文版為準。）

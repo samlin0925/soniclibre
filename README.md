@@ -28,6 +28,23 @@ SonicLibre runs in the background and shapes the sound of whatever you are liste
 
 See [PRIVACY.md](PRIVACY.md) for permissions and data handling (in Traditional Chinese).
 
+## Download and verify
+
+When released, signed APKs will be on the [GitHub Releases](https://github.com/OWNER/soniclibre/releases) page, each with a `.sha256` checksum file. Debug builds you make yourself cannot be updated to a release build (or the reverse) without uninstalling first, because they are signed differently.
+
+To check a download:
+
+```sh
+sha256sum -c SonicLibre-vX.Y.Z.apk.sha256          # Windows: Get-FileHash SonicLibre-vX.Y.Z.apk -Algorithm SHA256
+apksigner verify --print-certs SonicLibre-vX.Y.Z.apk  # apksigner is in the Android SDK build-tools
+```
+
+The `Signer #1 certificate SHA-256 digest` must be:
+
+```
+(published with the first release)
+```
+
 ## Build from source
 
 You need JDK 17 or later (the project uses Temurin 21) and the Android SDK with platform 37.
@@ -45,7 +62,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Other useful 
 | `./gradlew test` | Unit tests |
 | `./gradlew lint` | Android Lint (missing translations are errors) |
 | `./gradlew connectedDebugAndroidTest` | Instrumented tests on a connected device or emulator |
-| `./gradlew assembleRelease` | Release build (unsigned until signing is set up) |
+| `./gradlew assembleRelease` | Release build (unsigned unless a signing key is configured, see [docs/RELEASE.md](docs/RELEASE.md)) |
 
 ## Install on an Android head unit (sideloading)
 
@@ -56,6 +73,10 @@ Most head units have no Google Play, so you install the APK directly:
    If there is no file manager, enable USB debugging (or wireless debugging) and run `adb install app-debug.apk` from a computer.
 3. Open SonicLibre once. Android only sends the "boot completed" event to apps that have been opened at least once.
 4. In SonicLibre, go to **Settings**, turn on **Start after restart** if you want it to run every time the car starts, and follow **Keep SonicLibre running** to turn off battery optimization for it.
+
+## Contributing
+
+Bug reports, device test results and translation fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](ROADMAP.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
@@ -72,4 +93,4 @@ Third-party components (AndroidX, Kotlin, kotlinx, Okio, Material Icons and othe
 
 ## Contact
 
-Feedback and bug reports: use **Settings > About SonicLibre > Contact and feedback** in the app.
+Feedback: use **Settings > About SonicLibre > Contact and feedback** in the app. Bug reports and feature requests: [GitHub Issues](https://github.com/OWNER/soniclibre/issues).

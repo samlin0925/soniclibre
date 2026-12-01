@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Sam Lin
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Feature request
+description: Suggest an idea for SonicLibre.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check ROADMAP.md first. SonicLibre will stay free, with no ads, accounts, network access or tracking, and does not use root, Shizuku, Android Auto or Android Automotive OS.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried

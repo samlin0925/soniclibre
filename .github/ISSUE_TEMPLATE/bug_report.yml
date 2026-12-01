@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 Sam Lin
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Bug report
+description: Something does not work as described.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do **not** report security vulnerabilities here; see SECURITY.md.
+        Before reporting that the EQ has no effect, please read "Requirements and limitations" in the README and docs/COMPATIBILITY.md: some devices and apps do not allow third-party effects.
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      description: Manufacturer and model, e.g. Xiaomi 14T Pro (2407FPN8EG). For a head unit, also the brand and screen resolution.
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version and system
+      description: e.g. Android 16, HyperOS 3.0. Found in Settings → About phone.
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: SonicLibre version
+      description: Shown in Settings → About SonicLibre.
+    validations:
+      required: true
+  - type: dropdown
+    id: bands
+    attributes:
+      label: Number of EQ bands shown
+      options:
+        - "5"
+        - "10"
+        - Other (say below)
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: '"Apply to" setting and status'
+      description: Settings → Connected apps and compatibility.
+      options:
+        - All audio (confirmed)
+        - All audio (not confirmed)
+        - All audio not supported on this device
+        - Only apps that connect
+        - Don't know
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: Music app
+      description: The app you were listening with, e.g. Spotify, YouTube Music.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open SonicLibre
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or other details
+      description: Screenshots help. Please remove anything personal before attaching.

@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to SonicLibre are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The release workflow copies the section for each version into the GitHub Release notes.
+
+## [Unreleased]
+
+First public version, planned as 0.1.0.
+
+### Added
+
+- System-wide equalizer that runs in the background: applied to the device's global output when the device supports it, with a fallback to apps that announce their audio session. The app always shows where the EQ is actually applied, and asks you to confirm all-audio support once by listening.
+- 5 or 10 bands with DynamicsProcessing (Android 9 and later) or the device's Equalizer (Android 8), with preamp, limiter, Bass Boost and Virtualizer where the device supports them.
+- Built-in presets, custom presets, and JSON import and export of custom presets.
+- Persistent notification with EQ on/off, floating panel and stop controls.
+- Floating panel over other apps, with a draggable button that can be dismissed by dragging it to the bottom of the screen.
+- Two home screen widgets (2×1 switch and 4×2 controls).
+- Optional start after restart, and guidance for battery optimization and manufacturer auto-start settings.
+- Adaptive layout for phones, tablets and wide, short head unit screens.
+- Nine languages: English, Traditional Chinese, Simplified Chinese, Japanese, Korean, Spanish, French, German and Brazilian Portuguese, with an in-app language setting.
+- About screen with license, original author attribution and third-party licenses.
+
+### Known limitations
+
+- Whether all-audio EQ works depends on the device and its system version. SonicLibre detects what it can and tells you; on devices without it, only players that announce their audio session are covered.
+- Android Auto and Android Automotive OS are not supported.
+- All translations other than English are machine-generated drafts awaiting native review.

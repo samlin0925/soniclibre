@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Sam Lin
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Update PRs for Gradle dependencies (gradle/libs.versions.toml) and the
+# SHA-pinned GitHub Actions. Every new dependency version still needs a
+# review of its license and changelog before merging (see CONTRIBUTING.md).
+# Dependabot does not propose pre-releases while the current version is stable.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      androidx:
+        patterns: ["androidx.*"]
+      kotlin:
+        patterns: ["org.jetbrains.kotlin*", "org.jetbrains.kotlinx*"]
+    commit-message:
+      prefix: "build(deps)"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci(deps)"

@@ -16,10 +16,18 @@ path = [
     ".gitattributes",
     ".vscode/**",
     "NOTICE",
+    "config/allowed-licenses.json",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Sam Lin"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Contributor Covenant 2.1, adapted with this project's contact method.
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = "2014 Contributor Covenant contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
 
 # Verbatim license texts shown in the About screen and kept at the repository root.
 [[annotations]]
