@@ -51,6 +51,7 @@
     <string name="eq_enable">이퀄라이저</string>
     <string name="eq_no_bands">SonicLibre가 오디오에 연결되면 여기에 이퀄라이저 밴드가 표시됩니다.</string>
     <string name="eq_reset">0 dB로 재설정</string>
+    <string name="eq_band_changed">%1$s: %2$s → %3$s</string>
     <string name="eq_advanced">고급</string>
     <string name="eq_engine_dynamics">엔진: 다이내믹스 프로세싱</string>
     <string name="eq_engine_equalizer">엔진: 기기 이퀄라이저</string>

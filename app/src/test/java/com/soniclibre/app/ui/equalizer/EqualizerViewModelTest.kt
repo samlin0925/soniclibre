@@ -19,6 +19,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -74,7 +75,64 @@ class EqualizerViewModelTest {
     }
 
     @Test
-    fun reset_bandCount_andPreset_dropPendingDrag() = runTest(main.dispatcher) {
+    fun finishingDrag_offersUndoWithStartLevel() = runTest(main.dispatcher) {
+        effects.state.value = effects.state.value.copy(isModified = false)
+        viewModel.onBandLevelChange(1, 600)
+        viewModel.onBandLevelChange(1, 900)
+        viewModel.onBandLevelChangeFinished(1)
+        runCurrent()
+        val edit = viewModel.lastBandEdit.value
+        assertEquals(BandEdit(1, 1_000, fromLevel = 300, toLevel = 900, wasModified = false), edit)
+
+        viewModel.undoBandEdit(edit!!)
+        assertEquals(listOf(Triple(1, 300, false)), effects.bandLevelRestores)
+        assertNull(viewModel.lastBandEdit.value)
+    }
+
+    @Test
+    fun finishingDrag_backToStart_offersNoUndo() = runTest(main.dispatcher) {
+        viewModel.onBandLevelChange(1, 900)
+        viewModel.onBandLevelChange(1, 300)
+        viewModel.onBandLevelChangeFinished(1)
+        runCurrent()
+        assertNull(viewModel.lastBandEdit.value)
+    }
+
+    @Test
+    fun undo_staleEdit_isIgnored() = runTest(main.dispatcher) {
+        viewModel.onBandLevelChange(0, 500)
+        viewModel.onBandLevelChangeFinished(0)
+        val first = viewModel.lastBandEdit.value!!
+        viewModel.onBandLevelChange(2, 100)
+        viewModel.onBandLevelChangeFinished(2)
+        runCurrent()
+
+        viewModel.undoBandEdit(first)
+        viewModel.dismissBandEdit(first)
+        assertTrue(effects.bandLevelRestores.isEmpty())
+        assertEquals(2, viewModel.lastBandEdit.value?.bandIndex)
+    }
+
+    @Test
+    fun presetResetAndSave_dropUndo() = runTest(main.dispatcher) {
+        viewModel.onBandLevelChange(0, 500)
+        viewModel.onBandLevelChangeFinished(0)
+        viewModel.selectPreset(BuiltInPreset.Classical.id)
+        assertNull(viewModel.lastBandEdit.value)
+
+        viewModel.onBandLevelChange(0, 500)
+        viewModel.onBandLevelChangeFinished(0)
+        viewModel.resetBands()
+        assertNull(viewModel.lastBandEdit.value)
+
+        viewModel.onBandLevelChange(0, 500)
+        viewModel.onBandLevelChangeFinished(0)
+        viewModel.saveCurrentAsPreset("Mine")
+        assertNull(viewModel.lastBandEdit.value)
+    }
+
+    @Test
+    fun reset_bandCount_andPreset_dropPendingDrag()= runTest(main.dispatcher) {
         collectState()
         viewModel.onBandLevelChange(0, 500)
         viewModel.resetBands()

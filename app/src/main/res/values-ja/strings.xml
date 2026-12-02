@@ -51,6 +51,7 @@
     <string name="eq_enable">イコライザー</string>
     <string name="eq_no_bands">SonicLibre がオーディオに接続すると、ここにイコライザーのバンドが表示されます。</string>
     <string name="eq_reset">0 dB にリセット</string>
+    <string name="eq_band_changed">%1$s：%2$s → %3$s</string>
     <string name="eq_advanced">詳細設定</string>
     <string name="eq_engine_dynamics">エンジン: ダイナミクス処理</string>
     <string name="eq_engine_equalizer">エンジン: デバイスのイコライザー</string>

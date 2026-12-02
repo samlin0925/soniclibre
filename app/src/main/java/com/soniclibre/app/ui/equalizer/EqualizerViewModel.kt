@@ -39,6 +39,17 @@ data class EqualizerUiState(
             effects.status != EffectStatus.Error
 }
 
+/** A finished band drag, kept so it can be undone. [wasModified] is the preset state before it. */
+data class BandEdit(
+    val bandIndex: Int,
+    val frequencyHz: Int,
+    val fromLevel: Int,
+    val toLevel: Int,
+    val wasModified: Boolean,
+)
+
+private data class DragStart(val frequencyHz: Int, val level: Int, val wasModified: Boolean)
+
 class EqualizerViewModel(
     private val effects: AudioEffectsRepository,
     private val presetRepository: PresetRepository,
@@ -48,6 +59,14 @@ class EqualizerViewModel(
 
     // Levels being dragged: shown immediately, written to the effect at most every WRITE_INTERVAL_MS.
     private val dragOverrides = MutableStateFlow<Map<Int, Int>>(emptyMap())
+
+    // Where each running drag started, for undo.
+    private val dragStarts = mutableMapOf<Int, DragStart>()
+
+    private val _lastBandEdit = MutableStateFlow<BandEdit?>(null)
+
+    /** The last finished band drag that changed the level, offered for undo until dismissed. */
+    val lastBandEdit: StateFlow<BandEdit?> = _lastBandEdit
 
     val uiState: StateFlow<EqualizerUiState> =
         combine(effects.state, presetRepository.presets, dragOverrides, ::buildState)
@@ -81,17 +100,39 @@ class EqualizerViewModel(
     }
 
     fun onBandLevelChange(bandIndex: Int, levelMillibel: Int) {
+        if (bandIndex !in dragOverrides.value) {
+            val state = effects.state.value
+            state.bands.getOrNull(bandIndex)?.let { band ->
+                dragStarts[bandIndex] = DragStart(band.centerFrequencyHz, band.levelMillibel, state.isModified)
+            }
+        }
         dragOverrides.update { it + (bandIndex to levelMillibel) }
     }
 
     fun onBandLevelChangeFinished(bandIndex: Int) {
+        val start = dragStarts.remove(bandIndex)
         val finalLevel = dragOverrides.value[bandIndex] ?: return
         effects.setBandLevel(bandIndex, finalLevel)
         dragOverrides.update { it - bandIndex }
+        if (start != null && start.level != finalLevel) {
+            _lastBandEdit.value = BandEdit(bandIndex, start.frequencyHz, start.level, finalLevel, start.wasModified)
+        }
+    }
+
+    /** Puts back the level from before [lastBandEdit]; ignored when that edit is no longer the last one. */
+    fun undoBandEdit(edit: BandEdit) {
+        if (_lastBandEdit.value != edit) return
+        _lastBandEdit.value = null
+        effects.restoreBandLevel(edit.bandIndex, edit.fromLevel, edit.wasModified)
+    }
+
+    /** The undo offer for [edit] timed out or was dismissed. */
+    fun dismissBandEdit(edit: BandEdit) {
+        _lastBandEdit.compareAndSet(edit, null)
     }
 
     fun resetBands() {
-        dragOverrides.value = emptyMap()
+        clearPendingEdits()
         effects.resetBands()
     }
 
@@ -100,8 +141,8 @@ class EqualizerViewModel(
     fun setLimiterEnabled(enabled: Boolean) = effects.setLimiterEnabled(enabled)
 
     fun setBandCount(bandCount: Int) {
-        // Band indices change meaning with the layout, so drop any pending drag.
-        dragOverrides.value = emptyMap()
+        // Band indices change meaning with the layout, so drop any pending drag and undo.
+        clearPendingEdits()
         effects.setBandCount(bandCount)
     }
 
@@ -115,14 +156,21 @@ class EqualizerViewModel(
 
     fun selectPreset(presetId: String) {
         val preset = presetRepository.presets.value.firstOrNull { it.id == presetId } ?: return
-        dragOverrides.value = emptyMap()
+        clearPendingEdits()
         effects.selectPreset(preset)
     }
 
     /** Saves the current curve and preamp as a new custom preset and selects it. [name] must be validated. */
     fun saveCurrentAsPreset(name: String) {
         val preset = presetRepository.createCustom(name, effects.state.value.toPresetCurve())
+        _lastBandEdit.value = null
         effects.selectPreset(preset)
+    }
+
+    private fun clearPendingEdits() {
+        dragOverrides.value = emptyMap()
+        dragStarts.clear()
+        _lastBandEdit.value = null
     }
 
     private fun buildState(

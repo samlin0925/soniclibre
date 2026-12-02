@@ -52,6 +52,7 @@
     <string name="eq_enable">Equalizer</string>
     <string name="eq_no_bands">Die Equalizer-Bänder erscheinen hier, sobald SonicLibre mit Audio verbunden ist.</string>
     <string name="eq_reset">Auf 0 dB zurücksetzen</string>
+    <string name="eq_band_changed">%1$s: %2$s → %3$s</string>
     <string name="eq_advanced">Erweitert</string>
     <string name="eq_engine_dynamics">Engine: Dynamikverarbeitung</string>
     <string name="eq_engine_equalizer">Engine: Geräte-Equalizer</string>

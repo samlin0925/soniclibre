@@ -20,6 +20,7 @@ class FakeAudioEffectsRepository(
     override val state = MutableStateFlow(initial)
 
     val bandLevelWrites = mutableListOf<Pair<Int, Int>>()
+    val bandLevelRestores = mutableListOf<Triple<Int, Int, Boolean>>()
     val selectedPresets = mutableListOf<Preset>()
     val listeningPhases = mutableListOf<Boolean?>()
     val listeningResults = mutableListOf<Boolean?>()
@@ -35,6 +36,10 @@ class FakeAudioEffectsRepository(
 
     override fun setBandLevel(bandIndex: Int, levelMillibel: Int) {
         bandLevelWrites += bandIndex to levelMillibel
+    }
+
+    override fun restoreBandLevel(bandIndex: Int, levelMillibel: Int, isModified: Boolean) {
+        bandLevelRestores += Triple(bandIndex, levelMillibel, isModified)
     }
 
     override fun resetBands() {

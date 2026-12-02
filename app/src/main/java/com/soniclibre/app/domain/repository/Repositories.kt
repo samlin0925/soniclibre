@@ -26,6 +26,12 @@ interface AudioEffectsRepository {
     /** [levelMillibel] is clamped to the device range by the implementation. */
     fun setBandLevel(bandIndex: Int, levelMillibel: Int)
 
+    /**
+     * Undo of a band change: sets the level like [setBandLevel] and puts back whether the curve
+     * counted as modified, so undoing the only change shows the preset as unmodified again.
+     */
+    fun restoreBandLevel(bandIndex: Int, levelMillibel: Int, isModified: Boolean)
+
     fun resetBands()
 
     /** [millibel] is clamped to the engine range; ignored when the engine has no preamp. */

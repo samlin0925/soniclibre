@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalSlider
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -32,10 +31,11 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.EqualizerBand
 import com.soniclibre.app.ui.common.frequencyLabel
 import com.soniclibre.app.ui.common.gainLabel
-import com.soniclibre.app.ui.common.rememberControlledSliderState
 import kotlin.math.roundToInt
 
 /** Draws the current EQ curve. Points are centered in equal-width columns to line up with [BandSliders]. */
@@ -145,25 +145,14 @@ fun BandSliders(
     }
 }
 
+/** "1 kHz: +2.0 dB → +5.5 dB", offered with an undo action after a band drag. */
+@Composable
+internal fun bandEditMessage(edit: BandEdit): String = stringResource(
+    R.string.eq_band_changed,
+    frequencyLabel(edit.frequencyHz),
+    gainLabel(edit.fromLevel),
+    gainLabel(edit.toLevel),
+)
+
 /** Snaps to 0.1 dB (10 mB), which is finer than any device step and keeps labels tidy. */
 private fun snapLevel(value: Float): Int = (value / 10f).roundToInt() * 10
-
-/** Material 3 vertical slider running bottom (min) to top (max), driven by [value]. */
-@Composable
-private fun BandSlider(
-    value: Float,
-    onValueChange: (Float) -> Unit,
-    onValueChangeFinished: () -> Unit,
-    valueRange: ClosedFloatingPointRange<Float>,
-    enabled: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    VerticalSlider(
-        state = rememberControlledSliderState(value, valueRange),
-        onValueChange = onValueChange,
-        onValueChangeFinished = onValueChangeFinished,
-        topToBottom = false,
-        enabled = enabled,
-        modifier = modifier,
-    )
-}

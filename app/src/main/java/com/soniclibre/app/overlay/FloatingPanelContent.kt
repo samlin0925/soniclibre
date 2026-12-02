@@ -28,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -63,6 +64,8 @@ import com.soniclibre.app.ui.common.presetName
 import com.soniclibre.app.ui.equalizer.BandSliders
 import com.soniclibre.app.ui.equalizer.EqualizerViewModel
 import com.soniclibre.app.ui.equalizer.PreampSlider
+import com.soniclibre.app.ui.equalizer.bandEditMessage
+import kotlinx.coroutines.delay
 import com.soniclibre.app.ui.equalizer.StrengthEffectCard
 import com.soniclibre.app.ui.theme.SonicLibreTheme
 
@@ -246,6 +249,24 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
                     onLevelChangeFinished = viewModel::onBandLevelChangeFinished,
                     sliderHeight = 160.dp,
                 )
+                // No snackbar in an overlay window: offer the undo inline for a few seconds.
+                val lastBandEdit by viewModel.lastBandEdit.collectAsStateWithLifecycle()
+                lastBandEdit?.let { edit ->
+                    LaunchedEffect(edit) {
+                        delay(UNDO_TIMEOUT_MS)
+                        viewModel.dismissBandEdit(edit)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            bandEditMessage(edit),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = { viewModel.undoBandEdit(edit) }) {
+                            Text(stringResource(R.string.action_undo))
+                        }
+                    }
+                }
                 TextButton(
                     onClick = viewModel::resetBands,
                     enabled = controllable,
@@ -286,6 +307,8 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
         }
     }
 }
+
+private const val UNDO_TIMEOUT_MS = 5_000L
 
 /** Presets as horizontally scrolling chips; none is selected after manual changes. */
 @Composable

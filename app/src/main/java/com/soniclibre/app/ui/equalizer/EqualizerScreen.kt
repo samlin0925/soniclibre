@@ -30,6 +30,11 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -85,6 +90,8 @@ fun EqualizerScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var showSaveDialog by rememberSaveable { mutableStateOf(false) }
     var showListeningTest by rememberSaveable { mutableStateOf(false) }
+    val lastBandEdit by viewModel.lastBandEdit.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
     val effects = state.effects
 
     val windowSize = LocalWindowSize.current
@@ -137,6 +144,18 @@ fun EqualizerScreen(
                 bands()
                 effectsCards()
             }
+        }
+
+        SnackbarHost(snackbarHostState, modifier = Modifier.align(Alignment.BottomCenter))
+    }
+
+    // After a band drag, offer to undo it: a slip of the finger is easy to take back.
+    lastBandEdit?.let { edit ->
+        val message = bandEditMessage(edit)
+        val undoLabel = stringResource(R.string.action_undo)
+        LaunchedEffect(edit) {
+            val result = snackbarHostState.showSnackbar(message, actionLabel = undoLabel, duration = SnackbarDuration.Short)
+            if (result == SnackbarResult.ActionPerformed) viewModel.undoBandEdit(edit) else viewModel.dismissBandEdit(edit)
         }
     }
 

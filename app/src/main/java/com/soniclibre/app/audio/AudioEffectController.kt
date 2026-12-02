@@ -259,6 +259,16 @@ class AudioEffectController(
         }
     }
 
+    override fun restoreBandLevel(bandIndex: Int, levelMillibel: Int, isModified: Boolean) {
+        scope.launch {
+            val caps = capabilities ?: return@launch
+            if (bandIndex !in settings.bandLevels.indices) return@launch
+            settings = settings.withBandLevel(bandIndex, levelMillibel, caps).copy(isModified = isModified)
+            forEachSession("restoreBandLevel") { it.eq?.setBandLevel(bandIndex, settings.bandLevels[bandIndex]) }
+            publish()
+        }
+    }
+
     override fun resetBands() = update({ withBandsReset() }) {
         it.eq?.applyAll(settings)
     }
