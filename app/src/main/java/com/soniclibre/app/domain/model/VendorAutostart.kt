@@ -12,7 +12,7 @@ data class ComponentRef(val packageName: String, val className: String)
  * user allows it there. The screens are not public APIs and move between system versions, so
  * every candidate may be missing; callers try them in order and fall back to the app details.
  *
- * None of the entries has been verified on a device yet (see TASKS.md).
+ * None of the entries has been verified on a device yet (see .ai/TASKS.md).
  */
 object VendorAutostart {
 

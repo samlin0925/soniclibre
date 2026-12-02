@@ -5,7 +5,7 @@ package com.soniclibre.app.domain.model
 
 /**
  * Curves of the built-in presets as "frequency -> gain", independent of any device or engine
- * (see prompts/06). Applied by remapping onto the active engine's bands with [BandCurve].
+ * (see prompts/06_PRESETS_STORAGE.md in commit 84cabfc). Applied by remapping onto the active engine's bands with [BandCurve].
  *
  * Values are the starting points from the spec (max +6 dB to limit clipping) and still need
  * fine-tuning by ear on real devices.
