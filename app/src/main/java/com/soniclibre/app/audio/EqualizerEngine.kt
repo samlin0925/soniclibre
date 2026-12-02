@@ -52,6 +52,10 @@ internal class EqualizerEngine(private val newAudioSessionId: () -> Int) : EqEng
             eq.setBandLevel(index.toShort(), levelMillibel.toShort())
         }
 
+        // Some devices round to their own step (the Xiaomi 14T Pro stores whole dB).
+        override fun readBandLevels(): List<Int> =
+            (0 until capabilities.bandCount).map { eq.getBandLevel(it.toShort()).toInt() }
+
         override fun setPreamp(millibel: Int) = Unit
 
         override fun setLimiterEnabled(enabled: Boolean) = Unit

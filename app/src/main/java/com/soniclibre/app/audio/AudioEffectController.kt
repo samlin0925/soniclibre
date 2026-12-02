@@ -762,6 +762,7 @@ class AudioEffectController(
         }
         val targets = if (active) effectTargets() else emptyList()
         val attached = targets.any { it.eq != null }
+        val shownLevels = caps?.let { appliedBandLevels(targets, it) } ?: settings.bandLevels
         val status = when {
             !anyEqListed -> EffectStatus.Unsupported
             caps == null -> EffectStatus.Error
@@ -774,7 +775,7 @@ class AudioEffectController(
             status = status,
             equalizerEnabled = settings.equalizerEnabled,
             bands = caps?.centerFrequenciesHz?.mapIndexed { i, hz ->
-                EqualizerBand(hz, settings.bandLevels.getOrElse(i) { 0 })
+                EqualizerBand(hz, shownLevels.getOrElse(i) { 0 })
             }.orEmpty(),
             minLevelMillibel = caps?.minLevelMillibel ?: 0,
             maxLevelMillibel = caps?.maxLevelMillibel ?: 0,
@@ -808,6 +809,24 @@ class AudioEffectController(
             simulateGlobalUnsupported = settings.simulateGlobalUnsupported,
             serviceRunning = active,
         )
+    }
+
+    /**
+     * The band levels to show: what a live effect reports holding, so an engine that stores a
+     * coarser step (the legacy Equalizer on some devices) shows what is really applied. The
+     * desired [settings] stay as set, so switching to an exact engine keeps the finer values.
+     * Falls back to the desired levels when no effect under our control can be read, or during
+     * the listening test (the effect then holds the test curve, not the user's).
+     */
+    private fun appliedBandLevels(targets: List<SessionEffects>, caps: EqualizerCapabilities): List<Int> {
+        if (testPhase != null) return settings.bandLevels
+        val readable = targets.firstOrNull { it.eq != null && it.hasControl && !it.failed }
+        val read = readable?.let { session ->
+            runCatching { session.eq?.readBandLevels() }
+                .onFailure { logDebug("Reading band levels failed for session ${session.sessionId}: $it") }
+                .getOrNull()
+        }
+        return read?.takeIf { it.size == caps.bandCount } ?: settings.bandLevels
     }
 
     private fun AudioEffect.releaseAndFalse(): Boolean {

@@ -105,6 +105,26 @@ class AudioEffectCapabilitiesTest {
     }
 
     @Test
+    fun equalizerEngine_readsBackTheLevelsItHolds() {
+        assumeTrue(listed(AudioEffect.EFFECT_TYPE_EQUALIZER))
+        val engine = EqualizerEngine(newSession)
+        val caps = engine.probe(bandCount = 10)!!
+        val effect = engine.create(newSession(), caps)
+        try {
+            val target = caps.maxLevelMillibel / 2
+            effect.setBandLevel(0, target)
+            val levels = effect.readBandLevels()
+            assertNotNull(levels)
+            levels!!
+            Log.i(TAG, "EqualizerEngine: set $target mB on band 0, reads back $levels")
+            assertEquals(caps.bandCount, levels.size)
+            assertTrue("Band 0 read back ${levels[0]} mB", kotlin.math.abs(levels[0] - target) <= 100)
+        } finally {
+            effect.release()
+        }
+    }
+
+    @Test
     fun dynamicsProcessingEngine_createsBothBandLayouts() {
         assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
         assumeTrue(listed(AudioEffect.EFFECT_TYPE_DYNAMICS_PROCESSING))

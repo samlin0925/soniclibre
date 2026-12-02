@@ -49,6 +49,13 @@ internal interface EqEffect {
 
     fun setBandLevel(index: Int, levelMillibel: Int)
 
+    /**
+     * The band levels the effect actually holds, for engines that may store them at a coarser
+     * step than they were set (the legacy Equalizer on some devices keeps whole dB). Null when
+     * the engine keeps levels exactly as set.
+     */
+    fun readBandLevels(): List<Int>? = null
+
     /** No-op on engines without a preamp. */
     fun setPreamp(millibel: Int)
 
