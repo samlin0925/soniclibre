@@ -16,30 +16,61 @@
 
 ## 一次性設定
 
-### 1. 建立簽章金鑰
+以下步驟由維護者在自己的終端機執行。密碼只在本機輸入，不要貼到聊天、Issue 或指令參數裡。
+
+### 1. 準備密碼
 
 金鑰只建立一次，之後每個版本都用同一把。**遺失金鑰或密碼，已安裝的使用者就無法更新**，只能解除安裝後重裝新簽章的 App（設定與自訂預設會遺失）。
 
+- 先在密碼管理器建立一筆「SonicLibre 簽章金鑰」，產生一組長密碼（24 字元以上；只用英數字可避免 PowerShell 特殊字元問題）。
+- **先存好密碼，再建立金鑰。**
+
+### 2. 建立簽章金鑰
+
+金鑰放在 repository **外面**。`.gitignore` 已排除 `*.jks`、`*.keystore`、`keystore.properties`，但仍不要放進專案資料夾。
+
 ```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\Documents\soniclibre-signing"
+cd "$env:USERPROFILE\Documents\soniclibre-signing"
 keytool -genkeypair -v -keystore soniclibre-release.jks -alias soniclibre `
   -keyalg RSA -keysize 4096 -validity 10000 `
   -dname "CN=Sam Lin, O=SonicLibre"
 ```
 
-- `keytool` 在 JDK 的 `bin` 內。
-- 會詢問 keystore 密碼；PKCS12 格式的 key 密碼與 keystore 密碼相同。
-- 檔案放在 repository **外面**（例如密碼管理器的附件或加密磁碟）。`.gitignore` 已排除 `*.jks`、`*.keystore`、`keystore.properties`，但仍不要放進專案資料夾。
+- `keytool` 在 JDK 的 `bin` 內（Temurin 21 安裝後已在 PATH）。
+- 會詢問兩次 keystore 密碼，輸入時不顯示；貼上第 1 步的密碼。PKCS12 格式的 key 密碼與 keystore 密碼相同。
+- `CN=Sam Lin` 會寫進憑證，任何人都看得到，與 About 頁的作者標示一致。
 
-### 2. 備份
+### 3. 備份
 
 至少兩份、放在不同地方，例如：
 
-- 密碼管理器（keystore 檔案作為附件，密碼與 alias 記在同一筆）；
-- 加密的 USB 隨身碟或離線備份。
+- 密碼管理器（keystore 檔案作為第 1 步那一筆的附件，密碼與 alias 記在同一筆）；
+- 加密的 USB 隨身碟、雲端加密資料夾或離線備份。
 
 每年確認一次備份能打開（`keytool -list -v -keystore <檔案>`）。
 
-### 3. 記下憑證指紋
+### 4. 設定 GitHub Secrets
+
+在金鑰所在資料夾執行（需先 `gh auth login`）。密碼由 `gh` 提示「Paste your secret」時貼上，不會留在指令紀錄裡：
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\soniclibre-release.jks")) | gh secret set SONICLIBRE_KEYSTORE_BASE64 --repo samlin0925/soniclibre
+gh secret set SONICLIBRE_KEY_ALIAS --repo samlin0925/soniclibre --body soniclibre
+gh secret set SONICLIBRE_KEYSTORE_PASSWORD --repo samlin0925/soniclibre
+gh secret set SONICLIBRE_KEY_PASSWORD --repo samlin0925/soniclibre
+```
+
+| Secret | 內容 |
+|---|---|
+| `SONICLIBRE_KEYSTORE_BASE64` | keystore 檔案的 Base64 |
+| `SONICLIBRE_KEYSTORE_PASSWORD` | keystore 密碼 |
+| `SONICLIBRE_KEY_ALIAS` | `soniclibre` |
+| `SONICLIBRE_KEY_PASSWORD` | key 密碼（與 keystore 密碼相同） |
+
+確認（只列名稱，看不到內容）：`gh secret list --repo samlin0925/soniclibre`。未設定時 Release workflow 會在簽章前停止並顯示「Secret SONICLIBRE_KEYSTORE_BASE64 is not set」，不會產生未簽章的 APK。
+
+### 5. 記下憑證指紋
 
 ```powershell
 keytool -list -v -keystore soniclibre-release.jks -alias soniclibre
@@ -47,30 +78,13 @@ keytool -list -v -keystore soniclibre-release.jks -alias soniclibre
 
 把 `SHA256:` 那一行加到 README 的「Verify the download」章節（英文與繁中兩份）。指紋是公開資訊，用來讓使用者確認 APK 來自本專案；它不會變，除非換金鑰。
 
-### 4. GitHub 設定（推上 GitHub 後）
+### 6. GitHub 其他設定
 
-**Settings → Secrets and variables → Actions → New repository secret**：
+- **Settings → Code security**（儲存庫改為公開後）：開啟 **Private vulnerability reporting**（SECURITY.md 使用）、**Dependabot alerts**、**Secret scanning** 與 **Push protection**。
+- **Settings → Actions → General → Workflow permissions**：選 **Read repository contents and packages permissions**（workflow 內已個別宣告需要的權限）。2026-12-02 已設定。
+- 為 `main` 設定 branch protection，要求 CI 通過（私有儲存庫需付費方案，改為公開後再設）。
 
-| Secret | 內容 |
-|---|---|
-| `SONICLIBRE_KEYSTORE_BASE64` | keystore 檔案的 Base64（見下方命令） |
-| `SONICLIBRE_KEYSTORE_PASSWORD` | keystore 密碼 |
-| `SONICLIBRE_KEY_ALIAS` | `soniclibre` |
-| `SONICLIBRE_KEY_PASSWORD` | key 密碼（PKCS12 與 keystore 密碼相同） |
-
-產生 Base64（PowerShell）：
-
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("D:\path\soniclibre-release.jks")) | Set-Clipboard
-```
-
-其他設定：
-
-- **Settings → Code security**：開啟 **Private vulnerability reporting**（SECURITY.md 使用）、**Dependabot alerts**、**Secret scanning** 與 **Push protection**。
-- **Settings → Actions → General → Workflow permissions**：選 **Read repository contents and packages permissions**（workflow 內已個別宣告需要的權限）。
-- 建議為 `main` 設定 branch protection，要求 CI 通過。
-
-### 5. 本機簽章（選用）
+### 7. 本機簽章（選用）
 
 本機要建置簽章版時，在專案根目錄建立 `keystore.properties`（不會被提交）：
 
