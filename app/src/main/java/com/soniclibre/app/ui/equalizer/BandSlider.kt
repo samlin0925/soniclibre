@@ -5,6 +5,7 @@ package com.soniclibre.app.ui.equalizer
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
@@ -94,9 +95,19 @@ internal fun BandSlider(
                     val thumbY = inset + usable * (1f - (currentValue - valueRange.start) / span)
                     // Not on the thumb: leave the touch to the parent (page scrolling).
                     if (abs(down.position.y - thumbY) > grabRadius) return@awaitEachGesture
-                    down.consume()
-                    var dragged = currentValue
-                    drag(down.id) { change ->
+                    val startValue = currentValue
+                    var dragged = startValue
+                    // Take the gesture only once it moves vertically past the touch slop. A
+                    // sideways swipe that starts on a thumb is left to the parent, so a band row
+                    // that scrolls horizontally still scrolls. The slop distance counts too, so
+                    // the thumb stays under the finger instead of trailing it.
+                    val started = awaitVerticalTouchSlopOrCancellation(down.id) { change, _ ->
+                        change.consume()
+                        val moved = change.position.y - down.position.y
+                        dragged = (startValue - moved / usable * span).coerceIn(valueRange)
+                        currentOnChange(dragged)
+                    } ?: return@awaitEachGesture
+                    drag(started.id) { change ->
                         dragged = (dragged - change.positionChange().y / usable * span).coerceIn(valueRange)
                         currentOnChange(dragged)
                         change.consume()
