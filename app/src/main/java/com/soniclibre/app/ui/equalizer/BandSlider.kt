@@ -16,7 +16,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -29,9 +32,13 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-private val TRACK_WIDTH = 8.dp
-private val THUMB_WIDTH = 28.dp
-private val THUMB_HEIGHT = 12.dp
+// Same proportions as Material 3's slider (used for preamp and effect strength), turned upright.
+private val TRACK_WIDTH = 16.dp
+private val THUMB_WIDTH = 44.dp
+private val THUMB_HEIGHT = 4.dp
+private val THUMB_GAP = 6.dp
+private val INNER_CORNER = 2.dp
+private val MIN_ACTIVE = 12.dp
 
 /** How far from the thumb's center a touch still grabs it (48 dp touch target). */
 private val THUMB_GRAB_RADIUS = 24.dp
@@ -60,7 +67,6 @@ internal fun BandSlider(
     val colors = MaterialTheme.colorScheme
     val activeColor = if (enabled) colors.primary else colors.onSurface.copy(alpha = 0.38f)
     val inactiveColor = if (enabled) colors.secondaryContainer else colors.onSurface.copy(alpha = 0.12f)
-    val zeroMarkColor = colors.outline
 
     Spacer(
         modifier = modifier
@@ -103,37 +109,52 @@ internal fun BandSlider(
                 val usable = size.height - 2 * inset
                 if (usable <= 0f || span <= 0f) return@drawBehind
                 fun yFor(v: Float) = inset + usable * (1f - (v.coerceIn(valueRange) - valueRange.start) / span)
-                val centerX = size.width / 2
-                val trackWidth = TRACK_WIDTH.toPx()
-                val radius = CornerRadius(trackWidth / 2)
+                val trackWidth = min(TRACK_WIDTH.toPx(), size.width)
+                val left = (size.width - trackWidth) / 2
+                val right = left + trackWidth
+                val top = inset
+                val bottom = inset + usable
+                val outer = CornerRadius(trackWidth / 2)
+                val inner = CornerRadius(INNER_CORNER.toPx())
+                val gap = THUMB_GAP.toPx() + THUMB_HEIGHT.toPx() / 2
 
-                drawRoundRect(
-                    color = inactiveColor,
-                    topLeft = Offset(centerX - trackWidth / 2, inset),
-                    size = Size(trackWidth, usable),
-                    cornerRadius = radius,
-                )
-                val zeroY = yFor(0f)
                 val valueY = yFor(currentValue)
-                drawRoundRect(
-                    color = activeColor,
-                    topLeft = Offset(centerX - trackWidth / 2, min(zeroY, valueY)),
-                    size = Size(trackWidth, max(abs(zeroY - valueY), 0f)),
-                    cornerRadius = radius,
-                )
-                val markHalf = trackWidth
-                drawLine(
-                    zeroMarkColor,
-                    Offset(centerX - markHalf, zeroY),
-                    Offset(centerX + markHalf, zeroY),
-                    strokeWidth = 1.dp.toPx(),
-                )
+                val zeroY = yFor(0f)
 
-                val thumbWidth = THUMB_WIDTH.toPx()
+                // Track split by the thumb, like Material 3's slider: outer ends fully round,
+                // ends next to the thumb only slightly round.
+                fun segment(from: Float, to: Float, color: Color, roundTop: Boolean, roundBottom: Boolean) {
+                    if (to - from <= 0f) return
+                    val path = Path().apply {
+                        addRoundRect(
+                            RoundRect(
+                                left = left, top = from, right = right, bottom = to,
+                                topLeftCornerRadius = if (roundTop) outer else inner,
+                                topRightCornerRadius = if (roundTop) outer else inner,
+                                bottomLeftCornerRadius = if (roundBottom) outer else inner,
+                                bottomRightCornerRadius = if (roundBottom) outer else inner,
+                            ),
+                        )
+                    }
+                    drawPath(path, color)
+                }
+                segment(top, valueY - gap, inactiveColor, roundTop = true, roundBottom = false)
+                segment(valueY + gap, bottom, inactiveColor, roundTop = false, roundBottom = true)
+
+                // Active part from 0 dB to the thumb, so boosts and cuts read at a glance. A sliver
+                // next to the thumb reads as a second thumb, so short ones are left out.
+                val minActive = MIN_ACTIVE.toPx()
+                if (zeroY - (valueY + gap) >= minActive) {
+                    segment(valueY + gap, zeroY, activeColor, roundTop = false, roundBottom = false)
+                } else if ((valueY - gap) - zeroY >= minActive) {
+                    segment(zeroY, valueY - gap, activeColor, roundTop = false, roundBottom = false)
+                }
+                // Narrow columns (10 bands on a phone): keep thumbs of neighboring bands apart.
+                val thumbWidth = min(THUMB_WIDTH.toPx(), size.width - 8.dp.toPx()).coerceAtLeast(trackWidth)
                 val thumbHeight = THUMB_HEIGHT.toPx()
                 drawRoundRect(
                     color = activeColor,
-                    topLeft = Offset(centerX - thumbWidth / 2, valueY - thumbHeight / 2),
+                    topLeft = Offset((size.width - thumbWidth) / 2, valueY - thumbHeight / 2),
                     size = Size(thumbWidth, thumbHeight),
                     cornerRadius = CornerRadius(thumbHeight / 2),
                 )
