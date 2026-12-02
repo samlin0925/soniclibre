@@ -69,7 +69,6 @@ keytool -list -v -keystore soniclibre-release.jks -alias soniclibre
 - **Settings → Code security**：開啟 **Private vulnerability reporting**（SECURITY.md 使用）、**Dependabot alerts**、**Secret scanning** 與 **Push protection**。
 - **Settings → Actions → General → Workflow permissions**：選 **Read repository contents and packages permissions**（workflow 內已個別宣告需要的權限）。
 - 建議為 `main` 設定 branch protection，要求 CI 通過。
-- 把文件中的 `OWNER/soniclibre` 換成實際的儲存庫路徑（`grep -rn "OWNER/" .`）。
 
 ### 5. 本機簽章（選用）
 
@@ -196,15 +195,15 @@ Categories:
   - Multimedia  # 依 fdroiddata 目前的分類清單確認
 License: GPL-3.0-or-later
 AuthorName: Sam Lin
-SourceCode: https://github.com/OWNER/soniclibre
-IssueTracker: https://github.com/OWNER/soniclibre/issues
-Changelog: https://github.com/OWNER/soniclibre/blob/main/CHANGELOG.md
+SourceCode: https://github.com/samlin0925/soniclibre
+IssueTracker: https://github.com/samlin0925/soniclibre/issues
+Changelog: https://github.com/samlin0925/soniclibre/blob/main/CHANGELOG.md
 
 AutoName: SonicLibre
 
 RepoType: git
-Repo: https://github.com/OWNER/soniclibre.git
-Binaries: https://github.com/OWNER/soniclibre/releases/download/v%v/SonicLibre-v%v.apk
+Repo: https://github.com/samlin0925/soniclibre.git
+Binaries: https://github.com/samlin0925/soniclibre/releases/download/v%v/SonicLibre-v%v.apk
 
 Builds:
   - versionName: 0.1.0

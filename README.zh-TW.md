@@ -30,7 +30,7 @@ SonicLibre 在背景運作，調整你正在聽的聲音。不需要先選擇播
 
 ## 下載與驗證
 
-正式發布後，已簽章的 APK 會放在 [GitHub Releases](https://github.com/OWNER/soniclibre/releases)，每個 APK 附有 `.sha256` 校驗檔。自行建置的 Debug 版與正式版簽章不同，彼此切換時需要先解除安裝。
+正式發布後，已簽章的 APK 會放在 [GitHub Releases](https://github.com/samlin0925/soniclibre/releases)，每個 APK 附有 `.sha256` 校驗檔。自行建置的 Debug 版與正式版簽章不同，彼此切換時需要先解除安裝。
 
 驗證下載的檔案：
 
@@ -93,6 +93,6 @@ SonicLibre 是自由軟體，採用 [GNU General Public License v3.0 or later](L
 
 ## 聯絡
 
-意見回饋：請使用 App 內的**設定 > 關於 SonicLibre > 聯絡與意見回饋**。問題回報與功能建議：[GitHub Issues](https://github.com/OWNER/soniclibre/issues)。
+意見回饋：請使用 App 內的**設定 > 關於 SonicLibre > 聯絡與意見回饋**。問題回報與功能建議：[GitHub Issues](https://github.com/samlin0925/soniclibre/issues)。
 
 （英文版 [README.md](README.md) 為主要版本；兩者內容不一致時以英文版為準。）

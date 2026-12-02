@@ -8,7 +8,7 @@ Only the latest release receives security fixes. SonicLibre is not released yet;
 
 **Please do not report security vulnerabilities in public issues, pull requests or discussions.**
 
-Report them privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability** ([direct link](https://github.com/OWNER/soniclibre/security/advisories/new)). Only the maintainer can see the report.
+Report them privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability** ([direct link](https://github.com/samlin0925/soniclibre/security/advisories/new)). Only the maintainer can see the report.
 
 Please include:
 

@@ -30,7 +30,7 @@ See [PRIVACY.md](PRIVACY.md) for permissions and data handling (in Traditional C
 
 ## Download and verify
 
-When released, signed APKs will be on the [GitHub Releases](https://github.com/OWNER/soniclibre/releases) page, each with a `.sha256` checksum file. Debug builds you make yourself cannot be updated to a release build (or the reverse) without uninstalling first, because they are signed differently.
+When released, signed APKs will be on the [GitHub Releases](https://github.com/samlin0925/soniclibre/releases) page, each with a `.sha256` checksum file. Debug builds you make yourself cannot be updated to a release build (or the reverse) without uninstalling first, because they are signed differently.
 
 To check a download:
 
@@ -93,4 +93,4 @@ Third-party components (AndroidX, Kotlin, kotlinx, Okio, Material Icons and othe
 
 ## Contact
 
-Feedback: use **Settings > About SonicLibre > Contact and feedback** in the app. Bug reports and feature requests: [GitHub Issues](https://github.com/OWNER/soniclibre/issues).
+Feedback: use **Settings > About SonicLibre > Contact and feedback** in the app. Bug reports and feature requests: [GitHub Issues](https://github.com/samlin0925/soniclibre/issues).
