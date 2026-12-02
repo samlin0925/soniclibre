@@ -7,7 +7,7 @@ This is a plan, not a promise. SonicLibre is a volunteer project, and order and 
 The features in [CHANGELOG.md](CHANGELOG.md) under "Unreleased", plus:
 
 - [ ] Testing on more devices and streaming apps, recorded in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)
-- [ ] Final app icon
+- [x] Final app icon
 - [ ] Native-speaker review of the translations ([docs/TRANSLATION_REVIEW.md](docs/TRANSLATION_REVIEW.md))
 - [ ] Signed APK on GitHub Releases with SHA-256 checksums
 
