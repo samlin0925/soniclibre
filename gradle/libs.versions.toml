@@ -17,7 +17,9 @@ kotlinxSerialization = "1.13.0"
 
 # Testing
 junit = "4.13.2"
-# Matches the kotlinx-coroutines version resolved from AndroidX, so tests do not raise it
+# Matches the kotlinx-coroutines version resolved from AndroidX, so tests do not raise it.
+# Dependabot ignores it; after an AndroidX update, check with
+# ./gradlew :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency kotlinx-coroutines-core
 kotlinxCoroutines = "1.9.0"
 # Instrumented tests (androidTest only; not packaged into the app)
 androidxTestCore = "1.7.0"
