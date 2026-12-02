@@ -70,8 +70,11 @@ const val MAX_SLIDER_DP = 200f
  */
 const val MIN_BAND_WIDTH_DP = 28f
 
-/** Whether [bandCount] bands need horizontal scrolling in [availableWidthDp]. */
-fun bandsNeedScroll(bandCount: Int, availableWidthDp: Float): Boolean =
-    bandCount * MIN_BAND_WIDTH_DP > availableWidthDp
+/**
+ * Whether [bandCount] bands need horizontal scrolling in [availableWidthDp]. [minBandWidthDp] is
+ * raised above [MIN_BAND_WIDTH_DP] when large fonts need wider columns for their labels.
+ */
+fun bandsNeedScroll(bandCount: Int, availableWidthDp: Float, minBandWidthDp: Float = MIN_BAND_WIDTH_DP): Boolean =
+    bandCount * minBandWidthDp > availableWidthDp
 
 val LocalWindowSize = staticCompositionLocalOf { WindowSize.Default }

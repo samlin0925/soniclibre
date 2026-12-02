@@ -104,4 +104,11 @@ class WindowSizeTest {
         assertFalse(bandsNeedScroll(bandCount = 10, availableWidthDp = 296f))
         assertTrue(bandsNeedScroll(bandCount = 10, availableWidthDp = 250f))
     }
+
+    @Test
+    fun bandScroll_widerColumnsForLargeFonts() {
+        // Large fonts need wider columns, so the same width that fit at 100% now scrolls.
+        assertTrue(bandsNeedScroll(bandCount = 10, availableWidthDp = 296f, minBandWidthDp = 48f))
+        assertFalse(bandsNeedScroll(bandCount = 5, availableWidthDp = 296f, minBandWidthDp = 48f))
+    }
 }

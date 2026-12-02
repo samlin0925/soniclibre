@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -421,7 +422,11 @@ private fun PresetSelector(
                 ) {
                     Text(
                         if (isModified) stringResource(R.string.preset_modified_suffix, selectedName) else selectedName,
-                        maxLines = 1,
+                        // Two lines: with large fonts a single line wrapped at the space and cut
+                        // off "(modified)" without any sign that text was missing.
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
                     )
                 }
                 DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
