@@ -5,7 +5,7 @@
 <resources>
     <!-- Navigation -->
     <string name="nav_equalizer">等化器</string>
-    <string name="nav_presets">預設集</string>
+    <string name="nav_presets">音效</string>
     <string name="nav_settings">設定</string>
 
     <!-- Units -->
@@ -51,6 +51,7 @@
     <string name="eq_enable">等化器</string>
     <string name="eq_no_bands">SonicLibre 開始處理音訊後，等化器頻段會顯示在這裡。</string>
     <string name="eq_reset">重設為 0 dB</string>
+    <string name="eq_band_changed">%1$s：%2$s → %3$s</string>
     <string name="eq_advanced">進階</string>
     <string name="eq_engine_dynamics">引擎：動態處理</string>
     <string name="eq_engine_equalizer">引擎：裝置等化器</string>
@@ -70,24 +71,24 @@
     <string name="effect_virtualizer_hint">搭配耳機效果最佳</string>
 
     <!-- Presets -->
-    <string name="preset_label">預設集</string>
+    <string name="preset_label">音效</string>
     <string name="preset_none">無</string>
     <string name="preset_modified_suffix">%1$s（已修改）</string>
     <string name="preset_save_as">另存為…</string>
     <string name="preset_save_current">儲存目前設定</string>
-    <string name="preset_save_title">儲存預設集</string>
-    <string name="preset_rename_title">重新命名預設集</string>
+    <string name="preset_save_title">儲存音效</string>
+    <string name="preset_rename_title">重新命名音效</string>
     <string name="preset_update_current">以目前的等化器設定更新</string>
     <string name="preset_name_label">名稱</string>
     <string name="preset_name_error_blank">請輸入名稱</string>
     <plurals name="preset_name_error_too_long">
         <item quantity="other">請使用 %1$d 個字元以內</item>
     </plurals>
-    <string name="preset_name_error_duplicate">已有相同名稱的預設集</string>
+    <string name="preset_name_error_duplicate">已有相同名稱的音效</string>
     <string name="preset_deleted">已刪除「%1$s」</string>
     <string name="presets_built_in">內建</string>
     <string name="presets_custom">自訂</string>
-    <string name="presets_custom_empty">還沒有自訂預設集。調整好等化器後，就能儲存為預設集。</string>
+    <string name="presets_custom_empty">還沒有自訂音效。調整好等化器後，就能儲存為音效。</string>
 
     <string name="preset_flat">平坦</string>
     <string name="preset_normal">標準</string>
@@ -143,7 +144,7 @@
     <string name="connection_global_unverified">「所有音訊」使用中，但尚未在這部裝置上確認。</string>
     <string name="connection_global_unsupported">這部裝置不支援「所有音訊」，已改用支援連線的 App。</string>
     <string name="connection_global_unavailable">目前無法使用「所有音訊」，已改用支援連線的 App。</string>
-    <string name="settings_section_backup">預設集備份</string>
+    <string name="settings_section_backup">音效備份</string>
     <string name="settings_section_about">關於</string>
     <string name="settings_theme">主題</string>
     <string name="theme_system">系統預設</string>
@@ -153,8 +154,8 @@
     <string name="settings_dynamic_color_summary">使用桌布的顏色</string>
     <string name="settings_language">應用程式語言</string>
     <string name="language_system">使用系統語言</string>
-    <string name="settings_export_presets">匯出自訂預設集</string>
-    <string name="settings_import_presets">匯入自訂預設集</string>
+    <string name="settings_export_presets">匯出自訂音效</string>
+    <string name="settings_import_presets">匯入自訂音效</string>
     <string name="settings_license">授權</string>
     <string name="settings_privacy">隱私權</string>
     <string name="settings_privacy_summary">SonicLibre 不會收集或傳送任何資料，也沒有網路存取權限。</string>
@@ -199,39 +200,39 @@
 
     <!-- Preset backup (JSON) -->
     <plurals name="backup_export_summary">
-        <item quantity="other">將全部 %1$d 個自訂預設集儲存為檔案</item>
+        <item quantity="other">將全部 %1$d 個自訂音效儲存為檔案</item>
     </plurals>
-    <string name="backup_export_none">還沒有可匯出的自訂預設集</string>
-    <string name="backup_import_summary">從 SonicLibre 預設集檔案（.json）加入預設集</string>
-    <string name="backup_export_title">匯出預設集</string>
-    <string name="backup_import_title">匯入預設集</string>
+    <string name="backup_export_none">還沒有可匯出的自訂音效</string>
+    <string name="backup_import_summary">從 SonicLibre 音效設定檔（.json）加入音效</string>
+    <string name="backup_export_title">匯出音效</string>
+    <string name="backup_import_title">匯入音效</string>
     <plurals name="backup_exported">
-        <item quantity="other">已匯出 %1$d 個預設集。</item>
+        <item quantity="other">已匯出 %1$d 個音效。</item>
     </plurals>
     <string name="backup_export_failed">無法寫入檔案，請換個位置再試一次。</string>
     <plurals name="backup_review_count">
-        <item quantity="other">可匯入 %1$d 個預設集。</item>
+        <item quantity="other">可匯入 %1$d 個音效。</item>
     </plurals>
     <plurals name="backup_review_conflicts">
-        <item quantity="other">其中 %1$d 個與你現有的預設集同名：</item>
+        <item quantity="other">其中 %1$d 個與你現有的音效同名：</item>
     </plurals>
     <string name="backup_conflict_rename">兩者都保留（在名稱後加上編號）</string>
     <string name="backup_conflict_skip">略過</string>
-    <string name="backup_conflict_overwrite">以匯入的預設集取代現有的</string>
+    <string name="backup_conflict_overwrite">以匯入的音效取代現有的</string>
     <string name="backup_import_confirm">匯入</string>
     <string name="backup_imported">新增：%1$d · 取代：%2$d · 略過：%3$d</string>
     <plurals name="backup_rejected">
-        <item quantity="other">檔案中有 %1$d 個預設集無法匯入：</item>
+        <item quantity="other">檔案中有 %1$d 個音效無法匯入：</item>
     </plurals>
     <string name="backup_rejected_item">#%1$d %2$s：%3$s</string>
     <string name="backup_unnamed">（無名稱）</string>
     <string name="backup_error_read">無法開啟檔案。</string>
-    <string name="backup_error_too_large">檔案過大（超過 1 MB），不可能是預設集檔案。</string>
-    <string name="backup_error_not_json">這不是有效的預設集檔案。</string>
-    <string name="backup_error_format">這不是 SonicLibre 預設集檔案。</string>
-    <string name="backup_error_version">這個預設集檔案來自較新版本的 SonicLibre。請先更新 App 再匯入。</string>
-    <string name="backup_error_no_presets">檔案中沒有可匯入的預設集。</string>
-    <string name="backup_error_too_many">檔案中的預設集過多（超過 500 個）。</string>
+    <string name="backup_error_too_large">檔案過大（超過 1 MB），不可能是音效設定檔。</string>
+    <string name="backup_error_not_json">這不是有效的音效設定檔。</string>
+    <string name="backup_error_format">這不是 SonicLibre 音效設定檔。</string>
+    <string name="backup_error_version">這個音效設定檔來自較新版本的 SonicLibre。請先更新 App 再匯入。</string>
+    <string name="backup_error_no_presets">檔案中沒有可匯入的音效。</string>
+    <string name="backup_error_too_many">檔案中的音效過多（超過 500 個）。</string>
     <string name="backup_reject_name">缺少名稱</string>
     <string name="backup_reject_name_long">名稱超過 40 個字元</string>
     <string name="backup_reject_no_points">沒有曲線點</string>
@@ -291,7 +292,7 @@
     <string name="widget_small_label">等化器開關</string>
     <string name="widget_small_description">開啟或關閉等化器，並查看套用範圍</string>
     <string name="widget_medium_label">等化器控制項</string>
-    <string name="widget_medium_description">等化器開關、切換預設集及浮動面板</string>
+    <string name="widget_medium_description">等化器開關、切換音效及浮動面板</string>
     <string name="widget_preview_status">等化器快速控制項</string>
     <string name="widget_status_stopped">已停止</string>
     <string name="widget_short_unsupported">不支援</string>
@@ -302,8 +303,8 @@
     <string name="widget_cd_start">啟動 SonicLibre 並開啟等化器</string>
     <string name="widget_cd_eq_on">開啟等化器</string>
     <string name="widget_cd_eq_off">關閉等化器</string>
-    <string name="widget_cd_previous_preset">上一個預設集</string>
-    <string name="widget_cd_next_preset">下一個預設集</string>
+    <string name="widget_cd_previous_preset">上一個音效</string>
+    <string name="widget_cd_next_preset">下一個音效</string>
     <string name="widget_cd_show_panel">顯示浮動面板</string>
     <string name="widget_cd_hide_panel">隱藏浮動面板</string>
     <string name="widget_cd_open_app">開啟 SonicLibre</string>

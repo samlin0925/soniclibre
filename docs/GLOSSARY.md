@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|---|---|
 | Equalizer | 等化器 | 均衡器 | イコライザー | 이퀄라이저 | Ecualizador | Égaliseur | Equalizer | Equalizador |
 | EQ（縮寫） | EQ | EQ | EQ | EQ | EQ | EQ | EQ | EQ |
-| Preset | 預設集 | 预设 | プリセット | 프리셋 | Preajuste | Préréglage | Preset | Predefinição |
+| Preset | 音效 | 预设 | プリセット | 프리셋 | Preajuste | Préréglage | Preset | Predefinição |
 | Built-in / Custom (preset) | 內建／自訂 | 内置／自定义 | 標準／カスタム | 기본 제공／사용자 지정 | Integrados／Personalizados | Intégrés／Personnalisés | Integriert／Eigene | Integradas／Personalizadas |
 | Band | 頻段 | 频段 | バンド | 밴드 | Banda | Bande | Band | Banda |
 | Preamp | 前級增益 | 前置增益 | プリアンプ | 프리앰프 | Preamplificador | Préampli | Vorverstärkung | Pré-amplificador |
@@ -50,7 +50,7 @@
 
 各語系以「該國母語使用者在 Android 系統與常見等化器 App 中看到的用語」為準，不從其他語系轉寫。
 
-- **繁體中文（台灣）**：連線（非「連接」）、音訊、裝置、檔案、資料、設定、儲存、預設、最佳化、輕觸、匯入／匯出、原廠音效（非「製造商的音效」）、破音（非「削波失真」）、開機時自動啟動。Android 系統畫面名稱照抄台灣版 Android：「顯示在其他應用程式上層」、「應用程式資訊」、「最近使用的應用程式」、「應用程式語言」、「不要最佳化」、「不受限制」。
+- **繁體中文（台灣）**：連線（非「連接」）、音訊、裝置、檔案、資料、設定、儲存、預設、最佳化、輕觸、匯入／匯出、原廠音效（非「製造商的音效」）、破音（非「削波失真」）、開機時自動啟動、音效（Preset，非「預設集」或「音場」；「音場」是空間感，容易和虛擬環繞混淆）、音效設定檔（匯出的 Preset 檔案，避免讀成音訊檔）。Android 系統畫面名稱照抄台灣版 Android：「顯示在其他應用程式上層」、「應用程式資訊」、「最近使用的應用程式」、「應用程式語言」、「不要最佳化」、「不受限制」。
 - **简体中文**：沿用中国大陆 Android 用语（设置、应用、后台、自启动、点按、悬浮），“破音”比“削波”易懂。
 - **日本語**：Pause は「一時停止」。クリッピングは「音割れ」を併記。
 - **Deutsch**：モード名 All audio は直訳の „Gesamter Ton“ ではなく „Systemweit“。
