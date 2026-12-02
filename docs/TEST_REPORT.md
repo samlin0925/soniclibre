@@ -165,7 +165,7 @@
 | Build | 完整建置、Release（R8）、Lint、Kotlin 警告 | ✅ | 第 1 節 |
 | Build | 權限、依賴、APK 大小 | ✅ | 第 1 節 |
 | Unit Test | 純邏輯、Repository、ViewModel | ✅ | 第 2 節，182 項 |
-| Instrumented Test | DataStore、Compose UI、AudioEffect 能力查詢 | 部分 ✅ 實機 | 2026-12-02 在 Xiaomi 14T Pro（Android 16）執行 5 項全過：DataStore 設定與自訂音效重開還原、毀損檔案回到內建、音效名稱對話框、About 授權對話框。第一次執行發現 `DataStoreRepositoriesTest.tearDown()` 回傳 `Unit?`（非 void）被 JUnit 拒絕，整個類別從未執行過，已修正。AudioEffect 能力查詢未寫 |
+| Instrumented Test | DataStore、Compose UI、AudioEffect 能力查詢 | ✅ 實機 | 2026-12-02 在 Xiaomi 14T Pro（Android 16）執行 11 項全過。AudioEffect 能力查詢 6 項（`AudioEffectCapabilitiesTest`）：queryEffects 列出 Equalizer／DynamicsProcessing／BassBoost／Virtualizer；Equalizer 5 段 60／230／910／3600／14000 Hz、−15～+15 dB，可建立、啟用、取得控制權；DynamicsProcessing 5 段與 10 段皆可建立並套用前級增益與限幅器；BassBoost、Virtualizer 皆 strengthSupported。發現：Equalizer 以 1 dB 為單位儲存增益（設 750 mB 讀回 800 mB）。其餘 5 項：DataStore 設定與自訂音效重開還原、毀損檔案回到內建、音效名稱對話框、About 授權對話框。第一次執行發現 `DataStoreRepositoriesTest.tearDown()` 回傳 `Unit?`（非 void）被 JUnit 拒絕，整個類別從未執行過，已修正 |
 | Release 版 | R8 後 kotlinx.serialization 實際讀寫 | ⏳ | mapping 已確認保留 serializer；要裝 Release 版實際驗證 |
 | AudioEffect | 初始化、釋放、頻段與增益範圍、啟用停用 | ✅ 實機 | audio_flinger 確認 ACTIVE 與釋放 |
 | AudioEffect | DynamicsProcessing／Equalizer 切換、5／10 段、前級增益、限幅器 | 部分 ✅ 實機 | 切換與重建已確認；前級增益、限幅器的聆聽確認 ⏳ |
