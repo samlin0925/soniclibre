@@ -41,7 +41,9 @@ class DataStoreRepositoriesTest {
     private val scopes = mutableListOf<CoroutineScope>()
 
     @After
-    fun tearDown() = runBlocking {
+    // Explicit Unit: the last expression is Unit?, which would compile to a non-void method that
+    // JUnit rejects ("Method tearDown() should be void").
+    fun tearDown(): Unit = runBlocking {
         scopes.forEach { it.coroutineContext.job.cancelAndJoin() }
         File(context.filesDir, "datastore").listFiles { f -> f.name.startsWith(fileName) }?.forEach { it.delete() }
     }
@@ -49,7 +51,7 @@ class DataStoreRepositoriesTest {
     private fun newScope() = CoroutineScope(Dispatchers.IO + SupervisorJob()).also { scopes += it }
 
     @Test
-    fun settings_surviveRestart() = runBlocking {
+    fun settings_surviveRestart(): Unit = runBlocking {
         val writeScope = newScope()
         val storeScope = newScope()
         val first = DataStoreSettingsRepository(context, writeScope, fileName, storeScope)
@@ -71,7 +73,7 @@ class DataStoreRepositoriesTest {
     }
 
     @Test
-    fun customPresets_surviveRestart() = runBlocking {
+    fun customPresets_surviveRestart(): Unit = runBlocking {
         val storeScope = newScope()
         val first = DataStorePresetRepository(context, newScope(), fileName = fileName, dataStoreScope = storeScope)
         val curve = PresetCurve(
@@ -97,7 +99,7 @@ class DataStoreRepositoriesTest {
     }
 
     @Test
-    fun corruptPresetFile_fallsBackToBuiltIns() = runBlocking {
+    fun corruptPresetFile_fallsBackToBuiltIns(): Unit = runBlocking {
         val file = File(context.filesDir, "datastore/$fileName")
         file.parentFile?.mkdirs()
         file.writeText("{ not json")
