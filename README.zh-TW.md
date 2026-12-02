@@ -42,7 +42,7 @@ apksigner verify --print-certs SonicLibre-vX.Y.Z.apk  # apksigner 在 Android SD
 `Signer #1 certificate SHA-256 digest` 必須是：
 
 ```
-（第一次發布時公布）
+b1e37d4be95a371ce26e6443eacc552823ee750cf1dee5b4f82fe518aeeab54e
 ```
 
 ## 從原始碼建置

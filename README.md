@@ -42,7 +42,7 @@ apksigner verify --print-certs SonicLibre-vX.Y.Z.apk  # apksigner is in the Andr
 The `Signer #1 certificate SHA-256 digest` must be:
 
 ```
-(published with the first release)
+b1e37d4be95a371ce26e6443eacc552823ee750cf1dee5b4f82fe518aeeab54e
 ```
 
 ## Build from source
