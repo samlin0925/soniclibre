@@ -178,6 +178,8 @@
     <string name="about_license_english_note">Rechtlich verbindlich ist nur der folgende englische Originaltext.</string>
     <string name="about_email_subject">Feedback zu SonicLibre %1$s</string>
     <string name="about_no_email_app">Keine E-Mail-App gefunden. Die Adresse wurde kopiert.</string>
+    <string name="about_source_code">Quellcode</string>
+    <string name="about_no_browser">Kein Browser gefunden. Der Link wurde kopiert.</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">Equalizer-Status</string>

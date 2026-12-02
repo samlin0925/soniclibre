@@ -175,6 +175,8 @@
     <string name="about_license_english_note">法的に有効なのは以下の英語の原文のみです。</string>
     <string name="about_email_subject">SonicLibre %1$s フィードバック</string>
     <string name="about_no_email_app">メールアプリが見つかりません。アドレスをコピーしました。</string>
+    <string name="about_source_code">ソースコード</string>
+    <string name="about_no_browser">ブラウザが見つかりません。リンクをコピーしました。</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">イコライザーの状態</string>

@@ -175,6 +175,8 @@
     <string name="about_license_english_note">아래 영어 원문만 법적 효력이 있습니다.</string>
     <string name="about_email_subject">SonicLibre %1$s 의견</string>
     <string name="about_no_email_app">이메일 앱을 찾을 수 없습니다. 주소를 복사했습니다.</string>
+    <string name="about_source_code">소스 코드</string>
+    <string name="about_no_browser">브라우저를 찾을 수 없습니다. 링크를 복사했습니다.</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">이퀄라이저 상태</string>

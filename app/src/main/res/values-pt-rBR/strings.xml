@@ -181,6 +181,8 @@
     <string name="about_license_english_note">Somente o texto original em inglês abaixo tem validade legal.</string>
     <string name="about_email_subject">Feedback do SonicLibre %1$s</string>
     <string name="about_no_email_app">Nenhum app de e-mail encontrado. O endereço foi copiado.</string>
+    <string name="about_source_code">Código-fonte</string>
+    <string name="about_no_browser">Nenhum navegador encontrado. O link foi copiado.</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">Status do equalizador</string>

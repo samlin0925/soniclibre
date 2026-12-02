@@ -181,6 +181,8 @@
     <string name="about_license_english_note">Seul le texte original en anglais ci-dessous fait foi.</string>
     <string name="about_email_subject">Commentaires sur SonicLibre %1$s</string>
     <string name="about_no_email_app">Aucune app de messagerie trouvée. L’adresse a été copiée.</string>
+    <string name="about_source_code">Code source</string>
+    <string name="about_no_browser">Aucun navigateur trouvé. Le lien a été copié.</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">État de l’égaliseur</string>

@@ -175,6 +175,8 @@
     <string name="about_license_english_note">以下英文原文为唯一具有法律效力的版本。</string>
     <string name="about_email_subject">SonicLibre %1$s 反馈</string>
     <string name="about_no_email_app">未找到电子邮件应用，已复制邮箱地址。</string>
+    <string name="about_source_code">源代码</string>
+    <string name="about_no_browser">未找到浏览器，已复制链接。</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">均衡器状态</string>

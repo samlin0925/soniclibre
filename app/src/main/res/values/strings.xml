@@ -179,6 +179,7 @@
     <!-- About screen. Names, address and legal lines are the same in every language. -->
     <string name="about_author_name" translatable="false">Sam Lin</string>
     <string name="about_contact_email" translatable="false">samlin0925@gmail.com</string>
+    <string name="about_source_url" translatable="false">https://github.com/samlin0925/soniclibre</string>
     <string name="about_copyright" translatable="false">Copyright © 2026 %1$s</string>
     <string name="about_license_name" translatable="false">GNU General Public License v3.0 or later</string>
     <string name="about_third_party_license_name" translatable="false">Apache License 2.0</string>
@@ -212,6 +213,8 @@
     <string name="about_license_english_note">Only the original English text below is legally binding.</string>
     <string name="about_email_subject">SonicLibre %1$s feedback</string>
     <string name="about_no_email_app">No email app found. The address has been copied.</string>
+    <string name="about_source_code">Source code</string>
+    <string name="about_no_browser">No browser found. The link has been copied.</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">Equalizer status</string>

@@ -62,6 +62,7 @@ fun AboutScreen(
     var shownLicense by rememberSaveable { mutableStateOf<LicenseText?>(null) }
     val author = stringResource(R.string.about_author_name)
     val email = stringResource(R.string.about_contact_email)
+    val sourceUrl = stringResource(R.string.about_source_url)
 
     Column(
         modifier = modifier
@@ -116,6 +117,12 @@ fun AboutScreen(
                 Text(
                     stringResource(R.string.about_no_warranty),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                // GPLv3 section 6: the source of the distributed program must be available.
+                AboutRow(
+                    title = stringResource(R.string.about_source_code),
+                    summary = sourceUrl.removePrefix("https://"),
+                    onClick = { openSourceCode(context, sourceUrl) },
                 )
                 OutlinedButton(onClick = { shownLicense = LicenseText.Gpl }) {
                     Text(stringResource(R.string.about_license_view))
@@ -231,5 +238,19 @@ private fun sendFeedbackEmail(context: Context, email: String) {
         val clipboard = context.getSystemService(ClipboardManager::class.java)
         clipboard?.setPrimaryClip(ClipData.newPlainText(email, email))
         Toast.makeText(context, R.string.about_no_email_app, Toast.LENGTH_LONG).show()
+    }
+}
+
+/**
+ * Opens the source repository in the user's browser. The app itself has no network access.
+ * Without a browser (some head units), the link is copied instead.
+ */
+private fun openSourceCode(context: Context, url: String) {
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+    } catch (_: ActivityNotFoundException) {
+        val clipboard = context.getSystemService(ClipboardManager::class.java)
+        clipboard?.setPrimaryClip(ClipData.newPlainText(url, url))
+        Toast.makeText(context, R.string.about_no_browser, Toast.LENGTH_LONG).show()
     }
 }

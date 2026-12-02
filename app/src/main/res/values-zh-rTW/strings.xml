@@ -175,6 +175,8 @@
     <string name="about_license_english_note">以下英文原文為唯一具法律效力的版本。</string>
     <string name="about_email_subject">SonicLibre %1$s 意見回饋</string>
     <string name="about_no_email_app">找不到電子郵件 App，已複製信箱地址。</string>
+    <string name="about_source_code">原始碼</string>
+    <string name="about_no_browser">找不到瀏覽器，已複製連結。</string>
 
     <!-- Service notification -->
     <string name="notification_channel_name">等化器狀態</string>
