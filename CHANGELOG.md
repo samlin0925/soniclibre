@@ -8,7 +8,9 @@ The release workflow copies the section for each version into the GitHub Release
 
 ## [Unreleased]
 
-First public version, planned as 0.1.0.
+## [0.1.0] - 2026-12-02
+
+First public version.
 
 ### Added
 
