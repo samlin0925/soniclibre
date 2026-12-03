@@ -18,6 +18,7 @@ path = [
     "NOTICE",
     "config/allowed-licenses.json",
     "fastlane/**",
+    "docs/user-guide/images/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Sam Lin"

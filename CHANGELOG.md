@@ -8,6 +8,10 @@ The release workflow copies the section for each version into the GitHub Release
 
 ## [Unreleased]
 
+### Added
+
+- User guide in English and Traditional Chinese (`docs/user-guide/`).
+
 ## [0.1.0] - 2026-12-02
 
 First public version.

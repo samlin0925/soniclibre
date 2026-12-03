@@ -4,6 +4,8 @@ A free, open-source system-wide equalizer for Android phones, tablets and Androi
 
 [繁體中文](README.zh-TW.md)
 
+**New to SonicLibre?** Read the [user guide](docs/user-guide/en.md).
+
 SonicLibre runs in the background and shapes the sound of whatever you are listening to. You don't need to pick a player first: open the app and adjust the EQ. No ads, no in-app purchases, no account, no internet permission, and it does not collect any data.
 
 > **Status:** in development, not released yet. There are no downloadable builds; you can [build it from source](#build-from-source).
