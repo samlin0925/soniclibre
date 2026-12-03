@@ -1,0 +1,9 @@
+Première version publique.
+
+- Égaliseur système : tout l’audio si l’appareil le permet, sinon les applis qui signalent leur session audio
+- 5 ou 10 bandes, préampli, limiteur, amplification des basses et virtualiseur
+- Préréglages intégrés et personnalisés, import et export JSON
+- Notification, panneau flottant et deux widgets
+- Démarrage facultatif après redémarrage
+- Mises en page pour téléphones, tablettes et autoradios
+- Neuf langues

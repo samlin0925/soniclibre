@@ -1,0 +1,9 @@
+Primera versión pública.
+
+- Ecualizador del sistema: todo el audio si el dispositivo lo admite; si no, las apps que anuncian su sesión de audio
+- 5 o 10 bandas, preamplificador, limitador, refuerzo de graves y virtualizador
+- Preajustes integrados y personalizados, importación y exportación en JSON
+- Notificación, panel flotante y dos widgets
+- Inicio opcional tras reiniciar
+- Diseños para móviles, tablets y radios de coche
+- Nueve idiomas

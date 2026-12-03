@@ -1,0 +1,34 @@
+SonicLibre ist ein kostenloser Open-Source-Equalizer, der im Hintergrund läuft und den Klang dessen formt, was du gerade hörst. Du musst keinen Player auswählen: App öffnen und den EQ einstellen.
+
+Keine Werbung, keine In-App-Käufe, kein Konto, keine Internetberechtigung, und es werden keine Daten erfasst.
+
+<b>Funktionen</b>
+
+<ul>
+<li><b>Systemweit zuerst.</b> Wenn das Gerät es unterstützt, wendet SonicLibre den Equalizer auf die globale Audioausgabe an; andernfalls auf Apps, die ihre Audiositzung melden. Es zeigt immer an, wo der EQ tatsächlich angewendet wird.</li>
+<li><b>Equalizer:</b> 5 oder 10 Bänder (DynamicsProcessing ab Android 9, der Equalizer des Geräts unter Android 8), Vorverstärkung, Limiter sowie Bassverstärkung und Virtualizer, sofern das Gerät sie unterstützt.</li>
+<li><b>Presets:</b> integrierte Kurven, eigene Presets sowie Import und Export als JSON.</li>
+<li><b>Schnellsteuerung:</b> eine Benachrichtigung, ein schwebendes Bedienfeld über anderen Apps und zwei Widgets.</li>
+<li><b>Start nach Neustart</b> (optional), praktisch bei Autoradios, die mit dem Auto starten.</li>
+<li><b>Anpassbares Layout</b> für Handys, Tablets und breite, flache Autoradio-Bildschirme.</li>
+<li><b>Neun Sprachen:</b> English, 繁體中文, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil).</li>
+</ul>
+
+<b>Einschränkungen</b>
+
+<ul>
+<li>Ob der EQ systemweit wirkt, hängt vom Gerät ab. Android erlaubt Apps, das anzufordern, aber manche Hersteller ignorieren oder beschränken es. SonicLibre prüft, was es kann, und bittet dich, es einmal durch Hinhören zu bestätigen; es nimmt dafür niemals Audio auf.</li>
+<li>Wenn der EQ nicht systemweit wirken kann, werden nur Player erfasst, die ihre Audiositzung melden. Starte SonicLibre vor der Wiedergabe, oder pausiere und starte die Wiedergabe erneut.</li>
+<li>Android Auto und Android Automotive OS werden nicht unterstützt. SonicLibre funktioniert auf Autoradios mit normalem Android.</li>
+</ul>
+
+<b>Berechtigungen</b>
+
+<ul>
+<li>Audioeinstellungen ändern: die Audioeffekte anwenden.</li>
+<li>Vordergrunddienst und Benachrichtigungen: den Equalizer im Hintergrund laufen lassen und seine Bedienelemente anzeigen.</li>
+<li>Über anderen Apps einblenden (optional): das schwebende Bedienfeld.</li>
+<li>Beim Start ausführen (optional, standardmäßig aus): nach einem Neustart des Geräts starten.</li>
+</ul>
+
+SonicLibre steht unter der Lizenz GPL-3.0-or-later.

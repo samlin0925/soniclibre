@@ -23,6 +23,10 @@
 - 對話框截圖只裁切對話框本身；通知只裁切 SonicLibre 的通知卡片。
 - 圖片授權由 `REUSE.toml` 標註（`docs/user-guide/images/**`）。
 
+## F-Droid 商店截圖
+
+`fastlane/metadata/android/{en-US,zh-TW}/images/phoneScreenshots/1～5.png` 直接使用同一批原始截圖（不裁切、不標註）：1 `eq-top`、2 `eq-bottom`、3 `presets-list`、4 `listening-1`、5 `car`。桌面類截圖（浮動面板、小工具）背景有其他 App 的圖示，通知截圖是系統通知欄，都不放進商店。其他語系沒有截圖時，F-Droid 顯示英文截圖。
+
 ## 清單
 
 | 圖片 | 章節 | 畫面 |

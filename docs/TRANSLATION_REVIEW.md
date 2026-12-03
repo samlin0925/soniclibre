@@ -17,6 +17,23 @@
 | Deutsch | `values-de` | AI 初稿，待校對 | | |
 | Português (BR) | `values-pt-rBR` | AI 初稿，待校對 | | |
 
+## F-Droid 商店文字
+
+`fastlane/metadata/android/<語系>/` 的標題、簡短說明（上限 80 字元）、完整說明（上限 4000 字元）、`changelogs/<versionCode>.txt`。英文為原文。這些檔案會原樣顯示在商店，不能加註解，所以校對狀態記錄在這裡。
+
+| 語系 | 狀態 | 校對者 | 日期 |
+|---|---|---|---|
+| `zh-TW` | AI 初稿（2026-12-01），待校對 | | |
+| `zh-CN` | AI 初稿（2026-12-03），待校對 | | |
+| `ja-JP` | AI 初稿（2026-12-03），待校對 | | |
+| `ko-KR` | AI 初稿（2026-12-03），待校對 | | |
+| `es-ES` | AI 初稿（2026-12-03），待校對 | | |
+| `fr-FR` | AI 初稿（2026-12-03），待校對 | | |
+| `de-DE` | AI 初稿（2026-12-03），待校對 | | |
+| `pt-BR` | AI 初稿（2026-12-03），待校對 | | |
+
+用詞同樣依 [GLOSSARY.md](GLOSSARY.md)；修改 App 功能說明時，九種語言要一起更新。
+
 ## 請校對者特別確認
 
 1. **核心用語**：Equalizer、Preset、Preamp、Virtualizer 的譯法是否為當地 Android 使用者熟悉的說法（見 GLOSSARY.md）。

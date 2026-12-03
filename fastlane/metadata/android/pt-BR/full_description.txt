@@ -1,0 +1,34 @@
+O SonicLibre é um equalizador gratuito e de código aberto que funciona em segundo plano e ajusta o som do que você está ouvindo. Não é preciso escolher um player: abra o app e ajuste o EQ.
+
+Sem anúncios, sem compras no app, sem conta, sem permissão de internet e sem coletar nenhum dado.
+
+<b>Recursos</b>
+
+<ul>
+<li><b>Todo o áudio primeiro.</b> Quando o dispositivo permite, o SonicLibre aplica o equalizador à saída de áudio global; caso contrário, aplica aos apps que anunciam a sessão de áudio. Ele sempre mostra onde o EQ está realmente aplicado.</li>
+<li><b>Equalizador:</b> 5 ou 10 bandas (DynamicsProcessing no Android 9 e posterior, o Equalizer do dispositivo no Android 8), pré-amplificador, limitador e, quando o dispositivo oferece, reforço de graves e virtualizador.</li>
+<li><b>Predefinições:</b> curvas integradas, predefinições personalizadas e importação e exportação em JSON.</li>
+<li><b>Controles rápidos:</b> uma notificação, um painel flutuante sobre outros apps e dois widgets.</li>
+<li><b>Iniciar após reiniciar</b> (opcional), útil em centrais multimídia que ligam junto com o carro.</li>
+<li><b>Layout adaptável</b> para celulares, tablets e telas de central multimídia largas e baixas.</li>
+<li><b>Nove idiomas:</b> English, 繁體中文, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil).</li>
+</ul>
+
+<b>Limitações</b>
+
+<ul>
+<li>Se o EQ chega a todo o áudio depende do dispositivo. O Android permite que os apps solicitem isso, mas alguns fabricantes ignoram ou limitam. O SonicLibre verifica o que pode e pede que você confirme uma vez ouvindo; ele nunca grava áudio para verificar.</li>
+<li>Quando não é possível aplicar a todo o áudio, só são cobertos os players que anunciam a sessão de áudio. Abra o SonicLibre antes de tocar, ou pause e toque de novo.</li>
+<li>Android Auto e Android Automotive OS não são compatíveis. O SonicLibre funciona em centrais multimídia com Android comum.</li>
+</ul>
+
+<b>Permissões</b>
+
+<ul>
+<li>Alterar configurações de áudio: aplicar os efeitos de áudio.</li>
+<li>Serviço em primeiro plano e notificações: manter o equalizador funcionando em segundo plano e mostrar os controles.</li>
+<li>Sobrepor a outros apps (opcional): o painel flutuante.</li>
+<li>Executar na inicialização (opcional, desativado por padrão): iniciar depois que o dispositivo reinicia.</li>
+</ul>
+
+O SonicLibre é licenciado sob a GPL-3.0-or-later.

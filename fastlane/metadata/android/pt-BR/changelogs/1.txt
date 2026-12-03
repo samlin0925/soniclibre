@@ -1,0 +1,9 @@
+Primeira versão pública.
+
+- Equalizador do sistema: todo o áudio quando o dispositivo permite; caso contrário, os apps que anunciam a sessão de áudio
+- 5 ou 10 bandas, pré-amplificador, limitador, reforço de graves e virtualizador
+- Predefinições integradas e personalizadas, importação e exportação em JSON
+- Notificação, painel flutuante e dois widgets
+- Início opcional após reiniciar
+- Layouts para celulares, tablets e centrais multimídia
+- Nove idiomas

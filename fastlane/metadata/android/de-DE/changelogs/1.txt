@@ -1,0 +1,9 @@
+Erste öffentliche Version.
+
+- Systemweiter Equalizer: das gesamte Audio, wenn das Gerät es unterstützt, sonst Apps, die ihre Audiositzung melden
+- 5 oder 10 Bänder, Vorverstärkung, Limiter, Bassverstärkung und Virtualizer
+- Integrierte und eigene Presets, Import und Export als JSON
+- Benachrichtigung, schwebendes Bedienfeld und zwei Widgets
+- Optionaler Start nach Neustart
+- Layouts für Handys, Tablets und Autoradios
+- Neun Sprachen

@@ -1,0 +1,34 @@
+SonicLibre est un égaliseur gratuit et open source qui fonctionne en arrière-plan et façonne le son de ce que vous écoutez. Inutile de choisir un lecteur : ouvrez l’appli et réglez l’EQ.
+
+Pas de publicité, pas d’achats intégrés, pas de compte, pas d’autorisation d’accès à Internet, et aucune donnée collectée.
+
+<b>Fonctionnalités</b>
+
+<ul>
+<li><b>Tout l’audio d’abord.</b> Si l’appareil le permet, SonicLibre applique l’égaliseur à la sortie audio globale ; sinon, il l’applique aux applis qui signalent leur session audio. Il indique toujours où l’EQ est réellement appliqué.</li>
+<li><b>Égaliseur :</b> 5 ou 10 bandes (DynamicsProcessing sous Android 9 et versions ultérieures, l’Equalizer de l’appareil sous Android 8), préampli, limiteur et, si l’appareil les prend en charge, amplification des basses et virtualiseur.</li>
+<li><b>Préréglages :</b> courbes intégrées, préréglages personnalisés, import et export au format JSON.</li>
+<li><b>Commandes rapides :</b> une notification, un panneau flottant au-dessus des autres applis et deux widgets.</li>
+<li><b>Démarrage après redémarrage</b> (facultatif), pratique sur les autoradios qui s’allument avec la voiture.</li>
+<li><b>Mise en page adaptative</b> pour téléphones, tablettes et écrans d’autoradio larges et bas.</li>
+<li><b>Neuf langues :</b> English, 繁體中文, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil).</li>
+</ul>
+
+<b>Limites</b>
+
+<ul>
+<li>L’application de l’EQ à tout l’audio dépend de l’appareil. Android permet aux applis de la demander, mais certains fabricants l’ignorent ou la limitent. SonicLibre vérifie ce qu’il peut et vous demande de confirmer une fois à l’écoute ; il n’enregistre jamais l’audio pour vérifier.</li>
+<li>Lorsque l’EQ ne peut pas être appliqué à tout l’audio, seuls les lecteurs qui signalent leur session audio sont couverts. Lancez SonicLibre avant la lecture, ou mettez en pause puis relancez la lecture.</li>
+<li>Android Auto et Android Automotive OS ne sont pas pris en charge. SonicLibre fonctionne sur les autoradios équipés d’Android standard.</li>
+</ul>
+
+<b>Autorisations</b>
+
+<ul>
+<li>Modifier les paramètres audio : appliquer les effets audio.</li>
+<li>Service de premier plan et notifications : garder l’égaliseur actif en arrière-plan et afficher ses commandes.</li>
+<li>Superposer aux autres applis (facultatif) : le panneau flottant.</li>
+<li>Exécuter au démarrage (facultatif, désactivé par défaut) : démarrer après le redémarrage de l’appareil.</li>
+</ul>
+
+SonicLibre est distribué sous licence GPL-3.0-or-later.
