@@ -4,7 +4,7 @@ This is a plan, not a promise. SonicLibre is a volunteer project, and order and 
 
 ## 0.1.0: first public release
 
-The features in [CHANGELOG.md](CHANGELOG.md) under "Unreleased", plus:
+The features in [CHANGELOG.md](CHANGELOG.md) under "0.1.0", plus:
 
 - [ ] Testing on more devices and streaming apps, recorded in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)
 - [x] Final app icon
