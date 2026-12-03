@@ -95,4 +95,4 @@ Third-party components (AndroidX, Kotlin, kotlinx, Okio, Material Icons and othe
 
 ## Contact
 
-Feedback: use **Settings > About SonicLibre > Contact and feedback** in the app. Bug reports and feature requests: [GitHub Issues](https://github.com/samlin0925/soniclibre/issues).
+Feedback: use **Settings > About SonicLibre > Contact and feedback** in the app. Bug reports and feature requests: [GitHub Issues](https://github.com/samlin0925/soniclibre/issues). Questions: [GitHub Discussions](https://github.com/samlin0925/soniclibre/discussions/categories/q-a).

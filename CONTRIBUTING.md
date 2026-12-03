@@ -109,5 +109,6 @@ Releases are made by the maintainer; the procedure is in [docs/RELEASE.md](docs/
 ## Reporting problems
 
 - Bugs and ideas: open an issue using the templates.
+- Questions: ask in [Discussions](https://github.com/samlin0925/soniclibre/discussions/categories/q-a).
 - Security vulnerabilities: do not open a public issue; see [SECURITY.md](SECURITY.md).
 - Conduct: this project follows the [Code of Conduct](CODE_OF_CONDUCT.md).

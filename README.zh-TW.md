@@ -95,6 +95,6 @@ SonicLibre 是自由軟體，採用 [GNU General Public License v3.0 or later](L
 
 ## 聯絡
 
-意見回饋：請使用 App 內的**設定 > 關於 SonicLibre > 聯絡與意見回饋**。問題回報與功能建議：[GitHub Issues](https://github.com/samlin0925/soniclibre/issues)。
+意見回饋：請使用 App 內的**設定 > 關於 SonicLibre > 聯絡與意見回饋**。問題回報與功能建議：[GitHub Issues](https://github.com/samlin0925/soniclibre/issues)。使用上的疑問：[GitHub Discussions](https://github.com/samlin0925/soniclibre/discussions/categories/q-a)。
 
 （英文版 [README.md](README.md) 為主要版本；兩者內容不一致時以英文版為準。）
