@@ -1,6 +1,6 @@
 # SonicLibre — 測試報告
 
-階段 10（`.ai/prompts/09_TESTING_QA.md`）的測試結果。逐項執行、逐項更新；未執行的項目標示「未測試」及原因，不視為通過。
+第一版發布前的測試結果。逐項執行、逐項更新；未執行的項目標示「未測試」及原因，不視為通過。
 
 ## 測試環境
 
@@ -43,7 +43,7 @@
 - 直接依賴：kotlin-stdlib、core-ktx、activity-compose、lifecycle-runtime-compose、lifecycle-viewmodel-compose、navigation-compose、datastore-preferences、kotlinx-serialization-json、Compose BOM（ui、ui-graphics、ui-tooling-preview、material3）。
 - 遞移依賴共 129 個 artifact，group 只有 `androidx.*`、`org.jetbrains.*`、`org.jspecify`、`com.squareup.okio`（DataStore 使用）、`com.google.guava:listenablefuture:1.0`（AndroidX 使用的空介面 artifact）。
 - `ui-tooling-preview` 在 release classpath 中：只有 `@Preview` 註解，R8 會移除未使用的類別，影響很小，維持現狀。
-- 授權記錄：Okio、listenablefuture 都是 Apache 2.0，階段 11 列入 NOTICE（已在 .ai/TASKS.md）。
+- 授權記錄：Okio、listenablefuture 都是 Apache 2.0，已列入 NOTICE。
 
 ## 2. Unit Test 覆蓋率（2026-12-01）
 
@@ -81,7 +81,7 @@
 | 類別 | 原因 | 改由 |
 |---|---|---|
 | `audio/AudioEffectController`（478 行）、各 Engine | 直接建立 `AudioEffect`、使用 Context／AudioManager，JVM 上無法執行 | 儀器測試（AudioEffect 能力查詢）與實機聆聽；判定邏輯已抽到 `domain/model` 並有測試 |
-| `ui/settings/PresetBackupViewModel` | 依賴 `android.net.Uri` 與 `PresetFiles`（ContentResolver）；JSON 解析與匯入規劃已由 `PresetJson`、`PresetImport` 測試 | 實機手動測試（.ai/TASKS.md「未測試」階段 7 B） |
+| `ui/settings/PresetBackupViewModel` | 依賴 `android.net.Uri` 與 `PresetFiles`（ContentResolver）；JSON 解析與匯入規劃已由 `PresetJson`、`PresetImport` 測試 | 實機手動測試（`docs/MANUAL_TEST_CHECKLIST.md`） |
 | `ui/settings/SettingsViewModel` | 只轉呼叫 Repository 與 Android 類別（OverlayPermission、PowerSettings、AppLocales，都需要 Context），自己的邏輯只有浮動面板權限判斷、語言切換是否要重建 Activity（依 `Build.VERSION`） | 實機手動測試 |
 | DataStore Repository／Store | 需要 Android 檔案系統與 DataStore 執行環境；序列化模型已由 `StoredModelsTest` 測試 | 儀器測試（09 列為 Instrumented Test） |
 | Compose 畫面、服務、通知、小工具、浮動面板 | Android UI 與系統服務 | Compose UI Test（儀器測試）與實機手動測試 |
@@ -108,7 +108,7 @@
 |---|---|---|
 | Major | 系統在背景重新建立 START_STICKY 服務時，Android 12+ 可能拒絕 `startForeground`（`ForegroundServiceStartNotAllowedException`），`onCreate` 沒有捕捉，造成背景崩潰；接著 `onDestroy` 存取未初始化的 `floatingPanel` 會再崩潰一次 | ✅ 已修正：捕捉後 `stopSelf()`，`onStartCommand` 回傳 `START_NOT_STICKY`，`onDestroy`／`onConfigurationChanged` 不處理未完成的初始化。不改變使用者「執行中」的選擇，下次開啟 App 會再啟動。**未實機測試**（無法穩定讓系統終止並重建服務） |
 | Minor | EQ 設定存檔失敗時仍被記為已儲存，設定沒有再改變就不會重試；被新變更取消的存檔也會被記成失敗並寫警告 | ✅ 已修正：只在成功時更新；取消時不記錄 |
-| Minor | 匯出使用 `"wt"` 模式；少數 DocumentsProvider 不支援時會失敗 | 不會崩潰，會顯示「匯出失敗」。記錄到 .ai/TASKS.md，待實機用 Google Drive 等驗證 |
+| Minor | 匯出使用 `"wt"` 模式；少數 DocumentsProvider 不支援時會失敗 | 不會崩潰，會顯示「匯出失敗」。待實機用 Google Drive 等驗證 |
 | Minor | Session 廣播 receiver 必須 exported，任何 App 都能送出假的 session 廣播，最多占用 8 個 session 並淘汰較早的 | Android 音效 session 協定本身的限制（其他 EQ App 也一樣）；只影響後備模式，不會崩潰。記錄為已知事項 |
 | Minor（只有 debug） | 測試訊號 `AudioTrack.write` 失敗時寫入執行緒結束，但狀態仍是「播放中」，要先按停止才能重新播放 | Release 版不包含，不修正 |
 | — | `DataStoreSettingsRepository` 在主執行緒用 `runBlocking` 讀第一筆設定 | 刻意的設計（避免第一個畫面閃出預設主題，檔案很小），維持現狀 |
@@ -158,7 +158,7 @@
 
 ## 5. 各類別測試狀態總表
 
-依 `.ai/prompts/09_TESTING_QA.md` 的分類。「✅ 實機」是 2026-11-29～30 在 Xiaomi 14T Pro 上確認過的；「⏳」是還沒測，原因寫在備註。
+「✅ 實機」是 2026-11-29～30 在 Xiaomi 14T Pro 上確認過的；「⏳」是還沒測，原因寫在備註。
 
 | 類別 | 項目 | 狀態 | 備註 |
 |---|---|---|---|
@@ -204,10 +204,10 @@
 
 | 嚴重度 | 問題 | 來源 |
 |---|---|---|
-| Major | 2026-11-30 改版後的主要流程（全域優先、聆聽測試、開機自動啟動、拖曳移除）還沒有任何實機測試 | .ai/TASKS.md「未測試」 |
+| Major | 2026-11-30 改版後的主要流程（全域優先、聆聽測試、開機自動啟動、拖曳移除）還沒有任何實機測試 | `docs/MANUAL_TEST_CHECKLIST.md` |
 | Minor | 車機矮螢幕（約 1280×480 dp）上 EQ 滑桿要捲動才看得到 | 2026-12-01 已改程式（600 dp 短視窗門檻、狀態移到右欄），畫面待驗證 |
-| Minor | 浮動面板顯示「輕觸檢查」，但面板內沒有檢查按鈕 | .ai/TASKS.md「已知事項」，待使用者決定 |
-| Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | .ai/TASKS.md「已知事項」，待母語校對 |
+| Minor | 浮動面板顯示「輕觸檢查」，但面板內沒有檢查按鈕 | 2026-12-01 已加入「Check」按鈕，未實機測試 |
+| Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | 待母語校對（`docs/TRANSLATION_REVIEW.md`） |
 | Minor | 匯出用的 `"wt"` 模式在少數 DocumentsProvider 可能失敗（不會崩潰） | 第 3 節 |
 | Minor | 假的 session 廣播可以占用 session（Android 協定限制） | 第 3 節 |
 

@@ -8,7 +8,7 @@ version = 1
 SPDX-PackageName = "SonicLibre"
 SPDX-PackageSupplier = "Sam Lin"
 
-# Documentation, AI collaboration prompts and repository settings.
+# Documentation and repository settings.
 [[annotations]]
 path = [
     "**.md",

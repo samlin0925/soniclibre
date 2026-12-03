@@ -16,8 +16,6 @@ These are fixed for the project. A pull request that breaks one of them will not
 
 For a larger change or a new feature, open an issue first so we can agree on the approach. [ROADMAP.md](ROADMAP.md) lists what is planned and what is out of scope.
 
-The reasons behind past design decisions are recorded in [.ai/CONTEXT.md](.ai/CONTEXT.md) (in Traditional Chinese). The `.ai/` folder holds the maintainer's notes for AI coding assistants; you do not need to read it to contribute.
-
 ## Development environment
 
 | Tool | Version |
