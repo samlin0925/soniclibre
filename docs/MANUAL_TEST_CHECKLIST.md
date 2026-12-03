@@ -2,7 +2,7 @@
 
 自動化測試（Unit Test、Lint）測不到的項目。每次正式發布前，以及修改相關功能後，逐項執行並勾選；結果記錄到 `docs/TEST_REPORT.md`，App 相容性記錄到 `docs/COMPATIBILITY.md`。
 
-- 每一項都寫明「步驟 → 預期結果」。結果不符時記錄到 .ai/TASKS.md，並標示嚴重度（Blocker／Critical／Major／Minor）。
+- 每一項都寫明「步驟 → 預期結果」。結果不符時開 Issue 回報（維護者另記錄到 `.ai/TASKS.md`），並標示嚴重度（Blocker／Critical／Major／Minor）。
 - 測不了的項目標示「未測試」及原因，不可視為通過。
 - 「聽」代表必須實際聆聽確認，只看 UI 數值或 `dumpsys` 不算生效。
 
