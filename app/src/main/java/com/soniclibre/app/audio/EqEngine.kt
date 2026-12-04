@@ -5,6 +5,7 @@ package com.soniclibre.app.audio
 
 import android.media.audiofx.AudioEffect
 import com.soniclibre.app.domain.model.EffectSettings
+import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.EqualizerCapabilities
 
@@ -58,6 +59,12 @@ internal interface EqEffect {
 
     /** No-op on engines without a preamp. */
     fun setPreamp(millibel: Int)
+
+    /**
+     * Headphone correction after the user's EQ, with its preamp; null removes it. Engines without
+     * a correction stage fold it into their bands.
+     */
+    fun setCorrection(correction: HeadphoneCorrection?)
 
     /** No-op on engines without a limiter. */
     fun setLimiterEnabled(enabled: Boolean)

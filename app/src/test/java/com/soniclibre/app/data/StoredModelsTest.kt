@@ -7,6 +7,12 @@ import com.soniclibre.app.domain.model.BuiltInPreset
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.EffectSettings
 import com.soniclibre.app.domain.model.EqEngineType
+import com.soniclibre.app.domain.model.FilterType
+import com.soniclibre.app.domain.model.HeadphoneCorrection
+import com.soniclibre.app.domain.model.OutputDevice
+import com.soniclibre.app.domain.model.OutputKind
+import com.soniclibre.app.domain.model.OutputProfiles
+import com.soniclibre.app.domain.model.ParametricFilter
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
 import org.junit.Assert.assertEquals
@@ -97,5 +103,48 @@ class StoredModelsTest {
             ),
         )
         assertEquals(listOf("custom.ok"), stored.toDomain().map { it.id })
+    }
+
+    @Test
+    fun correction_roundTripsInEqState() {
+        val correction = HeadphoneCorrection(
+            name = "HD 800",
+            preampDb = -6.1,
+            filters = listOf(
+                ParametricFilter(FilterType.LowShelf, 105.0, 6.4, 0.7),
+                ParametricFilter(FilterType.Peak, 1_928.0, 3.5, 1.28),
+            ),
+        )
+        val withCorrection = settings.copy(correction = correction, correctionEnabled = false)
+        val json = StorageJson.encodeToString(StoredEqState.serializer(), StoredEqState.fromDomain(withCorrection))
+        assertEquals(withCorrection, StorageJson.decodeFromString(StoredEqState.serializer(), json).toDomain())
+    }
+
+    @Test
+    fun invalidCorrection_readsAsNone() {
+        val json = """{"schemaVersion":1,"correction":{"name":"x","filters":[{"type":"LowPass","frequencyHz":100,"gainDb":0,"q":1}]}}"""
+        assertNull(StorageJson.decodeFromString(StoredEqState.serializer(), json).toDomain().correction)
+    }
+
+    @Test
+    fun outputProfiles_roundTripThroughJson() {
+        val buds = OutputDevice(OutputKind.Bluetooth, "Buds")
+        val profiles = OutputProfiles(current = OutputDevice(OutputKind.Speaker, null))
+            .withEnabled(true, settings)
+            .onOutputChanged(buds, settings).profiles
+        val json = StorageJson.encodeToString(StoredOutputProfiles.serializer(), StoredOutputProfiles.fromDomain(profiles))
+        val restored = StorageJson.decodeFromString(StoredOutputProfiles.serializer(), json).toDomain()
+        assertEquals(profiles.current, restored.current)
+        assertEquals(profiles.enabled, restored.enabled)
+        assertEquals(profiles.saved.keys, restored.saved.keys)
+        assertEquals(profiles.saved.getValue(buds.key).eq, restored.saved.getValue(buds.key).eq)
+    }
+
+    @Test
+    fun outputProfiles_dropUnknownDeviceKinds() {
+        val json = """{"schemaVersion":1,"enabled":true,"devices":[{"device":{"kind":"Satellite"},"eq":{}}]}"""
+        val restored = StorageJson.decodeFromString(StoredOutputProfiles.serializer(), json).toDomain()
+        assertTrue(restored.enabled)
+        assertTrue(restored.saved.isEmpty())
     }
 }

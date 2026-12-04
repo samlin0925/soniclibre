@@ -58,6 +58,23 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- "Open with" / "Share" for AutoEq files (ParametricEQ.txt, FixedBandEQ.txt). The
+                 file is only read and checked; the user confirms before it is applied. -->
+            <intent-filter android:label="@string/correction_open_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter android:label="@string/correction_open_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- Long press on the Quick Settings tile opens the app. -->
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
         </activity>
 
         <service
@@ -67,6 +84,21 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="System-wide audio equalizer: keeps audio effects attached to the audio sessions of other apps (music, podcasts, video) while the user listens in those apps." />
+        </service>
+
+        <!-- Quick Settings tile to turn the equalizer on and off. Only the system can bind it. -->
+        <service
+            android:name=".service.EqualizerTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_equalizer"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
         </service>
 
         <!-- Only reacts to the protected system broadcast; checks the user's setting first. -->

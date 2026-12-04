@@ -3,12 +3,23 @@
 
 package com.soniclibre.app.data
 
+import com.soniclibre.app.domain.model.AutoEqFile
 import com.soniclibre.app.domain.model.EffectSettings
 import com.soniclibre.app.domain.model.EqEngineType
+import com.soniclibre.app.domain.model.FilterType
+import com.soniclibre.app.domain.model.HeadphoneCorrection
+import com.soniclibre.app.domain.model.OutputDevice
+import com.soniclibre.app.domain.model.OutputKind
+import com.soniclibre.app.domain.model.OutputProfiles
+import com.soniclibre.app.domain.model.ParametricFilter
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
+import com.soniclibre.app.domain.model.SavedOutput
+import com.soniclibre.app.domain.model.deviceEq
+import com.soniclibre.app.domain.model.withDeviceEq
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlin.math.abs
 
 /**
  * On-disk formats (JSON in DataStore files under `datastore/`).
@@ -42,6 +53,8 @@ internal data class StoredEqState(
     val virtualizerStrength: Int = 0,
     val selectedPresetId: String? = null,
     val isModified: Boolean = false,
+    val correction: StoredCorrection? = null,
+    val correctionEnabled: Boolean = true,
 ) {
     /** Values are only trusted as far as the domain allows; the controller fits them to the engine. */
     fun toDomain(): EffectSettings {
@@ -59,6 +72,8 @@ internal data class StoredEqState(
             virtualizerEnabled = virtualizerEnabled,
             selectedPresetId = selectedPresetId,
             isModified = isModified,
+            correction = correction?.toDomain(),
+            correctionEnabled = correctionEnabled,
         ).withBassBoostStrength(bassBoostStrength).withVirtualizerStrength(virtualizerStrength)
     }
 
@@ -79,6 +94,93 @@ internal data class StoredEqState(
             virtualizerStrength = settings.virtualizerStrength,
             selectedPresetId = settings.selectedPresetId,
             isModified = settings.isModified,
+            correction = settings.correction?.let(StoredCorrection::fromDomain),
+            correctionEnabled = settings.correctionEnabled,
+        )
+    }
+}
+
+/** A headphone correction; filter types by enum name. Invalid ones read as no correction. */
+@Serializable
+internal data class StoredCorrection(
+    val name: String,
+    val preampDb: Double = 0.0,
+    val filters: List<StoredFilter> = emptyList(),
+) {
+    fun toDomain(): HeadphoneCorrection? {
+        val parsed = filters.map { it.toDomain() ?: return null }
+        if (parsed.isEmpty() || parsed.size > AutoEqFile.MAX_FILTERS) return null
+        if (abs(preampDb) > AutoEqFile.MAX_ABS_GAIN_DB) return null
+        return HeadphoneCorrection(name.take(AutoEqFile.MAX_NAME_LENGTH), preampDb, parsed)
+    }
+
+    companion object {
+        fun fromDomain(correction: HeadphoneCorrection) = StoredCorrection(
+            name = correction.name,
+            preampDb = correction.preampDb,
+            filters = correction.filters.map { StoredFilter(it.type.name, it.frequencyHz, it.gainDb, it.q) },
+        )
+    }
+}
+
+@Serializable
+internal data class StoredFilter(val type: String, val frequencyHz: Double, val gainDb: Double, val q: Double) {
+    fun toDomain(): ParametricFilter? {
+        val filterType = FilterType.entries.firstOrNull { it.name == type } ?: return null
+        val filter = ParametricFilter(filterType, frequencyHz, gainDb, q)
+        val valid = frequencyHz in AutoEqFile.MIN_FREQUENCY_HZ..AutoEqFile.MAX_FREQUENCY_HZ &&
+            abs(gainDb) <= AutoEqFile.MAX_ABS_GAIN_DB && q in AutoEqFile.MIN_Q..AutoEqFile.MAX_Q
+        return filter.takeIf { valid }
+    }
+}
+
+/** "Remember the EQ for each output device" (`datastore/output_profiles.json`). */
+@Serializable
+internal data class StoredOutputProfiles(
+    val schemaVersion: Int = SCHEMA_VERSION,
+    val enabled: Boolean = false,
+    val current: StoredOutputDevice? = null,
+    val devices: List<StoredSavedOutput> = emptyList(),
+) {
+    /** Unreadable devices are dropped; the rest are kept. */
+    fun toDomain(): OutputProfiles = OutputProfiles(
+        enabled = enabled,
+        current = current?.toDomain(),
+        saved = devices.mapNotNull { it.toDomain() }.associateBy { it.device.key },
+    )
+
+    companion object {
+        const val SCHEMA_VERSION = 1
+
+        fun fromDomain(profiles: OutputProfiles) = StoredOutputProfiles(
+            enabled = profiles.enabled,
+            current = profiles.current?.let(StoredOutputDevice::fromDomain),
+            devices = profiles.saved.values.map(StoredSavedOutput::fromDomain),
+        )
+    }
+}
+
+@Serializable
+internal data class StoredOutputDevice(val kind: String, val name: String? = null) {
+    fun toDomain(): OutputDevice? = OutputKind.entries.firstOrNull { it.name == kind }?.let { OutputDevice(it, name) }
+
+    companion object {
+        fun fromDomain(device: OutputDevice) = StoredOutputDevice(device.kind.name, device.name)
+    }
+}
+
+/** The per-device EQ reuses the EQ state format; its global fields are ignored. */
+@Serializable
+internal data class StoredSavedOutput(val device: StoredOutputDevice, val eq: StoredEqState) {
+    fun toDomain(): SavedOutput? {
+        val outputDevice = device.toDomain() ?: return null
+        return SavedOutput(outputDevice, eq.toDomain().deviceEq())
+    }
+
+    companion object {
+        fun fromDomain(saved: SavedOutput) = StoredSavedOutput(
+            device = StoredOutputDevice.fromDomain(saved.device),
+            eq = StoredEqState.fromDomain(EffectSettings().withDeviceEq(saved.eq)),
         )
     }
 }

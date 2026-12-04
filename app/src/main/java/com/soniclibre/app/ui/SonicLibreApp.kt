@@ -39,6 +39,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.soniclibre.app.ui.adaptive.LocalWindowSize
 import com.soniclibre.app.ui.adaptive.WindowSize
+import com.soniclibre.app.ui.equalizer.ImportCorrectionDialog
 import com.soniclibre.app.ui.listening.ListeningTestDialog
 import com.soniclibre.app.ui.navigation.AboutRoute
 import com.soniclibre.app.ui.navigation.ConnectionInfoRoute
@@ -51,7 +52,8 @@ import com.soniclibre.app.ui.navigation.TopLevelDestination
  * head units).
  *
  * [listeningTestRequests] goes up when the floating panel's Check button opens the app; each new
- * value shows the listening test over whatever screen is open.
+ * value shows the listening test over whatever screen is open. AutoEq files opened or shared from
+ * other apps are confirmed in a dialog over whatever screen is open, too.
  */
 @Composable
 fun SonicLibreApp(listeningTestRequests: Int = 0) {
@@ -62,6 +64,8 @@ fun SonicLibreApp(listeningTestRequests: Int = 0) {
     if (showListeningTest) {
         ListeningTestDialog(onDismiss = { showListeningTest = false })
     }
+    // An AutoEq file opened or shared from another app, waiting for the user to confirm.
+    ImportCorrectionDialog()
 
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()

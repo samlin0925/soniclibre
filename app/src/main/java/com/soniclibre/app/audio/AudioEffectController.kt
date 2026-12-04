@@ -30,7 +30,10 @@ import com.soniclibre.app.domain.model.EqualizerCapabilities
 import com.soniclibre.app.domain.model.GlobalApiCheck
 import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.GlobalVerdict
+import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.ListeningTest
+import com.soniclibre.app.domain.model.OutputDevice
+import com.soniclibre.app.domain.model.OutputProfiles
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.SessionRegistry
 import com.soniclibre.app.domain.model.SessionStatus
@@ -43,6 +46,7 @@ import com.soniclibre.app.domain.model.selectEqEngine
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.AudioPreferencesStore
 import com.soniclibre.app.domain.repository.EffectSettingsStore
+import com.soniclibre.app.domain.repository.OutputProfilesStore
 import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.EffectEngineLifecycle
 import kotlinx.coroutines.CancellationException
@@ -89,6 +93,10 @@ import java.util.concurrent.Executors
  * counts for the build it was given on ([deviceFingerprint]). The EQ settings are kept in
  * [settingsStore]: restored before anything else and saved shortly after every change.
  *
+ * The active output device is followed through [OutputDeviceMonitor]. With "remember the EQ for
+ * each output device" on, switching outputs swaps the per-device part of the settings
+ * ([OutputProfiles], kept in [outputProfilesStore]).
+ *
  * @param appLabel resolves a package name to a user-visible app name, or null if unknown.
  */
 class AudioEffectController(
@@ -96,6 +104,7 @@ class AudioEffectController(
     private val appLabel: (packageName: String) -> String?,
     private val preferences: AudioPreferencesStore,
     private val settingsStore: EffectSettingsStore,
+    private val outputProfilesStore: OutputProfilesStore,
     private val deviceFingerprint: String,
 ) : AudioEffectsRepository, AudioSessionBinder, EffectEngineLifecycle {
 
@@ -152,6 +161,12 @@ class AudioEffectController(
     /** True while the owner (foreground service) runs; no effects exist otherwise. */
     private var active = false
 
+    private var outputProfiles = OutputProfiles()
+
+    private val outputMonitor = OutputDeviceMonitor(audioManager) { device ->
+        scope.launch { onOutputChanged(device) }
+    }
+
     /** The effects attached to one audio session. */
     private class SessionEffects(val sessionId: Int, val packageName: String?, val appLabel: String?) {
         var eq: EqEffect? = null
@@ -174,6 +189,8 @@ class AudioEffectController(
             probeEffects()
             selectEngine()
             publish()
+            // After the restore, so the first report compares against the saved device.
+            outputMonitor.start()
         }
     }
 
@@ -386,7 +403,55 @@ class AudioEffectController(
         it.eq?.applyAll(settings)
     }
 
+    override fun setHeadphoneCorrection(correction: HeadphoneCorrection?) =
+        update({ copy(correction = correction, correctionEnabled = true) }) {
+            it.eq?.setCorrection(settings.activeCorrection)
+        }
+
+    override fun setCorrectionEnabled(enabled: Boolean) = update({ copy(correctionEnabled = enabled) }) {
+        it.eq?.setCorrection(settings.activeCorrection)
+    }
+
+    override fun setOutputProfilesEnabled(enabled: Boolean) {
+        scope.launch {
+            updateOutputProfiles(outputProfiles.withEnabled(enabled, settings))
+            publish()
+        }
+    }
+
+    override fun forgetOtherOutputs() {
+        scope.launch {
+            updateOutputProfiles(outputProfiles.forgetOthers(settings))
+            publish()
+        }
+    }
+
     // ---- Internals (effect thread) ----
+
+    /** The output changed: with per-device EQ on, the new device's settings replace the current ones. */
+    private fun onOutputChanged(device: OutputDevice?) {
+        val change = outputProfiles.onOutputChanged(device, settings)
+        updateOutputProfiles(change.profiles)
+        if (change.settings !== settings) {
+            settings = capabilities?.let { change.settings.fittedTo(it) } ?: change.settings
+            logDebug("Output ${device?.kind}: per-device EQ loaded")
+            // The listening test keeps its own curve until it ends; it then restores these settings.
+            if (testPhase == null) effectTargets().forEach { applyAll(it) }
+        }
+        publish()
+    }
+
+    private fun updateOutputProfiles(profiles: OutputProfiles) {
+        if (profiles == outputProfiles) return
+        outputProfiles = profiles
+        scope.launch {
+            runCatching { outputProfilesStore.save(profiles) }
+                .onFailure {
+                    if (it is CancellationException) throw it
+                    logWarn("Saving output profiles failed", it)
+                }
+        }
+    }
 
     /** Updates desired settings, applies the change to every session and publishes state. */
     private fun update(change: EffectSettings.() -> EffectSettings, apply: (SessionEffects) -> Unit) {
@@ -416,6 +481,9 @@ class AudioEffectController(
         settings = (savedEq ?: settings).copy(connectionMode = saved.connectionMode, simulateGlobalUnsupported = false)
         savedSettings = settings
         globalHeard = saved.globalVerdict.heardOn(deviceFingerprint)
+        outputProfiles = runCatching { runBlocking { outputProfilesStore.load() } }
+            .onFailure { logWarn("Restoring output profiles failed", it) }
+            .getOrDefault(OutputProfiles())
         logDebug("Restored: mode=${saved.connectionMode} heard=$globalHeard")
     }
 
@@ -808,6 +876,11 @@ class AudioEffectController(
             listeningTestRunning = testPhase != null,
             simulateGlobalUnsupported = settings.simulateGlobalUnsupported,
             serviceRunning = active,
+            correction = settings.correction,
+            correctionEnabled = settings.correctionEnabled,
+            outputDevice = outputProfiles.current,
+            outputProfilesEnabled = outputProfiles.enabled,
+            otherSavedOutputs = outputProfiles.otherSavedCount,
         )
     }
 

@@ -62,6 +62,10 @@ class SettingsViewModel(
 
     fun setSimulateGlobalUnsupported(simulate: Boolean) = effects.setSimulateGlobalUnsupported(simulate)
 
+    fun setOutputProfilesEnabled(enabled: Boolean) = effects.setOutputProfilesEnabled(enabled)
+
+    fun forgetOtherOutputs() = effects.forgetOtherOutputs()
+
     val overlayPermissionGranted: StateFlow<Boolean> = overlayPermission.granted
 
     val servicePreferences: StateFlow<ServicePreferences> = servicePreferencesStore.preferences

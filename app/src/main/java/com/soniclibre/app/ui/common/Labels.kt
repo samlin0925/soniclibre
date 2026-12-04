@@ -10,6 +10,8 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.BuiltInPreset
+import com.soniclibre.app.domain.model.OutputDevice
+import com.soniclibre.app.domain.model.OutputKind
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.ui.format.AudioFormat
 import java.util.Locale
@@ -53,3 +55,16 @@ val BuiltInPreset.labelRes: Int
         BuiltInPreset.Acoustic -> R.string.preset_acoustic
         BuiltInPreset.Podcast -> R.string.preset_podcast
     }
+
+/** The output's product name when it has one, otherwise its kind. */
+@Composable
+@ReadOnlyComposable
+fun outputDeviceName(device: OutputDevice): String = device.displayName ?: stringResource(
+    when (device.kind) {
+        OutputKind.Speaker -> R.string.output_speaker
+        OutputKind.Wired -> R.string.output_wired
+        OutputKind.Usb -> R.string.output_usb
+        OutputKind.Bluetooth -> R.string.output_bluetooth
+        OutputKind.Hdmi -> R.string.output_hdmi
+    },
+)

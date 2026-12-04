@@ -8,12 +8,14 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import com.soniclibre.app.domain.model.DynamicsProcessingLayout
 import com.soniclibre.app.domain.model.EffectSettings
+import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.EqualizerCapabilities
 
 /**
- * Main engine on [DynamicsProcessing] (API 28+). Uses only the Pre-EQ stage as a graphic EQ plus
- * the limiter; MBC and Post-EQ are not used. Bands and gain range are app-defined
+ * Main engine on [DynamicsProcessing] (API 28+). The Pre-EQ stage is the user's graphic EQ, the
+ * Post-EQ stage the headphone correction (31 fixed bands, disabled when there is none), followed by
+ * the limiter; MBC is not used. The correction's preamp is added to the input gain. Bands and gain range are app-defined
  * ([DynamicsProcessingLayout]), so the band count is chosen by the user, not the device.
  *
  * The band count is fixed when the effect is created, so changing it means creating a new effect.
@@ -48,11 +50,12 @@ internal class DynamicsProcessingEngine(private val newAudioSessionId: () -> Int
             bandCount,
             false, // mbcInUse
             0,
-            false, // postEqInUse
-            0,
+            true, // postEqInUse
+            CORRECTION_CUTOFFS.size,
             true, // limiterInUse
         )
             .setPreEqAllChannelsTo(preEq)
+            .setPostEqAllChannelsTo(correctionEq(null))
             .setLimiterAllChannelsTo(limiter(enabled = true))
             .setInputGainAllChannelsTo(0f)
             .build()
@@ -65,8 +68,12 @@ internal class DynamicsProcessingEngine(private val newAudioSessionId: () -> Int
         private val cutoffs: List<Float>,
     ) : AudioEffectEqEffect(dp) {
 
+        private var preampMillibel = 0
+        private var correctionPreampMillibel = 0
+
         override fun applyAll(settings: EffectSettings) {
             settings.bandLevels.forEachIndexed { band, level -> setBandLevel(band, level) }
+            setCorrection(settings.activeCorrection)
             setPreamp(settings.preampMillibel)
             setLimiterEnabled(settings.limiterEnabled)
             dp.enabled = settings.equalizerEnabled
@@ -77,7 +84,14 @@ internal class DynamicsProcessingEngine(private val newAudioSessionId: () -> Int
         }
 
         override fun setPreamp(millibel: Int) {
-            dp.setInputGainAllChannelsTo(millibel / 100f)
+            preampMillibel = millibel
+            dp.setInputGainAllChannelsTo((millibel + correctionPreampMillibel) / 100f)
+        }
+
+        override fun setCorrection(correction: HeadphoneCorrection?) {
+            dp.setPostEqAllChannelsTo(correctionEq(correction))
+            correctionPreampMillibel = correction?.preampMillibel ?: 0
+            setPreamp(preampMillibel)
         }
 
         override fun setLimiterEnabled(enabled: Boolean) {
@@ -87,6 +101,18 @@ internal class DynamicsProcessingEngine(private val newAudioSessionId: () -> Int
 
     private companion object {
         const val PRIORITY = 0
+
+        val CORRECTION_CUTOFFS = DynamicsProcessingLayout.cutoffFrequencies(DynamicsProcessingLayout.CORRECTION_BANDS_HZ)
+
+        /** The correction stage; disabled (passes audio unchanged) when [correction] is null. */
+        fun correctionEq(correction: HeadphoneCorrection?): DynamicsProcessing.Eq {
+            val levels = correction?.levelsMillibel(DynamicsProcessingLayout.CORRECTION_BANDS_HZ)
+            return DynamicsProcessing.Eq(true, correction != null, CORRECTION_CUTOFFS.size).apply {
+                CORRECTION_CUTOFFS.forEachIndexed { i, cutoff ->
+                    setBand(i, DynamicsProcessing.EqBand(true, cutoff, (levels?.get(i) ?: 0) / 100f))
+                }
+            }
+        }
 
         // Stereo config; the platform adapts the configuration to the session's real channel count.
         const val CHANNEL_COUNT = 2

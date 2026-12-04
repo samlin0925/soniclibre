@@ -27,6 +27,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.res.pluralStringResource
+import com.soniclibre.app.domain.model.AudioEffectsState
+import com.soniclibre.app.ui.common.outputDeviceName
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -80,6 +83,7 @@ fun SettingsScreen(
     val servicePreferences by viewModel.servicePreferences.collectAsStateWithLifecycle()
     var showBackgroundGuide by rememberSaveable { mutableStateOf(false) }
     var showTestSignalDialog by rememberSaveable { mutableStateOf(false) }
+    var showForgetOutputs by rememberSaveable { mutableStateOf(false) }
     var ignoringBatteryOptimizations by remember { mutableStateOf(true) }
     val context = LocalContext.current
     // Re-checked whenever the screen resumes, e.g. after returning from system settings.
@@ -188,6 +192,25 @@ fun SettingsScreen(
                 )
             }
 
+            ToggleRow(
+                title = stringResource(R.string.settings_output_profiles),
+                supportingText = outputProfilesSummary(effects),
+                checked = effects.outputProfilesEnabled,
+                onCheckedChange = viewModel::setOutputProfilesEnabled,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            if (effects.outputProfilesEnabled && effects.otherSavedOutputs > 0) {
+                SettingsItem(
+                    title = stringResource(R.string.settings_output_forget),
+                    summary = pluralStringResource(
+                        R.plurals.settings_output_profiles_saved,
+                        effects.otherSavedOutputs,
+                        effects.otherSavedOutputs,
+                    ),
+                    onClick = { showForgetOutputs = true },
+                )
+            }
+
             SectionHeader(R.string.settings_section_language)
             SettingsItem(
                 title = stringResource(R.string.settings_language),
@@ -257,6 +280,23 @@ fun SettingsScreen(
 
     if (showListeningTest) {
         ListeningTestDialog(onDismiss = { showListeningTest = false })
+    }
+
+    if (showForgetOutputs) {
+        AlertDialog(
+            onDismissRequest = { showForgetOutputs = false },
+            title = { Text(stringResource(R.string.settings_output_forget_title)) },
+            text = { Text(stringResource(R.string.settings_output_forget_text)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.forgetOtherOutputs()
+                    showForgetOutputs = false
+                }) { Text(stringResource(R.string.settings_output_forget_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showForgetOutputs = false }) { Text(stringResource(R.string.action_cancel)) }
+            },
+        )
     }
 
     if (showConnectionDialog) {
@@ -339,6 +379,14 @@ private val ConnectionMode.summaryRes: Int
     }
 
 /** The chosen mode, plus what was found out about the global mix on this device (when tried). */
+/** The description, followed by the current output while it is on. */
+@Composable
+private fun outputProfilesSummary(effects: AudioEffectsState): String {
+    val summary = stringResource(R.string.settings_output_profiles_summary)
+    val device = effects.outputDevice?.takeIf { effects.outputProfilesEnabled } ?: return summary
+    return summary + "\n" + stringResource(R.string.settings_output_profiles_now, outputDeviceName(device))
+}
+
 @Composable
 private fun connectionSummary(mode: ConnectionMode, support: GlobalSupport?): String {
     val label = stringResource(mode.labelRes)

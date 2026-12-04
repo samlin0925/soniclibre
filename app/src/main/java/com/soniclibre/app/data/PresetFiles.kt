@@ -5,15 +5,16 @@ package com.soniclibre.app.data
 
 import android.content.Context
 import android.net.Uri
+import android.provider.OpenableColumns
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
 /**
- * Reads and writes preset files picked by the user through the Storage Access Framework, so no
- * storage permission is needed. Reading stops after [PresetJson.MAX_FILE_BYTES] + 1 bytes, so a
- * huge file cannot exhaust memory.
+ * Reads and writes files picked by the user through the Storage Access Framework (preset backups,
+ * AutoEq correction files), so no storage permission is needed. Reading stops after `maxBytes` + 1
+ * bytes, so a huge file cannot exhaust memory.
  */
 class PresetFiles(context: Context) {
 
@@ -25,11 +26,11 @@ class PresetFiles(context: Context) {
         data object Failed : ReadResult
     }
 
-    suspend fun read(uri: Uri): ReadResult = withContext(Dispatchers.IO) {
+    suspend fun read(uri: Uri, maxBytes: Int = PresetJson.MAX_FILE_BYTES): ReadResult = withContext(Dispatchers.IO) {
         try {
             val stream = resolver.openInputStream(uri) ?: return@withContext ReadResult.Failed
             stream.use { input ->
-                val limit = PresetJson.MAX_FILE_BYTES + 1
+                val limit = maxBytes + 1
                 val buffer = ByteArray(limit)
                 var total = 0
                 while (total < limit) {
@@ -37,7 +38,7 @@ class PresetFiles(context: Context) {
                     if (read < 0) break
                     total += read
                 }
-                if (total > PresetJson.MAX_FILE_BYTES) ReadResult.TooLarge else ReadResult.Text(buffer.decodeToString(0, total))
+                if (total > maxBytes) ReadResult.TooLarge else ReadResult.Text(buffer.decodeToString(0, total))
             }
         } catch (e: IOException) {
             Log.w(TAG, "Could not read the preset file", e)
@@ -45,6 +46,19 @@ class PresetFiles(context: Context) {
         } catch (e: SecurityException) {
             Log.w(TAG, "No access to the preset file", e)
             ReadResult.Failed
+        }
+    }
+
+    /** The file name the provider shows for [uri]; null when it gives none. */
+    suspend fun displayName(uri: Uri): String? = withContext(Dispatchers.IO) {
+        try {
+            resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(0) else null
+            }
+        } catch (e: RuntimeException) {
+            // Providers may throw anything here (SecurityException, IllegalArgumentException, ...).
+            Log.w(TAG, "Could not read the file name", e)
+            null
         }
     }
 

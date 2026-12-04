@@ -4,14 +4,17 @@
 package com.soniclibre.app
 
 import android.Manifest
+import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -21,10 +24,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soniclibre.app.domain.model.ThemeMode
 import com.soniclibre.app.locale.AppLocales
 import com.soniclibre.app.ui.SonicLibreApp
+import com.soniclibre.app.ui.equalizer.CorrectionViewModel
 import com.soniclibre.app.ui.theme.SonicLibreTheme
 
 class MainActivity : ComponentActivity() {
@@ -38,6 +43,9 @@ class MainActivity : ComponentActivity() {
     // Goes up each time the floating panel asks for the listening test. Not saved: after a
     // configuration change the dialog keeps its own saved visibility, and must not reopen.
     private var listeningTestRequests by mutableIntStateOf(0)
+
+    // Activity-scoped, so the dialog in SonicLibreApp sees the same instance.
+    private val correctionViewModel: CorrectionViewModel by viewModels { CorrectionViewModel.Factory }
 
     /** Android 8–12: apply the in-app language (Android 13+ does it itself). */
     override fun attachBaseContext(newBase: Context) {
@@ -90,7 +98,25 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIntent(intent: Intent?) {
-        if (intent?.action == ACTION_CHECK_ALL_AUDIO) listeningTestRequests++
+        when (intent?.action) {
+            ACTION_CHECK_ALL_AUDIO -> listeningTestRequests++
+            // An AutoEq file opened ("Open with") or shared from another app. Nothing is applied
+            // until the user confirms in ImportCorrectionDialog.
+            Intent.ACTION_VIEW -> intent.data?.let(::receiveCorrectionFile)
+            Intent.ACTION_SEND -> {
+                val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                val text = intent.getStringExtra(Intent.EXTRA_TEXT)
+                when {
+                    stream != null -> receiveCorrectionFile(stream)
+                    text != null -> correctionViewModel.receiveText(text)
+                }
+            }
+        }
+    }
+
+    /** Only content URIs: a file:// URI from another app could point into this app's own storage. */
+    private fun receiveCorrectionFile(uri: Uri) {
+        if (uri.scheme == ContentResolver.SCHEME_CONTENT) correctionViewModel.receive(uri)
     }
 
     private fun requestNotificationPermissionIfNeeded() {

@@ -327,4 +327,53 @@
     <string name="widget_cd_hide_panel">Ocultar panel flotante</string>
     <string name="widget_cd_open_app">Abrir SonicLibre</string>
     <string name="widget_start_failed">SonicLibre no se pudo iniciar en segundo plano. Abre la app para iniciarlo.</string>
+
+    <!-- Headphone correction, output devices, Quick Settings tile -->
+    <string name="correction_title">Corrección de auriculares</string>
+    <string name="correction_none_summary">Haz que tus auriculares suenen más neutros con el archivo de AutoEq para tu modelo (ParametricEQ.txt o FixedBandEQ.txt). Se aplica después de tu EQ y se mantiene al cambiar de preajuste.</string>
+    <string name="correction_import">Importar archivo</string>
+    <string name="correction_get_files">Buscar archivos en autoeq.app</string>
+    <string name="correction_approximate">El ecualizador de este dispositivo tiene pocas bandas, así que la corrección es aproximada.</string>
+    <string name="correction_replace">Sustituir</string>
+    <string name="correction_remove">Quitar</string>
+    <string name="correction_for_device">Guardado para %1$s</string>
+    <string name="correction_imported">Se ha importado «%1$s».</string>
+    <string name="correction_error_no_filters">Este archivo no tiene filtros que SonicLibre pueda usar. Elige un archivo ParametricEQ.txt o FixedBandEQ.txt de AutoEq.</string>
+    <string name="correction_error_unsupported">La línea %1$d usa un tipo de filtro no compatible. Solo se pueden usar filtros de pico y de estante.</string>
+    <string name="correction_error_malformed">No se ha podido leer la línea %1$d.</string>
+    <string name="correction_error_out_of_range">La línea %1$d tiene un valor fuera del rango admitido.</string>
+    <string name="correction_error_too_many">El archivo tiene más de %1$d filtros.</string>
+    <string name="correction_error_too_large">El archivo es demasiado grande para ser un archivo de AutoEq.</string>
+    <string name="correction_error_read">No se ha podido leer el archivo.</string>
+    <string name="correction_steps">Cómo obtener el archivo: en autoeq.app, selecciona tus auriculares y el formato de EQ paramétrico de Equalizer APO, y descarga ParametricEQ.txt. Después toca «Importar archivo» aquí o abre el archivo descargado con SonicLibre.</string>
+    <string name="correction_open_label">Importar corrección de auriculares</string>
+    <string name="correction_incoming_title">¿Importar la corrección de auriculares?</string>
+    <string name="correction_incoming_replaces">Reemplaza «%1$s».</string>
+    <string name="correction_incoming_confirm">Importar</string>
+    <string name="correction_incoming_failed_title">No se pudo importar el archivo</string>
+    <string name="correction_incoming_close">Cerrar</string>
+    <string name="output_speaker">Altavoz integrado</string>
+    <string name="output_wired">Auriculares con cable</string>
+    <string name="output_usb">Audio USB</string>
+    <string name="output_bluetooth">Dispositivo Bluetooth</string>
+    <string name="output_hdmi">HDMI</string>
+    <string name="output_now">Salida: %1$s</string>
+    <string name="settings_output_profiles">Recordar el EQ de cada dispositivo de salida</string>
+    <string name="settings_output_profiles_summary">Los auriculares Bluetooth y con cable, el audio USB y el altavoz guardan cada uno su EQ, preajuste y corrección de auriculares. SonicLibre cambia automáticamente.</string>
+    <string name="settings_output_profiles_now">Ahora: %1$s</string>
+    <string name="settings_output_forget">Olvidar otros dispositivos</string>
+    <string name="settings_output_forget_title">¿Olvidar otros dispositivos?</string>
+    <string name="settings_output_forget_text">Se eliminará el EQ guardado para otros dispositivos de salida. El dispositivo actual conserva su EQ.</string>
+    <string name="settings_output_forget_confirm">Olvidar</string>
+    <string name="tile_label">Ecualizador</string>
+    <plurals name="correction_details">
+        <item quantity="one">%1$d filtro · preamplificador %2$s</item>
+        <item quantity="many">%1$d filtros · preamplificador %2$s</item>
+        <item quantity="other">%1$d filtros · preamplificador %2$s</item>
+    </plurals>
+    <plurals name="settings_output_profiles_saved">
+        <item quantity="one">%1$d dispositivo más guardado</item>
+        <item quantity="many">%1$d dispositivos más guardados</item>
+        <item quantity="other">%1$d dispositivos más guardados</item>
+    </plurals>
 </resources>

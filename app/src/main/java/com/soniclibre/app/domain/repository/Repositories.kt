@@ -8,7 +8,9 @@ import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.AudioPreferences
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.FloatingButtonPosition
+import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.ImportAction
+import com.soniclibre.app.domain.model.OutputProfiles
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
@@ -82,6 +84,24 @@ interface AudioEffectsRepository {
      * curve and preamp. Both are remapped to the active bands.
      */
     fun selectPreset(preset: Preset)
+
+    /** Sets the headphone correction and switches it on; null removes it. Presets never change it. */
+    fun setHeadphoneCorrection(correction: HeadphoneCorrection?)
+
+    fun setCorrectionEnabled(enabled: Boolean)
+
+    /** "Remember the EQ for each output device"; see OutputProfiles. */
+    fun setOutputProfilesEnabled(enabled: Boolean)
+
+    /** Forgets the EQ saved for every output device except the current one. */
+    fun forgetOtherOutputs()
+}
+
+/** Keeps [OutputProfiles] across restarts. Failures read as defaults (off, nothing saved). */
+interface OutputProfilesStore {
+    suspend fun load(): OutputProfiles
+
+    suspend fun save(profiles: OutputProfiles)
 }
 
 /**

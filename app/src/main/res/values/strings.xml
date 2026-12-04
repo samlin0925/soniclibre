@@ -375,4 +375,51 @@
     <string name="widget_cd_hide_panel">Hide floating panel</string>
     <string name="widget_cd_open_app">Open SonicLibre</string>
     <string name="widget_start_failed">SonicLibre could not start in the background. Open the app to start it.</string>
+
+    <!-- Headphone correction, output devices, Quick Settings tile -->
+    <string name="correction_title">Headphone correction</string>
+    <string name="correction_none_summary">Make your headphones sound more neutral with the AutoEq file for your model (ParametricEQ.txt or FixedBandEQ.txt). It is applied after your EQ and stays when you switch presets.</string>
+    <string name="correction_import">Import file</string>
+    <string name="correction_get_files">Find files on autoeq.app</string>
+    <string name="correction_approximate">This device’s equalizer has few bands, so the correction is approximate.</string>
+    <string name="correction_replace">Replace</string>
+    <string name="correction_remove">Remove</string>
+    <string name="correction_for_device">Saved for %1$s</string>
+    <string name="correction_imported">Imported “%1$s”.</string>
+    <string name="correction_error_no_filters">This file has no filters SonicLibre can use. Choose a ParametricEQ.txt or FixedBandEQ.txt file from AutoEq.</string>
+    <string name="correction_error_unsupported">Line %1$d: SonicLibre does not support this filter type. Only peak and shelf filters can be used.</string>
+    <string name="correction_error_malformed">Line %1$d: this line could not be read.</string>
+    <string name="correction_error_out_of_range">Line %1$d: a value is outside the supported range.</string>
+    <string name="correction_error_too_many">Too many filters. SonicLibre can use up to %1$d.</string>
+    <string name="correction_error_too_large">The file is too large to be an AutoEq file.</string>
+    <string name="correction_error_read">The file could not be read.</string>
+    <string name="correction_steps">How to get the file: on autoeq.app, select your headphones and the Equalizer APO parametric EQ format, then download ParametricEQ.txt. Tap Import file here, or open the downloaded file with SonicLibre.</string>
+    <string name="correction_open_label">Import headphone correction</string>
+    <string name="correction_incoming_title">Import headphone correction?</string>
+    <string name="correction_incoming_replaces">Replaces “%1$s”.</string>
+    <string name="correction_incoming_confirm">Import</string>
+    <string name="correction_incoming_failed_title">Could not import the file</string>
+    <string name="correction_incoming_close">Close</string>
+    <string name="output_speaker">Built-in speaker</string>
+    <string name="output_wired">Wired headphones</string>
+    <string name="output_usb">USB audio</string>
+    <string name="output_bluetooth">Bluetooth device</string>
+    <string name="output_hdmi">HDMI</string>
+    <string name="output_now">Output: %1$s</string>
+    <string name="settings_output_profiles">Remember EQ for each output device</string>
+    <string name="settings_output_profiles_summary">Bluetooth and wired headphones, USB audio and the speaker each keep their own EQ, preset and headphone correction. SonicLibre switches automatically.</string>
+    <string name="settings_output_profiles_now">Now: %1$s</string>
+    <string name="settings_output_forget">Forget other devices</string>
+    <string name="settings_output_forget_title">Forget other devices?</string>
+    <string name="settings_output_forget_text">The EQ saved for other output devices will be deleted. The current device keeps its EQ.</string>
+    <string name="settings_output_forget_confirm">Forget</string>
+    <string name="tile_label">Equalizer</string>
+    <plurals name="correction_details">
+        <item quantity="one">%1$d filter · preamp %2$s</item>
+        <item quantity="other">%1$d filters · preamp %2$s</item>
+    </plurals>
+    <plurals name="settings_output_profiles_saved">
+        <item quantity="one">%1$d other device saved</item>
+        <item quantity="other">%1$d other devices saved</item>
+    </plurals>
 </resources>

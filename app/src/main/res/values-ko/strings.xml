@@ -311,4 +311,49 @@
     <string name="widget_cd_hide_panel">플로팅 패널 숨기기</string>
     <string name="widget_cd_open_app">SonicLibre 열기</string>
     <string name="widget_start_failed">SonicLibre를 백그라운드에서 시작할 수 없습니다. 앱을 열어 시작하세요.</string>
+
+    <!-- Headphone correction, output devices, Quick Settings tile -->
+    <string name="correction_title">헤드폰 보정</string>
+    <string name="correction_none_summary">사용 중인 헤드폰 모델의 AutoEq 파일(ParametricEQ.txt 또는 FixedBandEQ.txt)로 소리를 더 중립적으로 만듭니다. 보정은 EQ 다음에 적용되며 프리셋을 바꿔도 유지됩니다.</string>
+    <string name="correction_import">파일 가져오기</string>
+    <string name="correction_get_files">autoeq.app에서 파일 찾기</string>
+    <string name="correction_approximate">이 기기의 이퀄라이저는 밴드가 적어 보정이 근사치입니다.</string>
+    <string name="correction_replace">바꾸기</string>
+    <string name="correction_remove">삭제</string>
+    <string name="correction_for_device">%1$s 전용</string>
+    <string name="correction_imported">\"%1$s\"을(를) 가져왔습니다.</string>
+    <string name="correction_error_no_filters">이 파일에는 SonicLibre에서 사용할 수 있는 필터가 없습니다. AutoEq의 ParametricEQ.txt 또는 FixedBandEQ.txt 파일을 선택하세요.</string>
+    <string name="correction_error_unsupported">%1$d번째 줄의 필터 유형은 지원되지 않습니다. 피크 및 셸프 필터만 사용할 수 있습니다.</string>
+    <string name="correction_error_malformed">%1$d번째 줄을 읽을 수 없습니다.</string>
+    <string name="correction_error_out_of_range">%1$d번째 줄의 값이 지원 범위를 벗어났습니다.</string>
+    <string name="correction_error_too_many">필터가 %1$d개를 초과합니다.</string>
+    <string name="correction_error_too_large">파일이 너무 커서 AutoEq 파일이 아닙니다.</string>
+    <string name="correction_error_read">파일을 읽을 수 없습니다.</string>
+    <string name="correction_steps">파일 받는 방법: autoeq.app에서 사용 중인 헤드폰과 Equalizer APO 파라메트릭 EQ 형식을 선택한 뒤 ParametricEQ.txt를 다운로드하세요. 여기에서 \"파일 가져오기\"를 누르거나 다운로드한 파일을 SonicLibre로 여세요.</string>
+    <string name="correction_open_label">헤드폰 보정 가져오기</string>
+    <string name="correction_incoming_title">헤드폰 보정을 가져올까요?</string>
+    <string name="correction_incoming_replaces">\"%1$s\"을(를) 대체합니다.</string>
+    <string name="correction_incoming_confirm">가져오기</string>
+    <string name="correction_incoming_failed_title">파일을 가져올 수 없습니다</string>
+    <string name="correction_incoming_close">닫기</string>
+    <string name="output_speaker">내장 스피커</string>
+    <string name="output_wired">유선 헤드폰</string>
+    <string name="output_usb">USB 오디오</string>
+    <string name="output_bluetooth">블루투스 기기</string>
+    <string name="output_hdmi">HDMI</string>
+    <string name="output_now">출력: %1$s</string>
+    <string name="settings_output_profiles">출력 장치별로 EQ 기억</string>
+    <string name="settings_output_profiles_summary">블루투스 헤드폰, 유선 헤드폰, USB 오디오, 스피커가 각각 EQ, 프리셋, 헤드폰 보정을 유지하며 SonicLibre가 자동으로 전환합니다.</string>
+    <string name="settings_output_profiles_now">현재: %1$s</string>
+    <string name="settings_output_forget">다른 기기 삭제</string>
+    <string name="settings_output_forget_title">다른 기기를 삭제할까요?</string>
+    <string name="settings_output_forget_text">다른 출력 장치에 저장된 EQ가 삭제됩니다. 현재 기기의 EQ는 유지됩니다.</string>
+    <string name="settings_output_forget_confirm">삭제</string>
+    <string name="tile_label">이퀄라이저</string>
+    <plurals name="correction_details">
+        <item quantity="other">필터 %1$d개 · 프리앰프 %2$s</item>
+    </plurals>
+    <plurals name="settings_output_profiles_saved">
+        <item quantity="other">다른 기기 %1$d대 저장됨</item>
+    </plurals>
 </resources>

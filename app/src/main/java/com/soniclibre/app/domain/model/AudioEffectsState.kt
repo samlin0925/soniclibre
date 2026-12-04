@@ -89,6 +89,15 @@ data class AudioEffectsState(
     val simulateGlobalUnsupported: Boolean,
     /** True while the background service owns the effects. */
     val serviceRunning: Boolean,
+    /** Imported headphone correction; null when none. */
+    val correction: HeadphoneCorrection? = null,
+    val correctionEnabled: Boolean = true,
+    /** Where media most likely plays now; null when unknown. */
+    val outputDevice: OutputDevice? = null,
+    /** "Remember the EQ for each output device". */
+    val outputProfilesEnabled: Boolean = false,
+    /** Output devices with saved EQ, not counting the current one. */
+    val otherSavedOutputs: Int = 0,
 ) {
     companion object {
         val Disconnected = AudioEffectsState(

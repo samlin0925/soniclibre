@@ -5,13 +5,15 @@ package com.soniclibre.app.audio
 
 import android.media.audiofx.Equalizer
 import com.soniclibre.app.domain.model.EffectSettings
+import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.EqualizerCapabilities
 
 /**
  * Fallback engine on the legacy [Equalizer] effect (API 26-27, or when `DynamicsProcessing` is
  * unavailable). Band count, center frequencies and gain range come entirely from the device.
- * No preamp or limiter.
+ * No preamp or limiter. A headphone correction is folded into the device bands (sampled at their
+ * centers, shifted by its preamp), which follows it only roughly with few bands.
  */
 internal class EqualizerEngine(private val newAudioSessionId: () -> Int) : EqEngine {
     override val type = EqEngineType.Equalizer
@@ -43,18 +45,41 @@ internal class EqualizerEngine(private val newAudioSessionId: () -> Int) : EqEng
             throw e
         }
 
+        /** User levels as last set; the effect holds them plus [offsets]. */
+        private val levels = IntArray(capabilities.bandCount)
+
+        /** Correction per band (millibels, preamp included); null without a correction. */
+        private var offsets: List<Int>? = null
+
         override fun applyAll(settings: EffectSettings) {
+            offsets = correctionOffsets(settings.activeCorrection)
             settings.bandLevels.forEachIndexed { band, level -> setBandLevel(band, level) }
             eq.enabled = settings.equalizerEnabled
         }
 
         override fun setBandLevel(index: Int, levelMillibel: Int) {
-            eq.setBandLevel(index.toShort(), levelMillibel.toShort())
+            if (index !in levels.indices) return
+            levels[index] = levelMillibel
+            val applied = (levelMillibel + (offsets?.get(index) ?: 0))
+                .coerceIn(capabilities.minLevelMillibel, capabilities.maxLevelMillibel)
+            eq.setBandLevel(index.toShort(), applied.toShort())
         }
 
-        // Some devices round to their own step (the Xiaomi 14T Pro stores whole dB).
-        override fun readBandLevels(): List<Int> =
+        // Some devices round to their own step (the Xiaomi 14T Pro stores whole dB). With a
+        // correction the effect holds the sum, so the user's levels are shown as set.
+        override fun readBandLevels(): List<Int>? = if (offsets != null) {
+            null
+        } else {
             (0 until capabilities.bandCount).map { eq.getBandLevel(it.toShort()).toInt() }
+        }
+
+        override fun setCorrection(correction: HeadphoneCorrection?) {
+            offsets = correctionOffsets(correction)
+            levels.forEachIndexed { band, level -> setBandLevel(band, level) }
+        }
+
+        private fun correctionOffsets(correction: HeadphoneCorrection?): List<Int>? =
+            correction?.levelsMillibel(capabilities.centerFrequenciesHz)?.map { it + correction.preampMillibel }
 
         override fun setPreamp(millibel: Int) = Unit
 

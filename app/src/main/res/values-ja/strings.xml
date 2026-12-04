@@ -311,4 +311,49 @@
     <string name="widget_cd_hide_panel">フローティングパネルを隠す</string>
     <string name="widget_cd_open_app">SonicLibre を開く</string>
     <string name="widget_start_failed">SonicLibre をバックグラウンドで開始できませんでした。アプリを開いて開始してください。</string>
+
+    <!-- Headphone correction, output devices, Quick Settings tile -->
+    <string name="correction_title">ヘッドホン補正</string>
+    <string name="correction_none_summary">お使いのヘッドホンの AutoEq ファイル（ParametricEQ.txt または FixedBandEQ.txt）で、音をよりニュートラルにします。補正は EQ の後に適用され、プリセットを切り替えても保持されます。</string>
+    <string name="correction_import">ファイルをインポート</string>
+    <string name="correction_get_files">autoeq.app でファイルを探す</string>
+    <string name="correction_approximate">このデバイスのイコライザーはバンドが少ないため、補正は近似になります。</string>
+    <string name="correction_replace">置き換え</string>
+    <string name="correction_remove">削除</string>
+    <string name="correction_for_device">%1$s 用</string>
+    <string name="correction_imported">「%1$s」をインポートしました。</string>
+    <string name="correction_error_no_filters">このファイルには SonicLibre で使用できるフィルターがありません。AutoEq の ParametricEQ.txt または FixedBandEQ.txt を選択してください。</string>
+    <string name="correction_error_unsupported">%1$d 行目のフィルターの種類には対応していません。ピーキングとシェルビングのフィルターのみ使用できます。</string>
+    <string name="correction_error_malformed">%1$d 行目を読み取れませんでした。</string>
+    <string name="correction_error_out_of_range">%1$d 行目の値が対応範囲外です。</string>
+    <string name="correction_error_too_many">フィルターが %1$d 個を超えています。</string>
+    <string name="correction_error_too_large">ファイルが大きすぎるため、AutoEq ファイルではありません。</string>
+    <string name="correction_error_read">ファイルを読み取れませんでした。</string>
+    <string name="correction_steps">ファイルの入手方法：autoeq.app でお使いのヘッドホンと Equalizer APO のパラメトリック EQ 形式を選び、ParametricEQ.txt をダウンロードします。ここで「ファイルをインポート」をタップするか、ダウンロードしたファイルを SonicLibre で開いてください。</string>
+    <string name="correction_open_label">ヘッドホン補正をインポート</string>
+    <string name="correction_incoming_title">ヘッドホン補正をインポートしますか？</string>
+    <string name="correction_incoming_replaces">「%1$s」を置き換えます。</string>
+    <string name="correction_incoming_confirm">インポート</string>
+    <string name="correction_incoming_failed_title">ファイルをインポートできませんでした</string>
+    <string name="correction_incoming_close">閉じる</string>
+    <string name="output_speaker">内蔵スピーカー</string>
+    <string name="output_wired">有線ヘッドホン</string>
+    <string name="output_usb">USB オーディオ</string>
+    <string name="output_bluetooth">Bluetooth デバイス</string>
+    <string name="output_hdmi">HDMI</string>
+    <string name="output_now">出力：%1$s</string>
+    <string name="settings_output_profiles">出力デバイスごとに EQ を記憶</string>
+    <string name="settings_output_profiles_summary">Bluetooth ヘッドホン、有線ヘッドホン、USB オーディオ、スピーカーがそれぞれ EQ、プリセット、ヘッドホン補正を保持し、SonicLibre が自動で切り替えます。</string>
+    <string name="settings_output_profiles_now">現在：%1$s</string>
+    <string name="settings_output_forget">他のデバイスを削除</string>
+    <string name="settings_output_forget_title">他のデバイスを削除しますか？</string>
+    <string name="settings_output_forget_text">他の出力デバイスに保存された EQ が削除されます。現在のデバイスの EQ はそのままです。</string>
+    <string name="settings_output_forget_confirm">削除</string>
+    <string name="tile_label">イコライザー</string>
+    <plurals name="correction_details">
+        <item quantity="other">フィルター %1$d 個 · プリアンプ %2$s</item>
+    </plurals>
+    <plurals name="settings_output_profiles_saved">
+        <item quantity="other">他のデバイス %1$d 台を保存済み</item>
+    </plurals>
 </resources>

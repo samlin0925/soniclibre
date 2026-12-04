@@ -9,6 +9,7 @@ import com.soniclibre.app.domain.model.EffectStatus
 import com.soniclibre.app.domain.model.EffectTarget
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.EqualizerBand
+import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -80,6 +81,22 @@ class FakeAudioEffectsRepository(
     override fun selectPreset(preset: Preset) {
         selectedPresets += preset
         state.value = state.value.copy(selectedPresetId = preset.id)
+    }
+
+    override fun setHeadphoneCorrection(correction: HeadphoneCorrection?) {
+        state.value = state.value.copy(correction = correction, correctionEnabled = true)
+    }
+
+    override fun setCorrectionEnabled(enabled: Boolean) {
+        state.value = state.value.copy(correctionEnabled = enabled)
+    }
+
+    override fun setOutputProfilesEnabled(enabled: Boolean) {
+        state.value = state.value.copy(outputProfilesEnabled = enabled)
+    }
+
+    override fun forgetOtherOutputs() {
+        state.value = state.value.copy(otherSavedOutputs = 0)
     }
 
     companion object {

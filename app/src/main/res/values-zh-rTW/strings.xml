@@ -311,4 +311,49 @@
     <string name="widget_cd_hide_panel">隱藏浮動面板</string>
     <string name="widget_cd_open_app">開啟 SonicLibre</string>
     <string name="widget_start_failed">SonicLibre 無法在背景啟動，請開啟 App 手動啟動。</string>
+
+    <!-- Headphone correction, output devices, Quick Settings tile -->
+    <string name="correction_title">耳機校正</string>
+    <string name="correction_none_summary">使用 AutoEq 為你的耳機型號提供的檔案（ParametricEQ.txt 或 FixedBandEQ.txt），讓聲音更接近中性。校正在你的 EQ 之後套用，切換音效時會保留。</string>
+    <string name="correction_import">匯入檔案</string>
+    <string name="correction_get_files">到 autoeq.app 尋找檔案</string>
+    <string name="correction_approximate">這部裝置的等化器頻段較少，校正只是近似。</string>
+    <string name="correction_replace">取代</string>
+    <string name="correction_remove">移除</string>
+    <string name="correction_for_device">%1$s 專用</string>
+    <string name="correction_imported">已匯入「%1$s」。</string>
+    <string name="correction_error_no_filters">這個檔案沒有 SonicLibre 能使用的濾波器。請選擇 AutoEq 的 ParametricEQ.txt 或 FixedBandEQ.txt 檔案。</string>
+    <string name="correction_error_unsupported">第 %1$d 行的濾波器類型不支援，只能使用峰值與擱架濾波器。</string>
+    <string name="correction_error_malformed">無法讀取第 %1$d 行。</string>
+    <string name="correction_error_out_of_range">第 %1$d 行的數值超出支援範圍。</string>
+    <string name="correction_error_too_many">檔案的濾波器超過 %1$d 個。</string>
+    <string name="correction_error_too_large">檔案太大，不是 AutoEq 檔案。</string>
+    <string name="correction_error_read">無法讀取檔案。</string>
+    <string name="correction_steps">取得檔案的方法：在 autoeq.app 選擇你的耳機型號與 Equalizer APO 參數式 EQ 格式，下載 ParametricEQ.txt。然後在這裡點「匯入檔案」，或用 SonicLibre 開啟下載的檔案。</string>
+    <string name="correction_open_label">匯入耳機校正</string>
+    <string name="correction_incoming_title">要匯入耳機校正嗎？</string>
+    <string name="correction_incoming_replaces">將取代「%1$s」。</string>
+    <string name="correction_incoming_confirm">匯入</string>
+    <string name="correction_incoming_failed_title">無法匯入檔案</string>
+    <string name="correction_incoming_close">關閉</string>
+    <string name="output_speaker">內建喇叭</string>
+    <string name="output_wired">有線耳機</string>
+    <string name="output_usb">USB 音訊</string>
+    <string name="output_bluetooth">藍牙裝置</string>
+    <string name="output_hdmi">HDMI</string>
+    <string name="output_now">輸出：%1$s</string>
+    <string name="settings_output_profiles">依輸出裝置記住 EQ</string>
+    <string name="settings_output_profiles_summary">藍牙耳機、有線耳機、USB 音訊與喇叭各自保留 EQ、音效與耳機校正，SonicLibre 會自動切換。</string>
+    <string name="settings_output_profiles_now">目前：%1$s</string>
+    <string name="settings_output_forget">忘記其他裝置</string>
+    <string name="settings_output_forget_title">要忘記其他裝置嗎？</string>
+    <string name="settings_output_forget_text">其他輸出裝置儲存的 EQ 會被刪除，目前的裝置保留它的 EQ。</string>
+    <string name="settings_output_forget_confirm">忘記</string>
+    <string name="tile_label">等化器</string>
+    <plurals name="correction_details">
+        <item quantity="other">%1$d 個濾波器 · 前級增益 %2$s</item>
+    </plurals>
+    <plurals name="settings_output_profiles_saved">
+        <item quantity="other">已儲存其他 %1$d 部裝置</item>
+    </plurals>
 </resources>

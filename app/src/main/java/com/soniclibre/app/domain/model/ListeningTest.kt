@@ -51,6 +51,7 @@ object ListeningTest {
             limiterEnabled = true,
             bassBoostEnabled = false,
             virtualizerEnabled = false,
+            correctionEnabled = false,
         )
     }
 }

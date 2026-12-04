@@ -78,6 +78,7 @@ import com.soniclibre.app.ui.common.sessionStatusColor
 import com.soniclibre.app.ui.common.messageRes
 import com.soniclibre.app.ui.common.tone
 import com.soniclibre.app.ui.listening.ListeningTestDialog
+import com.soniclibre.app.ui.common.outputDeviceName
 import com.soniclibre.app.ui.common.presetName
 import com.soniclibre.app.ui.common.rememberControlledSliderState
 import com.soniclibre.app.ui.format.AudioFormat
@@ -123,6 +124,7 @@ fun EqualizerScreen(
             val status: @Composable () -> Unit = {
                 ScopeBanners(effects, onStart = viewModel::startService, onCheck = { showListeningTest = true })
                 ConnectionSummary(effects)
+                OutputDeviceLine(effects)
             }
 
             if (windowSize.useTwoPanes) {
@@ -257,6 +259,7 @@ private fun EffectCards(state: EqualizerUiState, viewModel: EqualizerViewModel) 
             onLimiterChange = viewModel::setLimiterEnabled,
         )
     }
+    if (effects.engine != null) HeadphoneCorrectionCard(controllable = state.canAdjust)
     StrengthEffectCard(
         title = stringResource(R.string.effect_bass_boost),
         unsupportedText = stringResource(R.string.effect_bass_boost_unsupported),
@@ -357,6 +360,14 @@ private fun ConnectionSummary(effects: AudioEffectsState) {
             sessions.forEachIndexed { i, session -> SessionRow(names[i], session.status) }
         }
     }
+}
+
+/** With per-device EQ on, which output's EQ is shown, so a switch never comes as a surprise. */
+@Composable
+private fun OutputDeviceLine(effects: AudioEffectsState) {
+    val device = effects.outputDevice ?: return
+    if (!effects.outputProfilesEnabled) return
+    SummaryText(stringResource(R.string.output_now, outputDeviceName(device)), MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable

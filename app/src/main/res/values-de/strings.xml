@@ -319,4 +319,51 @@
     <string name="widget_cd_hide_panel">Schwebendes Bedienfeld ausblenden</string>
     <string name="widget_cd_open_app">SonicLibre öffnen</string>
     <string name="widget_start_failed">SonicLibre konnte nicht im Hintergrund starten. Öffne die App, um es zu starten.</string>
+
+    <!-- Headphone correction, output devices, Quick Settings tile -->
+    <string name="correction_title">Kopfhörerkorrektur</string>
+    <string name="correction_none_summary">Lass deine Kopfhörer mit der AutoEq-Datei für dein Modell (ParametricEQ.txt oder FixedBandEQ.txt) neutraler klingen. Sie wird nach deinem EQ angewendet und bleibt beim Wechsel des Presets erhalten.</string>
+    <string name="correction_import">Datei importieren</string>
+    <string name="correction_get_files">Dateien auf autoeq.app suchen</string>
+    <string name="correction_approximate">Der Equalizer dieses Geräts hat wenige Bänder, daher ist die Korrektur nur ungefähr.</string>
+    <string name="correction_replace">Ersetzen</string>
+    <string name="correction_remove">Entfernen</string>
+    <string name="correction_for_device">Gespeichert für %1$s</string>
+    <string name="correction_imported">„%1$s“ importiert.</string>
+    <string name="correction_error_no_filters">Diese Datei enthält keine Filter, die SonicLibre verwenden kann. Wähle eine ParametricEQ.txt- oder FixedBandEQ.txt-Datei von AutoEq.</string>
+    <string name="correction_error_unsupported">Zeile %1$d verwendet einen nicht unterstützten Filtertyp. Nur Peak- und Shelf-Filter sind möglich.</string>
+    <string name="correction_error_malformed">Zeile %1$d konnte nicht gelesen werden.</string>
+    <string name="correction_error_out_of_range">Zeile %1$d enthält einen Wert außerhalb des unterstützten Bereichs.</string>
+    <string name="correction_error_too_many">Die Datei hat mehr als %1$d Filter.</string>
+    <string name="correction_error_too_large">Die Datei ist zu groß für eine AutoEq-Datei.</string>
+    <string name="correction_error_read">Die Datei konnte nicht gelesen werden.</string>
+    <string name="correction_steps">So erhältst du die Datei: Wähle auf autoeq.app deinen Kopfhörer und das parametrische EQ-Format von Equalizer APO und lade ParametricEQ.txt herunter. Tippe dann hier auf „Datei importieren“ oder öffne die heruntergeladene Datei mit SonicLibre.</string>
+    <string name="correction_open_label">Kopfhörerkorrektur importieren</string>
+    <string name="correction_incoming_title">Kopfhörerkorrektur importieren?</string>
+    <string name="correction_incoming_replaces">Ersetzt „%1$s“.</string>
+    <string name="correction_incoming_confirm">Importieren</string>
+    <string name="correction_incoming_failed_title">Datei konnte nicht importiert werden</string>
+    <string name="correction_incoming_close">Schließen</string>
+    <string name="output_speaker">Integrierter Lautsprecher</string>
+    <string name="output_wired">Kabelkopfhörer</string>
+    <string name="output_usb">USB-Audio</string>
+    <string name="output_bluetooth">Bluetooth-Gerät</string>
+    <string name="output_hdmi">HDMI</string>
+    <string name="output_now">Ausgabe: %1$s</string>
+    <string name="settings_output_profiles">EQ für jedes Ausgabegerät merken</string>
+    <string name="settings_output_profiles_summary">Bluetooth- und Kabelkopfhörer, USB-Audio und der Lautsprecher behalten jeweils ihren EQ, ihr Preset und ihre Kopfhörerkorrektur. SonicLibre wechselt automatisch.</string>
+    <string name="settings_output_profiles_now">Jetzt: %1$s</string>
+    <string name="settings_output_forget">Andere Geräte vergessen</string>
+    <string name="settings_output_forget_title">Andere Geräte vergessen?</string>
+    <string name="settings_output_forget_text">Der für andere Ausgabegeräte gespeicherte EQ wird gelöscht. Das aktuelle Gerät behält seinen EQ.</string>
+    <string name="settings_output_forget_confirm">Vergessen</string>
+    <string name="tile_label">Equalizer</string>
+    <plurals name="correction_details">
+        <item quantity="one">%1$d Filter · Vorverstärkung %2$s</item>
+        <item quantity="other">%1$d Filter · Vorverstärkung %2$s</item>
+    </plurals>
+    <plurals name="settings_output_profiles_saved">
+        <item quantity="one">%1$d weiteres Gerät gespeichert</item>
+        <item quantity="other">%1$d weitere Geräte gespeichert</item>
+    </plurals>
 </resources>

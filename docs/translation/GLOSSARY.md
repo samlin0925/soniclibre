@@ -28,6 +28,10 @@
 | Home widget | 桌面小工具 | 桌面小部件 | ウィジェット | 위젯 | Widget | Widget | Widget | Widget |
 | App | App | 应用 | アプリ | 앱 | App | Appli | App | App |
 | Player | 播放器 | 播放器 | プレーヤー | 플레이어 | Reproductor | Lecteur | Player | Player |
+| Headphone correction | 耳機校正 | 耳机校正 | ヘッドホン補正 | 헤드폰 보정 | Corrección de auriculares | Correction du casque | Kopfhörerkorrektur | Correção de fone de ouvido |
+| Output device | 輸出裝置 | 输出设备 | 出力デバイス | 출력 장치 | Dispositivo de salida | Sortie audio | Ausgabegerät | Dispositivo de saída |
+| Filter (peak / shelf) | 濾波器（峰值／擱架） | 滤波器（峰值／搁架） | フィルター（ピーキング／シェルビング） | 필터（피크／셸프） | Filtro (pico／estante) | Filtre (cloche／plateau) | Filter (Peak／Shelf) | Filtro (pico／prateleira) |
+| Quick Settings tile | 快速設定 | 快捷设置 | クイック設定タイル | 빠른 설정 타일 | Ajuste rápido | Réglage rapide | Schnelleinstellung | Configuração rápida |
 
 ## 連接方式與狀態
 

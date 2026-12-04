@@ -64,6 +64,16 @@ object DynamicsProcessingLayout {
     // Every other ISO octave band, so 5- and 10-band curves line up.
     private val FIVE_BANDS = listOf(62, 250, 1_000, 4_000, 16_000)
 
+    /**
+     * Bands of the headphone correction stage (Post-EQ): the 31 ISO third-octave bands, fine
+     * enough to follow AutoEq filters. Fixed, so importing or removing a correction never needs a
+     * new effect.
+     */
+    val CORRECTION_BANDS_HZ = listOf(
+        20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800,
+        1_000, 1_250, 1_600, 2_000, 2_500, 3_150, 4_000, 5_000, 6_300, 8_000, 10_000, 12_500, 16_000, 20_000,
+    )
+
     fun normalizeBandCount(bandCount: Int): Int =
         if (bandCount in BAND_COUNT_OPTIONS) bandCount else DEFAULT_BAND_COUNT
 

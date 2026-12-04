@@ -32,7 +32,13 @@ data class EffectSettings(
     val virtualizerStrength: Int = 0,
     val selectedPresetId: String? = BuiltInPreset.Flat.id,
     val isModified: Boolean = false,
+    /** Headphone correction applied after the user's EQ; null when none was imported. */
+    val correction: HeadphoneCorrection? = null,
+    val correctionEnabled: Boolean = true,
 ) {
+    /** The correction to apply now, or null when there is none or it is switched off. */
+    val activeCorrection: HeadphoneCorrection? get() = correction?.takeIf { correctionEnabled }
+
     /**
      * Adapts the band curve to [capabilities]: remaps it when the band layout differs, then clamps
      * every level (and the preamp, when supported) to the engine range. The preamp value is kept

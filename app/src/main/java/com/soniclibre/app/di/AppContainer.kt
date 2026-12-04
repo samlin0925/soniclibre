@@ -10,6 +10,7 @@ import com.soniclibre.app.audio.AudioEffectController
 import com.soniclibre.app.data.DataStoreAudioPreferencesStore
 import com.soniclibre.app.data.DataStoreServicePreferencesStore
 import com.soniclibre.app.data.DataStoreEffectSettingsStore
+import com.soniclibre.app.data.DataStoreOutputProfilesStore
 import com.soniclibre.app.data.DataStorePresetRepository
 import com.soniclibre.app.data.DataStoreSettingsRepository
 import com.soniclibre.app.data.PresetFiles
@@ -43,6 +44,7 @@ class AppContainer(context: Context) {
         appLabel = AppLabelResolver(appContext),
         preferences = DataStoreAudioPreferencesStore(appContext),
         settingsStore = DataStoreEffectSettingsStore(appContext),
+        outputProfilesStore = DataStoreOutputProfilesStore(appContext),
         deviceFingerprint = Build.FINGERPRINT,
     )
 
