@@ -366,6 +366,27 @@
     <string name="settings_output_forget_text">L’EQ enregistré pour les autres sorties audio sera supprimé. L’appareil actuel garde son EQ.</string>
     <string name="settings_output_forget_confirm">Oublier</string>
     <string name="tile_label">Égaliseur</string>
+    <!-- Optional headphone correction: setting, source and update check -->
+    <string name="settings_correction">Correction du casque (AutoEq)</string>
+    <string name="settings_correction_summary">Facultatif. Affiche la carte Correction du casque sur l’écran de l’égaliseur, pour rendre le son du casque plus neutre avec un fichier AutoEq. Inutile si vous écoutez sur un haut-parleur. La désactiver conserve les fichiers importés.</string>
+    <string name="correction_imported_on">Importé le %1$s</string>
+    <string name="correction_file_date">date du fichier : %1$s</string>
+    <string name="correction_checked_on">Revérifié le %1$s : aucune mise à jour</string>
+    <string name="correction_check_updates">Rechercher une mise à jour</string>
+    <string name="correction_update_hint">Pour savoir s’il existe une mise à jour, téléchargez à nouveau le fichier du même casque sur autoeq.app et importez-le. SonicLibre vous indique s’il a changé.</string>
+    <string name="correction_speaker_hint">Lecture sur le haut-parleur intégré, qui reçoit aussi la correction du casque. Activez « Mémoriser l’EQ pour chaque sortie audio » dans les paramètres pour ne l’utiliser qu’avec votre casque.</string>
+    <string name="correction_no_update">Aucune mise à jour : « %1$s » est identique au fichier utilisé.</string>
+    <string name="correction_updated">« %1$s » mis à jour. %2$s</string>
+    <string name="correction_change_preamp">Préampli %1$s → %2$s.</string>
+    <string name="correction_replaced">« %1$s » remplacé par « %2$s ».</string>
+    <string name="correction_incoming_same_title">Aucune mise à jour</string>
+    <string name="correction_incoming_update">Il s’agit d’une mise à jour de « %1$s ».</string>
+    <string name="correction_incoming_turns_on">La correction du casque sera activée.</string>
+    <plurals name="correction_changed_filters">
+        <item quantity="one">%d filtre a changé.</item>
+        <item quantity="many">%d filtres ont changé.</item>
+        <item quantity="other">%d filtres ont changé.</item>
+    </plurals>
     <plurals name="correction_details">
         <item quantity="one">%1$d filtre · préampli %2$s</item>
         <item quantity="many">%1$d filtres · préampli %2$s</item>

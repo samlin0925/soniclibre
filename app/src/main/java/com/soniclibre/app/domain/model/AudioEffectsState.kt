@@ -92,6 +92,8 @@ data class AudioEffectsState(
     /** Imported headphone correction; null when none. */
     val correction: HeadphoneCorrection? = null,
     val correctionEnabled: Boolean = true,
+    /** Settings → "Headphone correction"; the card is shown only when on. */
+    val correctionFeatureEnabled: Boolean = false,
     /** Where media most likely plays now; null when unknown. */
     val outputDevice: OutputDevice? = null,
     /** "Remember the EQ for each output device". */

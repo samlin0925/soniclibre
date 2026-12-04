@@ -11,7 +11,7 @@ The release workflow copies the section for each version into the GitHub Release
 ### Added
 
 - User guide in English and Traditional Chinese (`docs/user-guide/`).
-- Headphone correction: import the AutoEq file for your headphones (`ParametricEQ.txt` or `FixedBandEQ.txt`). It is applied after your EQ, stays when you switch presets and can be switched off. SonicLibre bundles no AutoEq data and never downloads anything: get the file on autoeq.app in your browser, then import it, or open or share the downloaded file with SonicLibre (you confirm before it is applied).
+- Optional headphone correction (off by default; turn it on in Settings → Audio): import the AutoEq file for your headphones (`ParametricEQ.txt` or `FixedBandEQ.txt`). It is applied after your EQ, stays when you switch presets and can be switched off. SonicLibre bundles no AutoEq data and never downloads anything: get the file on autoeq.app in your browser, then import it, or open or share the downloaded file with SonicLibre (you confirm before it is applied). The card shows when the file was imported and the file's date; importing the file again tells you whether AutoEq updated it ("no update", or what changed in the preamp and filters).
 - Optional "Remember EQ for each output device": Bluetooth and wired headphones, USB audio and the speaker each keep their own EQ, preset and headphone correction, and SonicLibre switches when the output changes.
 - Quick Settings tile to turn the equalizer on and off; a long press opens the app.
 

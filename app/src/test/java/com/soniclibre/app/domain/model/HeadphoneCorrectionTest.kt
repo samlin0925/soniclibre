@@ -58,4 +58,55 @@ class HeadphoneCorrectionTest {
         assertTrue(levels.all { it % 10 == 0 })
         assertEquals(-610, correction.preampMillibel)
     }
+
+    private val peak = ParametricFilter(FilterType.Peak, 1_000.0, 3.0, 1.0)
+    private val shelf = ParametricFilter(FilterType.LowShelf, 105.0, 6.0, 0.7)
+    private val hd650 = HeadphoneCorrection("HD 650", -6.2, listOf(shelf, peak))
+
+    @Test
+    fun compare_noCurrent_isNew() {
+        assertEquals(CorrectionComparison.New, CorrectionComparison.of(null, hd650))
+    }
+
+    @Test
+    fun compare_sameCurve_isSameWhateverTheNameOrSource() {
+        val again = hd650.copy(name = "hd 650", source = CorrectionSource("HD 650 ParametricEQ.txt", 5L))
+        assertEquals(CorrectionComparison.Same, CorrectionComparison.of(hd650, again))
+        // Within the two decimals AutoEq writes.
+        val rounded = hd650.copy(preampDb = -6.201, filters = listOf(shelf, peak.copy(q = 1.001)))
+        assertEquals(CorrectionComparison.Same, CorrectionComparison.of(hd650, rounded))
+    }
+
+    @Test
+    fun compare_sameHeadphonesNewCurve_isUpdatedWithWhatChanged() {
+        val updated = hd650.copy(name = "HD 650", preampDb = -6.5, filters = listOf(shelf, peak.copy(gainDb = 2.5), peak))
+        assertEquals(
+            CorrectionComparison.Updated(preampBeforeMillibel = -620, preampAfterMillibel = -650, changedFilters = 2),
+            CorrectionComparison.of(hd650, updated),
+        )
+        val sameFilters = hd650.copy(preampDb = -6.0)
+        val change = CorrectionComparison.of(hd650, sameFilters) as CorrectionComparison.Updated
+        assertTrue(change.preampChanged)
+        assertEquals(0, change.changedFilters)
+    }
+
+    @Test
+    fun compare_unnamedText_countsAsTheSameHeadphones() {
+        val shared = hd650.copy(name = AutoEqFile.UNNAMED, preampDb = -7.0)
+        assertTrue(CorrectionComparison.of(hd650, shared) is CorrectionComparison.Updated)
+    }
+
+    @Test
+    fun compare_otherHeadphones_namesTheOneReplaced() {
+        val other = HeadphoneCorrection("Sony WH-1000XM4", -4.0, listOf(peak))
+        assertEquals(CorrectionComparison.OtherHeadphones("HD 650"), CorrectionComparison.of(hd650, other))
+    }
+
+    @Test
+    fun activeCorrection_needsTheOptionalFeatureOn() {
+        val settings = EffectSettings(correction = hd650)
+        assertEquals(null, settings.activeCorrection)
+        assertEquals(hd650, settings.copy(correctionFeatureEnabled = true).activeCorrection)
+        assertEquals(null, settings.copy(correctionFeatureEnabled = true, correctionEnabled = false).activeCorrection)
+    }
 }

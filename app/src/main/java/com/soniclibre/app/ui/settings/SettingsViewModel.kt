@@ -66,6 +66,8 @@ class SettingsViewModel(
 
     fun forgetOtherOutputs() = effects.forgetOtherOutputs()
 
+    fun setCorrectionFeatureEnabled(enabled: Boolean) = effects.setCorrectionFeatureEnabled(enabled)
+
     val overlayPermissionGranted: StateFlow<Boolean> = overlayPermission.granted
 
     val servicePreferences: StateFlow<ServicePreferences> = servicePreferencesStore.preferences

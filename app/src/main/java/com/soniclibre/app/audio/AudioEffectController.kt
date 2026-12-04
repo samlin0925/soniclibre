@@ -30,6 +30,7 @@ import com.soniclibre.app.domain.model.EqualizerCapabilities
 import com.soniclibre.app.domain.model.GlobalApiCheck
 import com.soniclibre.app.domain.model.GlobalSupport
 import com.soniclibre.app.domain.model.GlobalVerdict
+import com.soniclibre.app.domain.model.CorrectionSource
 import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.ListeningTest
 import com.soniclibre.app.domain.model.OutputDevice
@@ -404,9 +405,17 @@ class AudioEffectController(
     }
 
     override fun setHeadphoneCorrection(correction: HeadphoneCorrection?) =
-        update({ copy(correction = correction, correctionEnabled = true) }) {
+        // Importing a file means the user wants the feature, e.g. a file opened from the browser.
+        update({ copy(correction = correction, correctionEnabled = true, correctionFeatureEnabled = correctionFeatureEnabled || correction != null) }) {
             it.eq?.setCorrection(settings.activeCorrection)
         }
+
+    override fun setCorrectionFeatureEnabled(enabled: Boolean) = update({ copy(correctionFeatureEnabled = enabled) }) {
+        it.eq?.setCorrection(settings.activeCorrection)
+    }
+
+    override fun setCorrectionSource(source: CorrectionSource) =
+        update({ copy(correction = correction?.copy(source = source)) }) {}
 
     override fun setCorrectionEnabled(enabled: Boolean) = update({ copy(correctionEnabled = enabled) }) {
         it.eq?.setCorrection(settings.activeCorrection)
@@ -878,6 +887,7 @@ class AudioEffectController(
             serviceRunning = active,
             correction = settings.correction,
             correctionEnabled = settings.correctionEnabled,
+            correctionFeatureEnabled = settings.correctionFeatureEnabled,
             outputDevice = outputProfiles.current,
             outputProfilesEnabled = outputProfiles.enabled,
             otherSavedOutputs = outputProfiles.otherSavedCount,

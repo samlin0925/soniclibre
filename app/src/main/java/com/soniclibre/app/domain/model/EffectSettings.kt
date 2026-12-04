@@ -35,9 +35,16 @@ data class EffectSettings(
     /** Headphone correction applied after the user's EQ; null when none was imported. */
     val correction: HeadphoneCorrection? = null,
     val correctionEnabled: Boolean = true,
+    /**
+     * Settings → "Headphone correction": the optional feature as a whole, global for all outputs
+     * (many people play on a speaker, with no headphones at all). Off hides the card and bypasses
+     * every saved correction without deleting it.
+     */
+    val correctionFeatureEnabled: Boolean = false,
 ) {
     /** The correction to apply now, or null when there is none or it is switched off. */
-    val activeCorrection: HeadphoneCorrection? get() = correction?.takeIf { correctionEnabled }
+    val activeCorrection: HeadphoneCorrection?
+        get() = correction?.takeIf { correctionEnabled && correctionFeatureEnabled }
 
     /**
      * Adapts the band curve to [capabilities]: remaps it when the band layout differs, then clamps

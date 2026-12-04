@@ -193,6 +193,13 @@ fun SettingsScreen(
             }
 
             ToggleRow(
+                title = stringResource(R.string.settings_correction),
+                supportingText = stringResource(R.string.settings_correction_summary),
+                checked = effects.correctionFeatureEnabled,
+                onCheckedChange = viewModel::setCorrectionFeatureEnabled,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            ToggleRow(
                 title = stringResource(R.string.settings_output_profiles),
                 supportingText = outputProfilesSummary(effects),
                 checked = effects.outputProfilesEnabled,

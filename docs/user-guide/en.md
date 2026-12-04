@@ -12,13 +12,14 @@ SonicLibre is an equalizer that runs in the background: open it, shape the sound
 2. [Check that "All audio" works](#check-that-all-audio-works)
 3. [Adjust the equalizer](#adjust-the-equalizer)
 4. [Presets](#presets)
-5. [Floating button and panel](#floating-button-and-panel)
-6. [Notification and home screen widgets](#notification-and-home-screen-widgets)
-7. [Keep SonicLibre running](#keep-soniclibre-running)
-8. [Understand the status](#understand-the-status)
-9. [Use it in a car](#use-it-in-a-car)
-10. [FAQ](#faq)
-11. [Privacy](#privacy)
+5. [Headphones and output devices](#headphones-and-output-devices)
+6. [Floating button and panel](#floating-button-and-panel)
+7. [Notification, Quick Settings and home screen widgets](#notification-quick-settings-and-home-screen-widgets)
+8. [Keep SonicLibre running](#keep-soniclibre-running)
+9. [Understand the status](#understand-the-status)
+10. [Use it in a car](#use-it-in-a-car)
+11. [FAQ](#faq)
+12. [Privacy](#privacy)
 
 ---
 
@@ -113,6 +114,65 @@ Preset files work across devices. If the two devices have a different number of 
 
 <p><img src="images/en/backup-conflict.png" width="280" alt="Choice shown when imported names already exist"></p>
 
+## Headphones and output devices
+
+### Headphone correction (AutoEq)
+
+[AutoEq](https://autoeq.app) offers correction files for thousands of headphones that make them sound more neutral. SonicLibre can import these files **without internet access**: you download the file with your browser.
+
+This is an **optional feature** and is off by default. You don't need it if you only play on the speaker of your phone, tablet or car head unit. To use it, turn on **Settings → Audio → Headphone correction (AutoEq)**; the **Headphone correction** card then appears on the Equalizer screen. Turning it off hides the card and bypasses the correction, but keeps the imported file, so turning it on again brings it back. Confirming an AutoEq file opened or shared from another app turns the feature on.
+
+1. On the Equalizer screen, in the **Headphone correction** card, tap **Find files on autoeq.app**. Your browser opens the AutoEq website.
+2. Select your headphones, choose the **Equalizer APO** parametric EQ format and download `ParametricEQ.txt`. `FixedBandEQ.txt` works too.
+3. Import it in any of these ways:
+   - Back in SonicLibre, tap **Import file** in the card and pick the downloaded file.
+   - **Open** the file from your browser's download notification or a file manager, and choose SonicLibre.
+   - **Share** the file to SonicLibre from another app.
+   When the file comes from another app, SonicLibre first asks "Import headphone correction?". The sound changes only after you tap **Import**.
+4. The card then shows the headphone name, the number of filters, the preamp, the **import date** and the **file date** (when the file's source provides one), with a switch to turn the correction off for a while.
+
+### Check whether AutoEq has an update
+
+SonicLibre has no internet access, so it cannot look up whether AutoEq updated the data for your headphones. Results for a given model rarely change, but AutoEq sometimes recalculates them all. To check:
+
+1. Tap **Check for updates** in the card. Your browser opens autoeq.app.
+2. Download the file for the same headphones again and import it in any of the ways above (it doesn't matter if the browser adds "(1)" to the file name).
+3. SonicLibre compares it with the correction in use and tells you the result:
+
+| Result | Meaning |
+|---|---|
+| No update: "…" is the same as the file in use | The sound doesn't change; the card notes the date as "Checked again: no update" |
+| Updated "…". Preamp A → B. N filters changed. | AutoEq's data changed, and the new file is now in use |
+| Replaced "A" with "B" | The file is for other headphones |
+
+When the file comes from another app, the result is shown in the confirmation dialog first, and nothing is applied until you tap **Import**.
+
+Good to know:
+
+- The correction is applied **after your equalizer settings**. Switching presets or moving bands never overwrites it, so you can shape the corrected sound to your taste.
+- Correction files usually include a negative preamp to prevent distortion, so the sound gets a little quieter. That is expected.
+- When you change headphones, tap **Replace** to import the file for the other pair, or **Remove** when you no longer need it. With "Remember EQ for each output device" (below), each pair keeps its own correction.
+- Without "Remember EQ for each output device", the correction also reaches the built-in speaker. While the speaker is playing, the card suggests turning that setting on so the correction is used with headphones only.
+- Turning the equalizer off turns the correction off too.
+- With the device's built-in equalizer (Android 8, or devices without dynamics processing) there are fewer bands, so the correction is approximate; the card says so.
+- Only peak and shelf filters in the AutoEq / Equalizer APO format are accepted. If a file has an error, SonicLibre shows the line and applies nothing.
+
+### Remember EQ for each output device
+
+**Settings → Audio → Remember EQ for each output device** (off by default). When it is on, Bluetooth headphones, wired headphones, USB audio and the built-in speaker each keep their own:
+
+- Band curve, preamp and selected preset
+- Bass Boost and Virtualizer
+- Headphone correction
+
+SonicLibre switches automatically when the output changes, and the Equalizer screen shows **Output:** with the current device. The first time you use a device, it starts with the settings you had before the switch; from then on, changes you make on that device belong to it.
+
+The equalizer switch, limiter, number of bands and "Apply to" are shared by all devices.
+
+- Bluetooth devices are told apart by name, so two different Bluetooth headphones can have their own settings. All wired headphones share one setting, and so does the built-in speaker.
+- To delete devices you no longer use, tap **Settings → Forget other devices**. The current device keeps its settings.
+- Phone calls (earpiece and Bluetooth calls) are not included; only media output is.
+
 ## Floating button and panel
 
 The floating button stays on top of other apps, so you can change presets or fine-tune without going back to SonicLibre.
@@ -140,7 +200,7 @@ The floating button stays on top of other apps, so you can change presets or fin
 
 The button's color shows the current status; see [Understand the status](#understand-the-status).
 
-## Notification and home screen widgets
+## Notification, Quick Settings and home screen widgets
 
 ### Notification
 
@@ -153,6 +213,14 @@ While SonicLibre runs, it shows a notification with the current scope and three 
 | **Stop** | Stops SonicLibre completely; the equalizer is no longer applied |
 
 After you stop it, SonicLibre does not start by itself the next time you open it. Tap **Start** on the Equalizer screen or turn on **Settings → Run in background**.
+
+### Quick Settings
+
+Swipe down from the top of the screen to open Quick Settings, tap edit (the pencil), and drag **Equalizer** into place.
+
+- **Tap** to turn the equalizer on or off. The small text below shows where it applies (for example "All audio" or "Not confirmed").
+- When SonicLibre is stopped, a tap starts it with the equalizer on. If Android does not allow starting it from Quick Settings, SonicLibre opens instead.
+- **Long-press** to open SonicLibre.
 
 ### Home screen widgets
 
@@ -272,6 +340,8 @@ Only the floating button needs it; if you don't use the floating panel, you don'
 ### Can each app have its own preset?
 
 No. SonicLibre applies one setting to all sound. In "Apps that connect" mode, all connected apps share the same setting too.
+
+You can, however, use different settings for each **output device**, such as one for your Bluetooth headphones and one for the speaker. See [Remember EQ for each output device](#remember-eq-for-each-output-device).
 
 ### Does it record or listen to my music?
 

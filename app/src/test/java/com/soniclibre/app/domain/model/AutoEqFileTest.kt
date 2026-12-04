@@ -96,4 +96,14 @@ class AutoEqFileTest {
         assertEquals("x", AutoEqFile.nameFromFileName("ParametricEQ.txt", "x"))
         assertTrue(AutoEqFile.nameFromFileName("a".repeat(80) + ".txt", "x").length <= AutoEqFile.MAX_NAME_LENGTH)
     }
+
+    @Test
+    fun nameFromFileName_dropsDownloadNumbersButKeepsModelNumbers() {
+        assertEquals("HD 650", AutoEqFile.nameFromFileName("HD 650 ParametricEQ (1).txt"))
+        assertEquals("HD 650", AutoEqFile.nameFromFileName("HD 650 ParametricEQ-2.txt"))
+        assertEquals("Koss KSC-75", AutoEqFile.nameFromFileName("Koss KSC-75 ParametricEQ.txt"))
+        assertEquals("Koss KSC-75", AutoEqFile.nameFromFileName("Koss KSC-75.txt"))
+        assertEquals("my eq", AutoEqFile.nameFromFileName("my eq (3).txt"))
+        assertEquals(AutoEqFile.UNNAMED, AutoEqFile.nameFromFileName(null))
+    }
 }

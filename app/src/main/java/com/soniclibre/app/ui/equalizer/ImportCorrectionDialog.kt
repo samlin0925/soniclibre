@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.R
+import com.soniclibre.app.domain.model.CorrectionComparison
 import com.soniclibre.app.ui.common.gainLabel
 
 /**
@@ -30,6 +31,14 @@ fun ImportCorrectionDialog(
     val incoming by viewModel.incoming.collectAsStateWithLifecycle()
     when (val current = incoming) {
         null -> Unit
+        is IncomingCorrection.Ready if current.comparison == CorrectionComparison.Same -> AlertDialog(
+            onDismissRequest = viewModel::dismissIncoming,
+            title = { Text(stringResource(R.string.correction_incoming_same_title)) },
+            text = { Text(stringResource(R.string.correction_no_update, current.correction.name)) },
+            confirmButton = {
+                TextButton(onClick = viewModel::dismissIncoming) { Text(stringResource(R.string.correction_incoming_close)) }
+            },
+        )
         is IncomingCorrection.Ready -> AlertDialog(
             onDismissRequest = viewModel::dismissIncoming,
             title = { Text(stringResource(R.string.correction_incoming_title)) },
@@ -44,7 +53,15 @@ fun ImportCorrectionDialog(
                             gainLabel(current.correction.preampMillibel),
                         ),
                     )
-                    current.replaces?.let { Text(stringResource(R.string.correction_incoming_replaces, it)) }
+                    when (val comparison = current.comparison) {
+                        is CorrectionComparison.Updated -> Text(
+                            stringResource(R.string.correction_incoming_update, current.correction.name) + " " + changeText(comparison),
+                        )
+                        is CorrectionComparison.OtherHeadphones ->
+                            Text(stringResource(R.string.correction_incoming_replaces, comparison.currentName))
+                        CorrectionComparison.New, CorrectionComparison.Same -> Unit
+                    }
+                    if (current.turnsFeatureOn) Text(stringResource(R.string.correction_incoming_turns_on))
                 }
             },
             confirmButton = {

@@ -366,6 +366,27 @@
     <string name="settings_output_forget_text">O EQ salvo para outros dispositivos de saída será excluído. O dispositivo atual mantém o EQ dele.</string>
     <string name="settings_output_forget_confirm">Esquecer</string>
     <string name="tile_label">Equalizador</string>
+    <!-- Optional headphone correction: setting, source and update check -->
+    <string name="settings_correction">Correção de fone de ouvido (AutoEq)</string>
+    <string name="settings_correction_summary">Opcional. Mostra o cartão Correção de fone de ouvido na tela do equalizador, para deixar o som do fone mais neutro com um arquivo do AutoEq. Não é necessário ao tocar em um alto-falante. Ao desativar, os arquivos importados são mantidos.</string>
+    <string name="correction_imported_on">Importado em %1$s</string>
+    <string name="correction_file_date">data do arquivo: %1$s</string>
+    <string name="correction_checked_on">Verificado de novo em %1$s: sem atualização</string>
+    <string name="correction_check_updates">Verificar atualizações</string>
+    <string name="correction_update_hint">Para saber se há uma atualização, baixe de novo o arquivo do mesmo fone em autoeq.app e importe-o. O SonicLibre informa se ele mudou.</string>
+    <string name="correction_speaker_hint">Tocando no alto-falante integrado, que também recebe a correção de fone de ouvido. Ative “Lembrar o EQ de cada dispositivo de saída” nas Configurações para usá-la só com seus fones.</string>
+    <string name="correction_no_update">Sem atualização: “%1$s” é igual ao arquivo em uso.</string>
+    <string name="correction_updated">“%1$s” atualizado. %2$s</string>
+    <string name="correction_change_preamp">Pré-amplificador %1$s → %2$s.</string>
+    <string name="correction_replaced">“%1$s” substituído por “%2$s”.</string>
+    <string name="correction_incoming_same_title">Sem atualização</string>
+    <string name="correction_incoming_update">Esta é uma atualização de “%1$s”.</string>
+    <string name="correction_incoming_turns_on">A correção de fone de ouvido será ativada.</string>
+    <plurals name="correction_changed_filters">
+        <item quantity="one">%d filtro mudou.</item>
+        <item quantity="many">%d filtros mudaram.</item>
+        <item quantity="other">%d filtros mudaram.</item>
+    </plurals>
     <plurals name="correction_details">
         <item quantity="one">%1$d filtro · pré-amplificador %2$s</item>
         <item quantity="many">%1$d filtros · pré-amplificador %2$s</item>

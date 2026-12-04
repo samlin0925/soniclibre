@@ -350,6 +350,25 @@
     <string name="settings_output_forget_text">他の出力デバイスに保存された EQ が削除されます。現在のデバイスの EQ はそのままです。</string>
     <string name="settings_output_forget_confirm">削除</string>
     <string name="tile_label">イコライザー</string>
+    <!-- Optional headphone correction: setting, source and update check -->
+    <string name="settings_correction">ヘッドホン補正（AutoEq）</string>
+    <string name="settings_correction_summary">オプション機能です。イコライザー画面に「ヘッドホン補正」カードを表示し、AutoEq ファイルでヘッドホンの音をよりニュートラルにします。スピーカーで再生する場合は不要です。オフにしてもインポートしたファイルは保持されます。</string>
+    <string name="correction_imported_on">%1$s にインポート</string>
+    <string name="correction_file_date">ファイルの日付 %1$s</string>
+    <string name="correction_checked_on">%1$s に再確認：更新なし</string>
+    <string name="correction_check_updates">更新を確認</string>
+    <string name="correction_update_hint">更新を確認するには、autoeq.app で同じヘッドホンのファイルをもう一度ダウンロードしてインポートしてください。内容が変わったかどうかを SonicLibre が表示します。</string>
+    <string name="correction_speaker_hint">内蔵スピーカーで再生中のため、スピーカーにもヘッドホン補正がかかります。設定で「出力デバイスごとに EQ を記憶」をオンにすると、補正はヘッドホンだけに使われます。</string>
+    <string name="correction_no_update">更新なし：「%1$s」は使用中のファイルと同じです。</string>
+    <string name="correction_updated">「%1$s」を更新しました。%2$s</string>
+    <string name="correction_change_preamp">プリアンプ %1$s → %2$s。</string>
+    <string name="correction_replaced">「%1$s」を「%2$s」に置き換えました。</string>
+    <string name="correction_incoming_same_title">更新なし</string>
+    <string name="correction_incoming_update">「%1$s」の更新版です。</string>
+    <string name="correction_incoming_turns_on">ヘッドホン補正がオンになります。</string>
+    <plurals name="correction_changed_filters">
+        <item quantity="other">フィルター %d 個が変更されています。</item>
+    </plurals>
     <plurals name="correction_details">
         <item quantity="other">フィルター %1$d 個 · プリアンプ %2$s</item>
     </plurals>

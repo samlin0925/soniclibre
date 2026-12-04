@@ -350,6 +350,25 @@
     <string name="settings_output_forget_text">其他输出设备保存的 EQ 将被删除，当前设备保留它的 EQ。</string>
     <string name="settings_output_forget_confirm">忘记</string>
     <string name="tile_label">均衡器</string>
+    <!-- Optional headphone correction: setting, source and update check -->
+    <string name="settings_correction">耳机校正（AutoEq）</string>
+    <string name="settings_correction_summary">可选功能。在主界面显示“耳机校正”卡片，用 AutoEq 文件让耳机声音更中性。用扬声器播放时不需要。关闭时会保留已导入的文件。</string>
+    <string name="correction_imported_on">导入于 %1$s</string>
+    <string name="correction_file_date">文件日期 %1$s</string>
+    <string name="correction_checked_on">%1$s 再次确认：没有更新</string>
+    <string name="correction_check_updates">检查更新</string>
+    <string name="correction_update_hint">想知道有没有更新，请在 autoeq.app 重新下载同一副耳机的文件并导入，SonicLibre 会告诉你内容是否改变。</string>
+    <string name="correction_speaker_hint">目前由内置扬声器播放，扬声器也会应用耳机校正。在设置中开启“按输出设备记住 EQ”，校正就只用于耳机。</string>
+    <string name="correction_no_update">没有更新：“%1$s”与当前使用的文件相同。</string>
+    <string name="correction_updated">已更新“%1$s”。%2$s</string>
+    <string name="correction_change_preamp">前置增益 %1$s → %2$s。</string>
+    <string name="correction_replaced">已将“%1$s”替换为“%2$s”。</string>
+    <string name="correction_incoming_same_title">没有更新</string>
+    <string name="correction_incoming_update">这是“%1$s”的更新版本。</string>
+    <string name="correction_incoming_turns_on">将开启耳机校正功能。</string>
+    <plurals name="correction_changed_filters">
+        <item quantity="other">%d 个滤波器有变化。</item>
+    </plurals>
     <plurals name="correction_details">
         <item quantity="other">%1$d 个滤波器 · 前置增益 %2$s</item>
     </plurals>

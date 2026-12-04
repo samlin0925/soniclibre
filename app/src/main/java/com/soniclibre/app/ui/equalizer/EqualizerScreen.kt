@@ -259,7 +259,8 @@ private fun EffectCards(state: EqualizerUiState, viewModel: EqualizerViewModel) 
             onLimiterChange = viewModel::setLimiterEnabled,
         )
     }
-    if (effects.engine != null) HeadphoneCorrectionCard(controllable = state.canAdjust)
+    // Optional: only when turned on in Settings (many people play on a speaker, no headphones).
+    if (effects.engine != null && effects.correctionFeatureEnabled) HeadphoneCorrectionCard(controllable = state.canAdjust)
     StrengthEffectCard(
         title = stringResource(R.string.effect_bass_boost),
         unsupportedText = stringResource(R.string.effect_bass_boost_unsupported),

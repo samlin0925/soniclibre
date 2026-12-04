@@ -4,6 +4,7 @@
 package com.soniclibre.app.domain.model
 
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.log10
 import kotlin.math.pow
@@ -78,8 +79,21 @@ data class HeadphoneCorrection(
     val name: String,
     val preampDb: Double,
     val filters: List<ParametricFilter>,
+    /** Where and when the file came from; null for corrections saved before this was recorded. */
+    val source: CorrectionSource? = null,
 ) {
     val preampMillibel: Int get() = (preampDb * 100).roundToInt()
+
+    /** True when both apply the same sound: same preamp and filters, names and [source] aside. */
+    fun sameCurveAs(other: HeadphoneCorrection): Boolean =
+        filters.size == other.filters.size && preampDb.near(other.preampDb) &&
+            filters.indices.all { filters[it].sameAs(other.filters[it]) }
+
+    /** Filters that differ from [other] position by position, counting added or removed ones. */
+    fun changedFilterCount(other: HeadphoneCorrection): Int {
+        val common = minOf(filters.size, other.filters.size)
+        return (0 until common).count { !filters[it].sameAs(other.filters[it]) } + abs(filters.size - other.filters.size)
+    }
 
     /** Combined response of all filters in dB, without the preamp. */
     fun responseDb(atHz: Double): Double = filters.sumOf { it.responseDb(atHz) }
@@ -88,3 +102,64 @@ data class HeadphoneCorrection(
     fun levelsMillibel(frequenciesHz: List<Int>): List<Int> =
         frequenciesHz.map { hz -> (responseDb(hz.toDouble()) * 10).roundToInt() * 10 }
 }
+
+/**
+ * Where an imported correction came from, shown so the user can tell which download is in use.
+ * Times are epoch milliseconds.
+ */
+data class CorrectionSource(
+    /** File name as the provider showed it; null for shared text. */
+    val fileName: String?,
+    val importedAtMillis: Long,
+    /** The file's last-modified time, when the provider reports one. */
+    val fileModifiedAtMillis: Long? = null,
+    /** Last time the same curve was imported again, i.e. found to be unchanged. */
+    val checkedAtMillis: Long? = null,
+)
+
+/** What importing a file would change, so a re-download tells the user whether AutoEq updated it. */
+sealed interface CorrectionComparison {
+    /** No correction yet. */
+    data object New : CorrectionComparison
+
+    /** Same curve as the current one: nothing to update. */
+    data object Same : CorrectionComparison
+
+    /** The same headphones with a different curve, i.e. an updated AutoEq result. */
+    data class Updated(
+        val preampBeforeMillibel: Int,
+        val preampAfterMillibel: Int,
+        val changedFilters: Int,
+    ) : CorrectionComparison {
+        val preampChanged: Boolean get() = preampBeforeMillibel != preampAfterMillibel
+    }
+
+    /** A file for other headphones; replaces [currentName]. */
+    data class OtherHeadphones(val currentName: String) : CorrectionComparison
+
+    companion object {
+        /**
+         * Compares [incoming] with [current]. Names are compared ignoring case; a file without a
+         * usable name ([AutoEqFile.UNNAMED], e.g. shared text) is taken as the same headphones.
+         */
+        fun of(current: HeadphoneCorrection?, incoming: HeadphoneCorrection): CorrectionComparison = when {
+            current == null -> New
+            incoming.sameCurveAs(current) -> Same
+            current.name.equals(incoming.name, ignoreCase = true) ||
+                incoming.name == AutoEqFile.UNNAMED || current.name == AutoEqFile.UNNAMED -> Updated(
+                preampBeforeMillibel = current.preampMillibel,
+                preampAfterMillibel = incoming.preampMillibel,
+                changedFilters = incoming.changedFilterCount(current),
+            )
+            else -> OtherHeadphones(current.name)
+        }
+    }
+}
+
+/** AutoEq files give two decimals; anything closer is the same value. */
+private const val TOLERANCE = 0.005
+
+private fun Double.near(other: Double) = abs(this - other) < TOLERANCE
+
+private fun ParametricFilter.sameAs(other: ParametricFilter) =
+    type == other.type && frequencyHz.near(other.frequencyHz) && gainDb.near(other.gainDb) && q.near(other.q)

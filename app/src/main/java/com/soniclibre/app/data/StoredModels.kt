@@ -4,6 +4,7 @@
 package com.soniclibre.app.data
 
 import com.soniclibre.app.domain.model.AutoEqFile
+import com.soniclibre.app.domain.model.CorrectionSource
 import com.soniclibre.app.domain.model.EffectSettings
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.FilterType
@@ -55,6 +56,8 @@ internal data class StoredEqState(
     val isModified: Boolean = false,
     val correction: StoredCorrection? = null,
     val correctionEnabled: Boolean = true,
+    /** Null in files written before the setting existed: on when a correction was imported. */
+    val correctionFeatureEnabled: Boolean? = null,
 ) {
     /** Values are only trusted as far as the domain allows; the controller fits them to the engine. */
     fun toDomain(): EffectSettings {
@@ -74,6 +77,7 @@ internal data class StoredEqState(
             isModified = isModified,
             correction = correction?.toDomain(),
             correctionEnabled = correctionEnabled,
+            correctionFeatureEnabled = correctionFeatureEnabled ?: (correction != null),
         ).withBassBoostStrength(bassBoostStrength).withVirtualizerStrength(virtualizerStrength)
     }
 
@@ -96,6 +100,7 @@ internal data class StoredEqState(
             isModified = settings.isModified,
             correction = settings.correction?.let(StoredCorrection::fromDomain),
             correctionEnabled = settings.correctionEnabled,
+            correctionFeatureEnabled = settings.correctionFeatureEnabled,
         )
     }
 }
@@ -106,19 +111,38 @@ internal data class StoredCorrection(
     val name: String,
     val preampDb: Double = 0.0,
     val filters: List<StoredFilter> = emptyList(),
+    val fileName: String? = null,
+    /** Epoch milliseconds; null in files written before the source was recorded. */
+    val importedAt: Long? = null,
+    val fileModifiedAt: Long? = null,
+    val checkedAt: Long? = null,
 ) {
     fun toDomain(): HeadphoneCorrection? {
         val parsed = filters.map { it.toDomain() ?: return null }
         if (parsed.isEmpty() || parsed.size > AutoEqFile.MAX_FILTERS) return null
         if (abs(preampDb) > AutoEqFile.MAX_ABS_GAIN_DB) return null
-        return HeadphoneCorrection(name.take(AutoEqFile.MAX_NAME_LENGTH), preampDb, parsed)
+        val source = importedAt?.takeIf { it > 0 }?.let { imported ->
+            CorrectionSource(
+                fileName = fileName?.take(MAX_FILE_NAME_LENGTH),
+                importedAtMillis = imported,
+                fileModifiedAtMillis = fileModifiedAt?.takeIf { it > 0 },
+                checkedAtMillis = checkedAt?.takeIf { it > 0 },
+            )
+        }
+        return HeadphoneCorrection(name.take(AutoEqFile.MAX_NAME_LENGTH), preampDb, parsed, source)
     }
 
     companion object {
+        private const val MAX_FILE_NAME_LENGTH = 255
+
         fun fromDomain(correction: HeadphoneCorrection) = StoredCorrection(
             name = correction.name,
             preampDb = correction.preampDb,
             filters = correction.filters.map { StoredFilter(it.type.name, it.frequencyHz, it.gainDb, it.q) },
+            fileName = correction.source?.fileName,
+            importedAt = correction.source?.importedAtMillis,
+            fileModifiedAt = correction.source?.fileModifiedAtMillis,
+            checkedAt = correction.source?.checkedAtMillis,
         )
     }
 }

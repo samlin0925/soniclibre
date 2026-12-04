@@ -5,6 +5,7 @@ package com.soniclibre.app.data
 
 import com.soniclibre.app.domain.model.BuiltInPreset
 import com.soniclibre.app.domain.model.ConnectionMode
+import com.soniclibre.app.domain.model.CorrectionSource
 import com.soniclibre.app.domain.model.EffectSettings
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.FilterType
@@ -16,6 +17,7 @@ import com.soniclibre.app.domain.model.ParametricFilter
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -115,9 +117,25 @@ class StoredModelsTest {
                 ParametricFilter(FilterType.Peak, 1_928.0, 3.5, 1.28),
             ),
         )
-        val withCorrection = settings.copy(correction = correction, correctionEnabled = false)
+        val withCorrection = settings.copy(correction = correction, correctionEnabled = false, correctionFeatureEnabled = true)
         val json = StorageJson.encodeToString(StoredEqState.serializer(), StoredEqState.fromDomain(withCorrection))
         assertEquals(withCorrection, StorageJson.decodeFromString(StoredEqState.serializer(), json).toDomain())
+
+        val sourced = withCorrection.copy(
+            correction = correction.copy(source = CorrectionSource("HD 800 ParametricEQ.txt", 1_000L, 900L, 2_000L)),
+        )
+        val sourcedJson = StorageJson.encodeToString(StoredEqState.serializer(), StoredEqState.fromDomain(sourced))
+        assertEquals(sourced, StorageJson.decodeFromString(StoredEqState.serializer(), sourcedJson).toDomain())
+    }
+
+    @Test
+    fun correctionFeature_missingInOldFiles_followsWhetherACorrectionWasImported() {
+        val filter = """{"type":"Peak","frequencyHz":100,"gainDb":2,"q":1}"""
+        val withCorrection = """{"schemaVersion":1,"correction":{"name":"x","filters":[$filter]}}"""
+        val parsed = StorageJson.decodeFromString(StoredEqState.serializer(), withCorrection).toDomain()
+        assertTrue(parsed.correctionFeatureEnabled)
+        assertNull(parsed.correction?.source)
+        assertFalse(StorageJson.decodeFromString(StoredEqState.serializer(), """{"schemaVersion":1}""").toDomain().correctionFeatureEnabled)
     }
 
     @Test

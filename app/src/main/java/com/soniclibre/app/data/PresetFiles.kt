@@ -5,6 +5,7 @@ package com.soniclibre.app.data
 
 import android.content.Context
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +59,22 @@ class PresetFiles(context: Context) {
         } catch (e: RuntimeException) {
             // Providers may throw anything here (SecurityException, IllegalArgumentException, ...).
             Log.w(TAG, "Could not read the file name", e)
+            null
+        }
+    }
+
+    /**
+     * The file's last-modified time in epoch milliseconds, when the provider reports it. Only
+     * document providers have this column; others (e.g. download notifications) give null.
+     */
+    suspend fun lastModified(uri: Uri): Long? = withContext(Dispatchers.IO) {
+        try {
+            resolver.query(uri, arrayOf(DocumentsContract.Document.COLUMN_LAST_MODIFIED), null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst() && !cursor.isNull(0)) cursor.getLong(0).takeIf { it > 0 } else null
+            }
+        } catch (e: RuntimeException) {
+            // Providers without the column throw IllegalArgumentException; others may throw anything.
+            Log.w(TAG, "Could not read the file date", e)
             null
         }
     }

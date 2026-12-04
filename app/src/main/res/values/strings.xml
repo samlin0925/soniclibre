@@ -414,6 +414,26 @@
     <string name="settings_output_forget_text">The EQ saved for other output devices will be deleted. The current device keeps its EQ.</string>
     <string name="settings_output_forget_confirm">Forget</string>
     <string name="tile_label">Equalizer</string>
+    <!-- Optional headphone correction: setting, source and update check -->
+    <string name="settings_correction">Headphone correction (AutoEq)</string>
+    <string name="settings_correction_summary">Optional. Shows the Headphone correction card on the Equalizer screen, to make headphones sound more neutral with an AutoEq file. Not needed when you play on a speaker. Turning it off keeps imported files.</string>
+    <string name="correction_imported_on">Imported %1$s</string>
+    <string name="correction_file_date">file date %1$s</string>
+    <string name="correction_checked_on">Checked again %1$s: no update</string>
+    <string name="correction_check_updates">Check for updates</string>
+    <string name="correction_update_hint">To check for an update, download the file for the same headphones again on autoeq.app and import it. SonicLibre tells you whether it changed.</string>
+    <string name="correction_speaker_hint">Playing on the built-in speaker, which gets the headphone correction too. Turn on “Remember EQ for each output device” in Settings to use it only with your headphones.</string>
+    <string name="correction_no_update">No update: “%1$s” is the same as the file in use.</string>
+    <string name="correction_updated">Updated “%1$s”. %2$s</string>
+    <string name="correction_change_preamp">Preamp %1$s → %2$s.</string>
+    <string name="correction_replaced">Replaced “%1$s” with “%2$s”.</string>
+    <string name="correction_incoming_same_title">No update</string>
+    <string name="correction_incoming_update">This is an update for “%1$s”.</string>
+    <string name="correction_incoming_turns_on">Headphone correction will be turned on.</string>
+    <plurals name="correction_changed_filters">
+        <item quantity="one">%d filter changed.</item>
+        <item quantity="other">%d filters changed.</item>
+    </plurals>
     <plurals name="correction_details">
         <item quantity="one">%1$d filter · preamp %2$s</item>
         <item quantity="other">%1$d filters · preamp %2$s</item>

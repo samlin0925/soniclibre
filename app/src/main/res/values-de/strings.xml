@@ -358,6 +358,26 @@
     <string name="settings_output_forget_text">Der für andere Ausgabegeräte gespeicherte EQ wird gelöscht. Das aktuelle Gerät behält seinen EQ.</string>
     <string name="settings_output_forget_confirm">Vergessen</string>
     <string name="tile_label">Equalizer</string>
+    <!-- Optional headphone correction: setting, source and update check -->
+    <string name="settings_correction">Kopfhörerkorrektur (AutoEq)</string>
+    <string name="settings_correction_summary">Optional. Zeigt die Karte „Kopfhörerkorrektur“ auf dem Equalizer-Bildschirm, um Kopfhörer mit einer AutoEq-Datei neutraler klingen zu lassen. Beim Abspielen über einen Lautsprecher nicht nötig. Beim Ausschalten bleiben importierte Dateien erhalten.</string>
+    <string name="correction_imported_on">Importiert am %1$s</string>
+    <string name="correction_file_date">Dateidatum %1$s</string>
+    <string name="correction_checked_on">Erneut geprüft am %1$s: kein Update</string>
+    <string name="correction_check_updates">Nach Updates suchen</string>
+    <string name="correction_update_hint">Um nach einem Update zu suchen, lade die Datei für denselben Kopfhörer erneut auf autoeq.app herunter und importiere sie. SonicLibre zeigt dir, ob sie sich geändert hat.</string>
+    <string name="correction_speaker_hint">Wiedergabe über den eingebauten Lautsprecher, der ebenfalls die Kopfhörerkorrektur erhält. Aktiviere in den Einstellungen „EQ für jedes Ausgabegerät merken“, um sie nur mit Kopfhörern zu verwenden.</string>
+    <string name="correction_no_update">Kein Update: „%1$s“ ist identisch mit der verwendeten Datei.</string>
+    <string name="correction_updated">„%1$s“ aktualisiert. %2$s</string>
+    <string name="correction_change_preamp">Vorverstärkung %1$s → %2$s.</string>
+    <string name="correction_replaced">„%1$s“ durch „%2$s“ ersetzt.</string>
+    <string name="correction_incoming_same_title">Kein Update</string>
+    <string name="correction_incoming_update">Dies ist ein Update für „%1$s“.</string>
+    <string name="correction_incoming_turns_on">Die Kopfhörerkorrektur wird eingeschaltet.</string>
+    <plurals name="correction_changed_filters">
+        <item quantity="one">%d Filter geändert.</item>
+        <item quantity="other">%d Filter geändert.</item>
+    </plurals>
     <plurals name="correction_details">
         <item quantity="one">%1$d Filter · Vorverstärkung %2$s</item>
         <item quantity="other">%1$d Filter · Vorverstärkung %2$s</item>

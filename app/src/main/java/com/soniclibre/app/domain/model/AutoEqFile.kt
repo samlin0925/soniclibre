@@ -101,11 +101,21 @@ object AutoEqFile {
      * The headphone name from an AutoEq file name, e.g. "Sennheiser HD 800 ParametricEQ.txt" →
      * "Sennheiser HD 800". Returns [fallback] when nothing is left.
      */
-    fun nameFromFileName(fileName: String?, fallback: String): String {
+    fun nameFromFileName(fileName: String?, fallback: String = UNNAMED): String {
         val base = fileName.orEmpty().trim().substringBeforeLast('.', missingDelimiterValue = fileName.orEmpty().trim())
-        val withoutKind = SUFFIXES.fold(base) { acc, suffix -> acc.removeSuffix(suffix) }.trim()
+        // Browsers number repeated downloads: "HD 650 ParametricEQ (1).txt", "... ParametricEQ-2.txt".
+        // "-N" only after an AutoEq suffix, so model names such as "KSC-75" stay whole.
+        val unnumbered = base.replace(DOWNLOAD_NUMBER, "").takeIf { name -> SUFFIXES.any { name.endsWith(it) } }
+            ?: base.replace(PAREN_NUMBER, "")
+        val withoutKind = SUFFIXES.fold(unnumbered) { acc, suffix -> acc.removeSuffix(suffix) }.trim()
         return cleanName(withoutKind).ifEmpty { fallback }
     }
+
+    /** Name used when the file name tells nothing; AutoEq is a proper name, not translated. */
+    const val UNNAMED = "AutoEq"
+
+    private val DOWNLOAD_NUMBER = Regex("""\s*(\(\d{1,3}\)|-\d{1,3})$""")
+    private val PAREN_NUMBER = Regex("""\s*\(\d{1,3}\)$""")
 
     private val SUFFIXES = listOf("ParametricEQ", "FixedBandEQ", "GraphicEQ")
 

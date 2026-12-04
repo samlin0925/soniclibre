@@ -8,6 +8,7 @@ import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.AudioPreferences
 import com.soniclibre.app.domain.model.ConnectionMode
 import com.soniclibre.app.domain.model.FloatingButtonPosition
+import com.soniclibre.app.domain.model.CorrectionSource
 import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.ImportAction
 import com.soniclibre.app.domain.model.OutputProfiles
@@ -89,6 +90,12 @@ interface AudioEffectsRepository {
     fun setHeadphoneCorrection(correction: HeadphoneCorrection?)
 
     fun setCorrectionEnabled(enabled: Boolean)
+
+    /** Turns the optional headphone correction feature on or off (all outputs). Saved corrections are kept. */
+    fun setCorrectionFeatureEnabled(enabled: Boolean)
+
+    /** Replaces only the current correction's [CorrectionSource] (e.g. a re-import found no change); the sound is untouched. */
+    fun setCorrectionSource(source: CorrectionSource)
 
     /** "Remember the EQ for each output device"; see OutputProfiles. */
     fun setOutputProfilesEnabled(enabled: Boolean)

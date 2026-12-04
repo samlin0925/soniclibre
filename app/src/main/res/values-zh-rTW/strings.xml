@@ -350,6 +350,25 @@
     <string name="settings_output_forget_text">其他輸出裝置儲存的 EQ 會被刪除，目前的裝置保留它的 EQ。</string>
     <string name="settings_output_forget_confirm">忘記</string>
     <string name="tile_label">等化器</string>
+    <!-- Optional headphone correction: setting, source and update check -->
+    <string name="settings_correction">耳機校正（AutoEq）</string>
+    <string name="settings_correction_summary">選用功能。在主畫面顯示「耳機校正」卡片，用 AutoEq 檔案讓耳機聲音更中性。用喇叭播放時不需要。關閉時會保留已匯入的檔案。</string>
+    <string name="correction_imported_on">匯入於 %1$s</string>
+    <string name="correction_file_date">檔案日期 %1$s</string>
+    <string name="correction_checked_on">%1$s 再次確認：沒有更新</string>
+    <string name="correction_check_updates">檢查更新</string>
+    <string name="correction_update_hint">想知道有沒有更新，請到 autoeq.app 重新下載同一副耳機的檔案並匯入，SonicLibre 會告訴你內容是否改變。</string>
+    <string name="correction_speaker_hint">目前由內建喇叭播放，喇叭也會套用耳機校正。到設定開啟「依輸出裝置記住 EQ」，校正就只用在耳機上。</string>
+    <string name="correction_no_update">沒有更新：「%1$s」與目前使用的檔案相同。</string>
+    <string name="correction_updated">已更新「%1$s」。%2$s</string>
+    <string name="correction_change_preamp">前級增益 %1$s → %2$s。</string>
+    <string name="correction_replaced">已將「%1$s」換成「%2$s」。</string>
+    <string name="correction_incoming_same_title">沒有更新</string>
+    <string name="correction_incoming_update">這是「%1$s」的更新版本。</string>
+    <string name="correction_incoming_turns_on">將開啟耳機校正功能。</string>
+    <plurals name="correction_changed_filters">
+        <item quantity="other">%d 個濾波器改變。</item>
+    </plurals>
     <plurals name="correction_details">
         <item quantity="other">%1$d 個濾波器 · 前級增益 %2$s</item>
     </plurals>

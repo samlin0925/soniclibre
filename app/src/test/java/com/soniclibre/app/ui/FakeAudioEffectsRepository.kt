@@ -5,6 +5,7 @@ package com.soniclibre.app.ui
 
 import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.ConnectionMode
+import com.soniclibre.app.domain.model.CorrectionSource
 import com.soniclibre.app.domain.model.EffectStatus
 import com.soniclibre.app.domain.model.EffectTarget
 import com.soniclibre.app.domain.model.EqEngineType
@@ -84,7 +85,20 @@ class FakeAudioEffectsRepository(
     }
 
     override fun setHeadphoneCorrection(correction: HeadphoneCorrection?) {
-        state.value = state.value.copy(correction = correction, correctionEnabled = true)
+        val current = state.value
+        state.value = current.copy(
+            correction = correction,
+            correctionEnabled = true,
+            correctionFeatureEnabled = current.correctionFeatureEnabled || correction != null,
+        )
+    }
+
+    override fun setCorrectionFeatureEnabled(enabled: Boolean) {
+        state.value = state.value.copy(correctionFeatureEnabled = enabled)
+    }
+
+    override fun setCorrectionSource(source: CorrectionSource) {
+        state.value = state.value.copy(correction = state.value.correction?.copy(source = source))
     }
 
     override fun setCorrectionEnabled(enabled: Boolean) {

@@ -23,7 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -36,10 +38,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.R
 import com.soniclibre.app.domain.model.AutoEqFile
+import com.soniclibre.app.domain.model.CorrectionComparison
+import com.soniclibre.app.domain.model.CorrectionSource
 import com.soniclibre.app.domain.model.EqEngineType
+import com.soniclibre.app.domain.model.OutputKind
 import com.soniclibre.app.ui.common.ToggleRow
 import com.soniclibre.app.ui.common.gainLabel
 import com.soniclibre.app.ui.common.outputDeviceName
+import java.text.DateFormat
+import java.util.Date
 
 /**
  * Headphone correction from an AutoEq file the user imports. SonicLibre bundles no AutoEq data,
@@ -85,12 +92,28 @@ internal fun HeadphoneCorrectionCard(
                     title = correction.name,
                     supportingText = listOfNotNull(
                         details,
+                        correction.source?.let { sourceText(it) },
+                        correction.source?.checkedAtMillis?.let { stringResource(R.string.correction_checked_on, dateLabel(it)) },
                         device?.let { stringResource(R.string.correction_for_device, outputDeviceName(it)) },
                         stringResource(R.string.correction_approximate).takeIf { effects.engine == EqEngineType.Equalizer },
                     ).joinToString("\n"),
                     checked = effects.correctionEnabled,
                     onCheckedChange = viewModel::setEnabled,
                     enabled = controllable,
+                )
+                // Without per-device EQ the correction also reaches the speaker, where it makes no sense.
+                val onSpeaker = effects.outputDevice?.kind == OutputKind.Speaker
+                if (effects.correctionEnabled && onSpeaker && !effects.outputProfilesEnabled) {
+                    Text(
+                        stringResource(R.string.correction_speaker_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    stringResource(R.string.correction_update_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             message?.let { CorrectionMessageText(it) }
@@ -103,7 +126,9 @@ internal fun HeadphoneCorrectionCard(
                         Text(stringResource(R.string.correction_remove))
                     }
                 }
-                TextButton(onClick = { openAutoEq(context) }) { Text(stringResource(R.string.correction_get_files)) }
+                TextButton(onClick = { openAutoEq(context) }) {
+                    Text(stringResource(if (correction == null) R.string.correction_get_files else R.string.correction_check_updates))
+                }
             }
         }
     }
@@ -111,11 +136,10 @@ internal fun HeadphoneCorrectionCard(
 
 @Composable
 private fun CorrectionMessageText(message: CorrectionMessage) {
-    val isError = message !is CorrectionMessage.Imported
     Text(
         correctionMessage(message),
         style = MaterialTheme.typography.bodyMedium,
-        color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+        color = if (message.isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
 }
@@ -124,6 +148,9 @@ private fun CorrectionMessageText(message: CorrectionMessage) {
 internal fun correctionMessage(message: CorrectionMessage): String =
     when (message) {
         is CorrectionMessage.Imported -> stringResource(R.string.correction_imported, message.name)
+        is CorrectionMessage.Updated -> stringResource(R.string.correction_updated, message.name, changeText(message.change))
+        is CorrectionMessage.Replaced -> stringResource(R.string.correction_replaced, message.previousName, message.name)
+        is CorrectionMessage.NoUpdate -> stringResource(R.string.correction_no_update, message.name)
         CorrectionMessage.TooLarge -> stringResource(R.string.correction_error_too_large)
         CorrectionMessage.ReadFailed -> stringResource(R.string.correction_error_read)
         is CorrectionMessage.Invalid -> {
@@ -137,6 +164,29 @@ internal fun correctionMessage(message: CorrectionMessage): String =
             }
         }
     }
+
+/** What changed in an updated file, e.g. "Preamp −6.2 dB → −6.5 dB. 3 filters changed." */
+@Composable
+internal fun changeText(change: CorrectionComparison.Updated): String = listOfNotNull(
+    stringResource(R.string.correction_change_preamp, gainLabel(change.preampBeforeMillibel), gainLabel(change.preampAfterMillibel))
+        .takeIf { change.preampChanged },
+    pluralStringResource(R.plurals.correction_changed_filters, change.changedFilters, change.changedFilters)
+        .takeIf { change.changedFilters > 0 },
+).joinToString(" ")
+
+/** "Imported 4 Dec 2026 · file date 3 Dec 2026" */
+@Composable
+private fun sourceText(source: CorrectionSource): String = listOfNotNull(
+    stringResource(R.string.correction_imported_on, dateLabel(source.importedAtMillis)),
+    source.fileModifiedAtMillis?.let { stringResource(R.string.correction_file_date, dateLabel(it)) },
+).joinToString(" · ")
+
+/** A date in the app's language, e.g. "4 Dec 2026" or "2026年12月4日". */
+@Composable
+private fun dateLabel(millis: Long): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return remember(millis, locale) { DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(millis)) }
+}
 
 private const val AUTOEQ_URL = "https://autoeq.app"
 

@@ -366,6 +366,27 @@
     <string name="settings_output_forget_text">Se eliminará el EQ guardado para otros dispositivos de salida. El dispositivo actual conserva su EQ.</string>
     <string name="settings_output_forget_confirm">Olvidar</string>
     <string name="tile_label">Ecualizador</string>
+    <!-- Optional headphone correction: setting, source and update check -->
+    <string name="settings_correction">Corrección de auriculares (AutoEq)</string>
+    <string name="settings_correction_summary">Opcional. Muestra la tarjeta Corrección de auriculares en la pantalla del ecualizador para que los auriculares suenen más neutros con un archivo de AutoEq. No es necesaria si reproduces por un altavoz. Al desactivarla se conservan los archivos importados.</string>
+    <string name="correction_imported_on">Importado el %1$s</string>
+    <string name="correction_file_date">fecha del archivo: %1$s</string>
+    <string name="correction_checked_on">Comprobado de nuevo el %1$s: sin actualizaciones</string>
+    <string name="correction_check_updates">Buscar actualizaciones</string>
+    <string name="correction_update_hint">Para saber si hay una actualización, vuelve a descargar el archivo de los mismos auriculares en autoeq.app e impórtalo. SonicLibre te indicará si ha cambiado.</string>
+    <string name="correction_speaker_hint">Se está reproduciendo por el altavoz integrado, que también recibe la corrección de auriculares. Activa «Recordar el EQ de cada dispositivo de salida» en Ajustes para usarla solo con tus auriculares.</string>
+    <string name="correction_no_update">Sin actualizaciones: «%1$s» es igual al archivo en uso.</string>
+    <string name="correction_updated">Se ha actualizado «%1$s». %2$s</string>
+    <string name="correction_change_preamp">Preamplificador %1$s → %2$s.</string>
+    <string name="correction_replaced">Se ha reemplazado «%1$s» por «%2$s».</string>
+    <string name="correction_incoming_same_title">Sin actualizaciones</string>
+    <string name="correction_incoming_update">Es una actualización de «%1$s».</string>
+    <string name="correction_incoming_turns_on">Se activará la corrección de auriculares.</string>
+    <plurals name="correction_changed_filters">
+        <item quantity="one">%d filtro ha cambiado.</item>
+        <item quantity="many">%d filtros han cambiado.</item>
+        <item quantity="other">%d filtros han cambiado.</item>
+    </plurals>
     <plurals name="correction_details">
         <item quantity="one">%1$d filtro · preamplificador %2$s</item>
         <item quantity="many">%1$d filtros · preamplificador %2$s</item>
