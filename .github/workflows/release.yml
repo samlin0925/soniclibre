@@ -3,7 +3,7 @@
 
 # Builds a signed release APK when a vX.Y.Z tag is pushed and creates a draft
 # GitHub Release with the APK, its SHA-256 checksum and the CHANGELOG notes.
-# See docs/RELEASE.md for the required secrets and the release procedure.
+# See docs/release/RELEASE.md for the required secrets and the release procedure.
 
 name: Release
 
@@ -141,7 +141,7 @@ jobs:
             sed -nE 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt"
             echo '```'
             echo
-            echo "See README.md for how to check the checksum and the signature, and docs/COMPATIBILITY.md for tested devices and apps."
+            echo "See README.md for how to check the checksum and the signature, and docs/testing/COMPATIBILITY.md for tested devices and apps."
           } > "$RUNNER_TEMP/release-notes.md"
 
       - name: Create draft GitHub Release

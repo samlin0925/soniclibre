@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- Deutsch. KI-generierter Übersetzungsentwurf (2026-11-30), Prüfung durch Muttersprachler ausstehend. Begriffe in docs/GLOSSARY.md. -->
+<!-- Deutsch. KI-generierter Übersetzungsentwurf (2026-11-30), Prüfung durch Muttersprachler ausstehend. Begriffe in docs/translation/GLOSSARY.md. -->
 <resources>
     <!-- Navigation -->
     <string name="nav_equalizer">Equalizer</string>

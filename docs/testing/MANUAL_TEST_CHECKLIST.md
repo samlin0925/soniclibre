@@ -1,6 +1,6 @@
 # SonicLibre — 手動測試清單
 
-自動化測試（Unit Test、Lint）測不到的項目。每次正式發布前，以及修改相關功能後，逐項執行並勾選；結果記錄到 `docs/TEST_REPORT.md`，App 相容性記錄到 `docs/COMPATIBILITY.md`。
+自動化測試（Unit Test、Lint）測不到的項目。每次正式發布前，以及修改相關功能後，逐項執行並勾選；結果記錄到 `docs/testing/TEST_REPORT.md`，App 相容性記錄到 `docs/testing/COMPATIBILITY.md`。
 
 - 每一項都寫明「步驟 → 預期結果」。結果不符時開 Issue 回報，並標示嚴重度（Blocker／Critical／Major／Minor）。
 - 測不了的項目標示「未測試」及原因，不可視為通過。
@@ -139,7 +139,7 @@ adb logcat -s SonicLibre                        # App 記錄（debug 版有詳�
 - [ ] TalkBack：預設選擇、通知按鈕、浮動面板按鈕都有名稱且可操作
 - [ ] 所有可點擊元件至少 48 dp
 
-## 13. App 相容性（每個 App 都要做，結果填入 `docs/COMPATIBILITY.md`）
+## 13. App 相容性（每個 App 都要做，結果填入 `docs/testing/COMPATIBILITY.md`）
 
 - [ ] 記錄 App 版本、是否送出 session 廣播（`logcat` 中的 OPEN／CLOSE）
 - [ ] 全域模式是否生效（聽）

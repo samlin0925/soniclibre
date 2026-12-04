@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- 日本語。AI が生成した翻訳の初稿（2026-11-30）。ネイティブスピーカーによる校正待ち。用語は docs/GLOSSARY.md を参照。 -->
+<!-- 日本語。AI が生成した翻訳の初稿（2026-11-30）。ネイティブスピーカーによる校正待ち。用語は docs/translation/GLOSSARY.md を参照。 -->
 <resources>
     <!-- Navigation -->
     <string name="nav_equalizer">イコライザー</string>

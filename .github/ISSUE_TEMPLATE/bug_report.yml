@@ -9,7 +9,7 @@ body:
     attributes:
       value: |
         Thanks for reporting. Please do **not** report security vulnerabilities here; see SECURITY.md.
-        Before reporting that the EQ has no effect, please read "Requirements and limitations" in the README and docs/COMPATIBILITY.md: some devices and apps do not allow third-party effects.
+        Before reporting that the EQ has no effect, please read "Requirements and limitations" in the README and docs/testing/COMPATIBILITY.md: some devices and apps do not allow third-party effects.
   - type: input
     id: device
     attributes:

@@ -64,7 +64,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Other useful 
 | `./gradlew test` | Unit tests |
 | `./gradlew lint` | Android Lint (missing translations are errors) |
 | `./gradlew connectedDebugAndroidTest` | Instrumented tests on a connected device or emulator |
-| `./gradlew assembleRelease` | Release build (unsigned unless a signing key is configured, see [docs/RELEASE.md](docs/RELEASE.md)) |
+| `./gradlew assembleRelease` | Release build (unsigned unless a signing key is configured, see [docs/release/RELEASE.md](docs/release/RELEASE.md)) |
 
 ## Install on an Android head unit (sideloading)
 

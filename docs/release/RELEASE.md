@@ -99,7 +99,7 @@ keyPassword=...
 
 ## 發布一個版本
 
-1. 確認 `main` 的 CI 通過，手動測試清單（`docs/MANUAL_TEST_CHECKLIST.md`）中與本版相關的項目已在實機確認。
+1. 確認 `main` 的 CI 通過，手動測試清單（`docs/testing/MANUAL_TEST_CHECKLIST.md`）中與本版相關的項目已在實機確認。
 2. 在 `app/build.gradle.kts`：
    - `versionName` 改成新版本（例如 `0.1.0`）；
    - `versionCode` 加 1（每個發布的 APK 都加 1，含 pre-release；見 CONTRIBUTING.md）。
@@ -162,7 +162,7 @@ apksigner verify --print-certs SonicLibre-v0.1.0.apk
 
 - 掃描 Git 歷史是否誤提交敏感資料（例如用 [gitleaks](https://github.com/gitleaks/gitleaks)：`gitleaks git .`，或至少 `git log --all -p | grep -iE "password|secret|token|BEGIN .*PRIVATE KEY"`）。
 - 確認沒有 `*.jks`、`*.keystore`、`keystore.properties`、`local.properties` 被追蹤：`git ls-files | grep -iE "jks|keystore|local.properties"`。
-- 確認 Release 說明列出支援範圍、已知限制（全域音效依裝置而異、後備模式只涵蓋送出 session 廣播的播放器、不支援 Android Auto／AAOS）與 `docs/COMPATIBILITY.md` 連結。這些內容來自 CHANGELOG 的版本章節，寫 CHANGELOG 時就要包含。
+- 確認 Release 說明列出支援範圍、已知限制（全域音效依裝置而異、後備模式只涵蓋送出 session 廣播的播放器、不支援 Android Auto／AAOS）與 `docs/testing/COMPATIBILITY.md` 連結。這些內容來自 CHANGELOG 的版本章節，寫 CHANGELOG 時就要包含。
 
 ## F-Droid
 

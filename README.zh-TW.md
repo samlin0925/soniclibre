@@ -64,7 +64,7 @@ APK 會產生在 `app/build/outputs/apk/debug/app-debug.apk`。其他常用工�
 | `./gradlew test` | Unit Test |
 | `./gradlew lint` | Android Lint（缺少翻譯視為錯誤） |
 | `./gradlew connectedDebugAndroidTest` | 在已連接的裝置或模擬器上執行儀器測試 |
-| `./gradlew assembleRelease` | Release 版（未設定簽章金鑰時為未簽署，見 [docs/RELEASE.md](docs/RELEASE.md)） |
+| `./gradlew assembleRelease` | Release 版（未設定簽章金鑰時為未簽署，見 [docs/release/RELEASE.md](docs/release/RELEASE.md)） |
 
 ## 安裝到 Android 車機（側載）
 

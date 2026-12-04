@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- 简体中文。AI 生成的翻译初稿（2026-11-30），待母语者校对；术语见 docs/GLOSSARY.md。 -->
+<!-- 简体中文。AI 生成的翻译初稿（2026-11-30），待母语者校对；术语见 docs/translation/GLOSSARY.md。 -->
 <resources>
     <!-- Navigation -->
     <string name="nav_equalizer">均衡器</string>

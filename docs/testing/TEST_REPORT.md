@@ -81,7 +81,7 @@
 | 類別 | 原因 | 改由 |
 |---|---|---|
 | `audio/AudioEffectController`（478 行）、各 Engine | 直接建立 `AudioEffect`、使用 Context／AudioManager，JVM 上無法執行 | 儀器測試（AudioEffect 能力查詢）與實機聆聽；判定邏輯已抽到 `domain/model` 並有測試 |
-| `ui/settings/PresetBackupViewModel` | 依賴 `android.net.Uri` 與 `PresetFiles`（ContentResolver）；JSON 解析與匯入規劃已由 `PresetJson`、`PresetImport` 測試 | 實機手動測試（`docs/MANUAL_TEST_CHECKLIST.md`） |
+| `ui/settings/PresetBackupViewModel` | 依賴 `android.net.Uri` 與 `PresetFiles`（ContentResolver）；JSON 解析與匯入規劃已由 `PresetJson`、`PresetImport` 測試 | 實機手動測試（`docs/testing/MANUAL_TEST_CHECKLIST.md`） |
 | `ui/settings/SettingsViewModel` | 只轉呼叫 Repository 與 Android 類別（OverlayPermission、PowerSettings、AppLocales，都需要 Context），自己的邏輯只有浮動面板權限判斷、語言切換是否要重建 Activity（依 `Build.VERSION`） | 實機手動測試 |
 | DataStore Repository／Store | 需要 Android 檔案系統與 DataStore 執行環境；序列化模型已由 `StoredModelsTest` 測試 | 儀器測試（09 列為 Instrumented Test） |
 | Compose 畫面、服務、通知、小工具、浮動面板 | Android UI 與系統服務 | Compose UI Test（儀器測試）與實機手動測試 |
@@ -185,7 +185,7 @@
 | UI | 橫式、平板、車機、分割畫面、字體縮放 | ✅ 模擬器 | 2026-12-02（第 4 節）；分割畫面以窄視窗模擬 |
 | UI | TalkBack | ⏳ | 需要人工操作 |
 | 資料 | 狀態還原、自訂預設、JSON 匯入匯出 | ⏳ | 只有 Unit Test（錯誤 JSON、越界值、超大檔、版本不相容都有 Unit Test） |
-| 相容性 | Spotify、YouTube | ✅ 實機（改版前） | `docs/COMPATIBILITY.md` |
+| 相容性 | Spotify、YouTube | ✅ 實機（改版前） | `docs/testing/COMPATIBILITY.md` |
 | 相容性 | YouTube Music、KKBOX、第三個串流 App | ⏳ | 09 要求至少三個 |
 
 ## 6. 裝置矩陣
@@ -204,10 +204,10 @@
 
 | 嚴重度 | 問題 | 來源 |
 |---|---|---|
-| Major | 2026-11-30 改版後的主要流程（全域優先、聆聽測試、開機自動啟動、拖曳移除）還沒有任何實機測試 | `docs/MANUAL_TEST_CHECKLIST.md` |
+| Major | 2026-11-30 改版後的主要流程（全域優先、聆聽測試、開機自動啟動、拖曳移除）還沒有任何實機測試 | `docs/testing/MANUAL_TEST_CHECKLIST.md` |
 | Minor | 車機矮螢幕（約 1280×480 dp）上 EQ 滑桿要捲動才看得到 | 2026-12-01 已改程式（600 dp 短視窗門檻、狀態移到右欄），畫面待驗證 |
 | Minor | 浮動面板顯示「輕觸檢查」，但面板內沒有檢查按鈕 | 2026-12-01 已加入「Check」按鈕，未實機測試 |
-| Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | 待母語校對（`docs/TRANSLATION_REVIEW.md`） |
+| Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | 待母語校對（`docs/translation/TRANSLATION_REVIEW.md`） |
 | Minor | 匯出用的 `"wt"` 模式在少數 DocumentsProvider 可能失敗（不會崩潰） | 第 3 節 |
 | Minor | 假的 session 廣播可以占用 session（Android 協定限制） | 第 3 節 |
 

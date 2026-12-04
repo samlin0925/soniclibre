@@ -85,15 +85,15 @@ Common types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`.
 
 ## Testing on devices
 
-Audio effect behavior differs between manufacturers, so unit tests are not enough for changes to the audio engine, the service or the floating panel. In the pull request, say which devices and Android versions you tried and what you could not test. [docs/MANUAL_TEST_CHECKLIST.md](docs/MANUAL_TEST_CHECKLIST.md) lists the manual checks. Reports for devices and apps in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) are very welcome.
+Audio effect behavior differs between manufacturers, so unit tests are not enough for changes to the audio engine, the service or the floating panel. In the pull request, say which devices and Android versions you tried and what you could not test. [docs/testing/MANUAL_TEST_CHECKLIST.md](docs/testing/MANUAL_TEST_CHECKLIST.md) lists the manual checks. Reports for devices and apps in [docs/testing/COMPATIBILITY.md](docs/testing/COMPATIBILITY.md) are very welcome.
 
 ## Translations
 
 SonicLibre ships in nine languages: English (source), Traditional Chinese, Simplified Chinese, Japanese, Korean, Spanish, French, German and Brazilian Portuguese. Most translations are machine-generated drafts waiting for a native speaker's review, so corrections are the most useful contribution.
 
 - Strings are in `app/src/main/res/values-<lang>/strings.xml` (English in `values/`).
-- [docs/GLOSSARY.md](docs/GLOSSARY.md) fixes how key terms are translated. Please follow it, or propose a change to it.
-- [docs/TRANSLATION_REVIEW.md](docs/TRANSLATION_REVIEW.md) tracks which languages have been reviewed.
+- [docs/translation/GLOSSARY.md](docs/translation/GLOSSARY.md) fixes how key terms are translated. Please follow it, or propose a change to it.
+- [docs/translation/TRANSLATION_REVIEW.md](docs/translation/TRANSLATION_REVIEW.md) tracks which languages have been reviewed.
 - Keep placeholders such as `%1$s` and `%1$d`, and keep text short: German and French often overflow buttons, the floating panel and the notification.
 - A new string must be added to all nine files at the same time; Lint fails otherwise. If you cannot translate it, copy the English text and say so in the pull request.
 - Adding a new language also needs `locales_config.xml` and the language list in the app. Please open an issue first.
@@ -104,7 +104,7 @@ SonicLibre ships in nine languages: English (source), Traditional Chinese, Simpl
 - `versionName` in `app/build.gradle.kts` must equal the tag without the `v` (for example `0.1.0` or `0.1.0-rc.1`); the release workflow checks this.
 - `versionCode` goes up by 1 for every APK that is published, including pre-releases, and is never reused or lowered. Android refuses to update an app to a lower `versionCode`.
 
-Releases are made by the maintainer; the procedure is in [docs/RELEASE.md](docs/RELEASE.md).
+Releases are made by the maintainer; the procedure is in [docs/release/RELEASE.md](docs/release/RELEASE.md).
 
 ## Reporting problems
 
