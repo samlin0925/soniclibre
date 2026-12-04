@@ -55,11 +55,13 @@ keytool -genkeypair -v -keystore soniclibre-release.jks -alias soniclibre `
 在金鑰所在資料夾執行（需先 `gh auth login`）。密碼由 `gh` 提示「Paste your secret」時貼上，不會留在指令紀錄裡：
 
 ```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\soniclibre-release.jks")) | gh secret set SONICLIBRE_KEYSTORE_BASE64 --repo samlin0925/soniclibre
+gh secret set SONICLIBRE_KEYSTORE_BASE64 --repo samlin0925/soniclibre --body ([Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\soniclibre-release.jks")))
 gh secret set SONICLIBRE_KEY_ALIAS --repo samlin0925/soniclibre --body soniclibre
 gh secret set SONICLIBRE_KEYSTORE_PASSWORD --repo samlin0925/soniclibre
 gh secret set SONICLIBRE_KEY_PASSWORD --repo samlin0925/soniclibre
 ```
+
+keystore 的 Base64 用 `--body` 傳入，不要用管線（`|`）：Windows PowerShell 5.1 經管線傳給外部程式時會在結尾加上 CRLF。
 
 | Secret | 內容 |
 |---|---|
