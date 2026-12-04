@@ -366,6 +366,8 @@
     <string name="correction_incoming_same_title">沒有更新</string>
     <string name="correction_incoming_update">這是「%1$s」的更新版本。</string>
     <string name="correction_incoming_turns_on">將開啟耳機校正功能。</string>
+    <!-- Joins two sentences of one message: a space, or nothing after a CJK full stop -->
+    <string name="sentence_separator">""</string>
     <plurals name="correction_changed_filters">
         <item quantity="other">%d 個濾波器改變。</item>
     </plurals>

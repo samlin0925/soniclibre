@@ -382,6 +382,8 @@
     <string name="correction_incoming_same_title">Sin actualizaciones</string>
     <string name="correction_incoming_update">Es una actualización de «%1$s».</string>
     <string name="correction_incoming_turns_on">Se activará la corrección de auriculares.</string>
+    <!-- Joins two sentences of one message: a space, or nothing after a CJK full stop -->
+    <string name="sentence_separator">" "</string>
     <plurals name="correction_changed_filters">
         <item quantity="one">%d filtro ha cambiado.</item>
         <item quantity="many">%d filtros han cambiado.</item>

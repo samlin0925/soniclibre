@@ -366,6 +366,8 @@
     <string name="correction_incoming_same_title">업데이트 없음</string>
     <string name="correction_incoming_update">\"%1$s\"의 업데이트 버전입니다.</string>
     <string name="correction_incoming_turns_on">헤드폰 보정이 켜집니다.</string>
+    <!-- Joins two sentences of one message: a space, or nothing after a CJK full stop -->
+    <string name="sentence_separator">" "</string>
     <plurals name="correction_changed_filters">
         <item quantity="other">필터 %d개가 바뀌었습니다.</item>
     </plurals>

@@ -430,6 +430,8 @@
     <string name="correction_incoming_same_title">No update</string>
     <string name="correction_incoming_update">This is an update for “%1$s”.</string>
     <string name="correction_incoming_turns_on">Headphone correction will be turned on.</string>
+    <!-- Joins two sentences of one message: a space, or nothing after a CJK full stop -->
+    <string name="sentence_separator">" "</string>
     <plurals name="correction_changed_filters">
         <item quantity="one">%d filter changed.</item>
         <item quantity="other">%d filters changed.</item>

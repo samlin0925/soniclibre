@@ -172,7 +172,7 @@ internal fun changeText(change: CorrectionComparison.Updated): String = listOfNo
         .takeIf { change.preampChanged },
     pluralStringResource(R.plurals.correction_changed_filters, change.changedFilters, change.changedFilters)
         .takeIf { change.changedFilters > 0 },
-).joinToString(" ")
+).joinToString(stringResource(R.string.sentence_separator))
 
 /** "Imported 4 Dec 2026 · file date 3 Dec 2026" */
 @Composable

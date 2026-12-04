@@ -366,6 +366,8 @@
     <string name="correction_incoming_same_title">更新なし</string>
     <string name="correction_incoming_update">「%1$s」の更新版です。</string>
     <string name="correction_incoming_turns_on">ヘッドホン補正がオンになります。</string>
+    <!-- Joins two sentences of one message: a space, or nothing after a CJK full stop -->
+    <string name="sentence_separator">""</string>
     <plurals name="correction_changed_filters">
         <item quantity="other">フィルター %d 個が変更されています。</item>
     </plurals>
