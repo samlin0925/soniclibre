@@ -1,0 +1,4 @@
+- Correction du casque facultative : importez le fichier AutoEq de votre casque ; appliqué après l’égaliseur, rien n’est téléchargé
+- EQ facultatif pour chaque sortie audio : Bluetooth, filaire, audio USB et haut-parleur gardent chacun leur EQ
+- Réglage rapide pour activer ou désactiver l’égaliseur
+- Guide d’utilisation en anglais et en chinois traditionnel

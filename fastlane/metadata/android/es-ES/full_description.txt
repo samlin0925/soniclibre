@@ -8,7 +8,9 @@ Sin anuncios, sin compras integradas, sin cuenta, sin permiso de acceso a intern
 <li><b>Todo el audio primero.</b> Si el dispositivo lo admite, SonicLibre aplica el ecualizador a la salida global del sistema; si no, lo aplica a las apps que anuncian su sesión de audio. Siempre muestra dónde se aplica realmente el EQ.</li>
 <li><b>Ecualizador:</b> 5 o 10 bandas (DynamicsProcessing en Android 9 y posteriores, el Equalizer del dispositivo en Android 8), preamplificador, limitador y, si el dispositivo los admite, refuerzo de graves y virtualizador.</li>
 <li><b>Preajustes:</b> curvas integradas, preajustes personalizados e importación y exportación en JSON.</li>
-<li><b>Controles rápidos:</b> una notificación, un panel flotante sobre otras apps y dos widgets.</li>
+<li><b>Corrección de auriculares</b> (opcional): importa el archivo de AutoEq de tus auriculares; se aplica después de tu ecualizador. SonicLibre no incluye datos de AutoEq ni descarga nada.</li>
+<li><b>EQ para cada dispositivo de salida</b> (opcional): los auriculares Bluetooth y con cable, el audio USB y el altavoz guardan cada uno su propio EQ.</li>
+<li><b>Controles rápidos:</b> una notificación, un ajuste rápido, un panel flotante sobre otras apps y dos widgets.</li>
 <li><b>Inicio tras reiniciar</b> (opcional), útil en radios de coche que se encienden con el coche.</li>
 <li><b>Diseño adaptable</b> para móviles, tablets y pantallas de coche anchas y bajas.</li>
 <li><b>Nueve idiomas:</b> English, 繁體中文, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil).</li>

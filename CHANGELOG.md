@@ -8,12 +8,22 @@ The release workflow copies the section for each version into the GitHub Release
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
 ### Added
 
 - User guide in English and Traditional Chinese (`docs/user-guide/`).
 - Optional headphone correction (off by default; turn it on in Settings → Audio): import the AutoEq file for your headphones (`ParametricEQ.txt` or `FixedBandEQ.txt`). It is applied after your EQ, stays when you switch presets and can be switched off. SonicLibre bundles no AutoEq data and never downloads anything: get the file on autoeq.app in your browser, then import it, or open or share the downloaded file with SonicLibre (you confirm before it is applied). The card shows when the file was imported and the file's date; importing the file again tells you whether AutoEq updated it ("no update", or what changed in the preamp and filters).
 - Optional "Remember EQ for each output device": Bluetooth and wired headphones, USB audio and the speaker each keep their own EQ, preset and headphone correction, and SonicLibre switches when the output changes.
 - Quick Settings tile to turn the equalizer on and off; a long press opens the app.
+
+### Known limitations
+
+- Whether all-audio EQ works depends on the device and its system version. SonicLibre detects what it can and tells you; on devices without it, only players that announce their audio session are covered. Results for tested devices and apps: [docs/testing/COMPATIBILITY.md](docs/testing/COMPATIBILITY.md).
+- Android does not tell apps which device is playing media, so per-device EQ follows the connected output that normally takes over (Bluetooth, then USB, then wired headphones, then HDMI, then the speaker). Calls are not covered.
+- On Android 14 and later the system may not let the Quick Settings tile start SonicLibre in the background; the tile then opens the app instead.
+- Android Auto and Android Automotive OS are not supported.
+- All translations other than English are machine-generated drafts awaiting native review.
 
 ## [0.1.0] - 2026-12-02
 

@@ -1,0 +1,4 @@
+- Correção de fone de ouvido opcional: importe o arquivo do AutoEq do seu fone; aplicada depois do equalizador, nada é baixado
+- EQ opcional para cada dispositivo de saída: Bluetooth, com fio, áudio USB e alto-falante mantêm cada um o seu EQ
+- Configuração rápida para ligar e desligar o equalizador
+- Guia do usuário em inglês e chinês tradicional

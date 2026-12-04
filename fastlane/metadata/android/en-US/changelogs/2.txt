@@ -1,0 +1,4 @@
+- Optional headphone correction: import the AutoEq file for your headphones; applied after your EQ, nothing is downloaded
+- Optional EQ for each output device: Bluetooth, wired, USB audio and the speaker each keep their own EQ
+- Quick Settings tile to turn the equalizer on and off
+- User guide in English and Traditional Chinese

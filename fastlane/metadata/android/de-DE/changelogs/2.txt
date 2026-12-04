@@ -1,0 +1,4 @@
+- Optionale Kopfhörerkorrektur: AutoEq-Datei deiner Kopfhörer importieren; wird nach dem Equalizer angewendet, es wird nichts heruntergeladen
+- Optionaler EQ für jedes Ausgabegerät: Bluetooth, kabelgebunden, USB-Audio und Lautsprecher behalten jeweils ihren EQ
+- Schnelleinstellung zum Ein- und Ausschalten des Equalizers
+- Benutzerhandbuch auf Englisch und traditionellem Chinesisch

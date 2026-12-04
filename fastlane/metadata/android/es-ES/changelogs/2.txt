@@ -1,0 +1,4 @@
+- Corrección de auriculares opcional: importa el archivo de AutoEq de tus auriculares; se aplica después del ecualizador y no se descarga nada
+- EQ opcional para cada dispositivo de salida: Bluetooth, con cable, audio USB y altavoz guardan cada uno su EQ
+- Ajuste rápido para activar y desactivar el ecualizador
+- Guía de usuario en inglés y chino tradicional

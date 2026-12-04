@@ -8,7 +8,9 @@ Sem anúncios, sem compras no app, sem conta, sem permissão de internet e sem c
 <li><b>Todo o áudio primeiro.</b> Quando o dispositivo permite, o SonicLibre aplica o equalizador à saída de áudio global; caso contrário, aplica aos apps que anunciam a sessão de áudio. Ele sempre mostra onde o EQ está realmente aplicado.</li>
 <li><b>Equalizador:</b> 5 ou 10 bandas (DynamicsProcessing no Android 9 e posterior, o Equalizer do dispositivo no Android 8), pré-amplificador, limitador e, quando o dispositivo oferece, reforço de graves e virtualizador.</li>
 <li><b>Predefinições:</b> curvas integradas, predefinições personalizadas e importação e exportação em JSON.</li>
-<li><b>Controles rápidos:</b> uma notificação, um painel flutuante sobre outros apps e dois widgets.</li>
+<li><b>Correção de fone de ouvido</b> (opcional): importe o arquivo do AutoEq do seu fone; ele é aplicado depois do seu equalizador. O SonicLibre não inclui dados do AutoEq e não baixa nada.</li>
+<li><b>EQ para cada dispositivo de saída</b> (opcional): fones Bluetooth e com fio, áudio USB e o alto-falante mantêm cada um o seu próprio EQ.</li>
+<li><b>Controles rápidos:</b> uma notificação, uma configuração rápida, um painel flutuante sobre outros apps e dois widgets.</li>
 <li><b>Iniciar após reiniciar</b> (opcional), útil em centrais multimídia que ligam junto com o carro.</li>
 <li><b>Layout adaptável</b> para celulares, tablets e telas de central multimídia largas e baixas.</li>
 <li><b>Nove idiomas:</b> English, 繁體中文, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil).</li>
