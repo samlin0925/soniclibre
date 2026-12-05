@@ -8,7 +8,7 @@ The release workflow copies the section for each version into the GitHub Release
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-04
+## [0.2.0] - 2026-12-05
 
 ### Added
 
@@ -25,6 +25,7 @@ The release workflow copies the section for each version into the GitHub Release
 
 - Whether all-audio EQ works depends on the device and its system version. SonicLibre detects what it can and tells you; on devices without it, only players that announce their audio session are covered. Results for tested devices and apps: [docs/testing/COMPATIBILITY.md](docs/testing/COMPATIBILITY.md).
 - Android does not tell apps which device is playing media, so per-device EQ follows the connected output that normally takes over (Bluetooth, then USB, then wired headphones, then HDMI, then the speaker). Calls are not covered.
+- So far "Remember EQ for each output device" has been tested only with the built-in speaker; switching between Bluetooth, USB and wired outputs has not been tested on a real device yet. Please report problems.
 - On Android 14 and later the system may not let the Quick Settings tile start SonicLibre in the background; the tile then opens the app instead.
 - Android Auto and Android Automotive OS are not supported.
 - All translations other than English are machine-generated and have not been reviewed by native speakers. Corrections are welcome.
