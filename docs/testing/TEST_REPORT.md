@@ -1,31 +1,34 @@
 # SonicLibre — 測試報告
 
-第一版發布前的測試結果。逐項執行、逐項更新；未執行的項目標示「未測試」及原因，不視為通過。
+0.2.0 發布前的測試結果。逐項執行、逐項更新；未執行的項目標示「未測試」及原因，不視為通過。「聽」代表必須實際聆聽確認，只看畫面、設定檔或 `dumpsys` 不算生效。
+
+## 摘要（2026-12-05）
+
+- 建置、Unit Test（230 項）、Lint 通過。
+- R8（Release 縮減）版第一次在實機執行：啟動、保存、匯入匯出、耳機校正匯入、浮動面板、快速設定通過（以測試用套件名稱與 debug 金鑰簽章，**不是正式簽章的 APK**）。
+- 新發現 2 個問題（第 3 節）：系統端切換 App 語言後設定頁的語言列偶爾不更新（**已修正並於實機驗證**）；程序被強制終止後服務沒有自動重建（未修正）。
+- 0.2.0 新功能的**聲音效果完全沒有聆聽確認**；藍牙／有線／USB 切換、重開機、長時間運作、從已安裝的 0.1.0 升級都未測試。
 
 ## 測試環境
 
 | 項目 | 內容 |
 |---|---|
-| App 版本 | 0.1.0（versionCode 1） |
+| App 版本 | 0.2.0（versionCode 2），commit `c7cb2d4`；語言列修正（第 3 節問題 1）為其後的變更 |
 | minSdk／targetSdk | 26／37 |
-| 工具鏈 | AGP 9.5.3、Kotlin 2.4.21、Gradle 9.9.3 |
+| 工具鏈 | AGP 9.5.3、Kotlin 2.5.0、Gradle 9.9.3 |
 | 開發機 | Windows 10 Pro 19045 |
-| 實機 | 2026-11-30 檢查過的實機：Xiaomi 14T Pro（2407FPN8EG，Android 16／API 36，HyperOS）；2026-12-01 沒有接上實機 |
-| 模擬器 | 2026-12-01 安裝 Emulator 37.3.10 與 `system-images;android-36;google_apis;x86_64`，AVD `SonicLibre_Phone`（Pixel 7，1080×2400、420 dpi），WHPX 加速可開機；在這台筆電上開機約 6 分鐘。2026-12-02 完成 UI 檢查（第 4 節） |
+| 實機 | Xiaomi 14T Pro（2407FPN8EG，Android 16／API 36，HyperOS），三鍵導覽、直式、內建喇叭；無線偵錯 |
+| 模擬器 | `SonicLibre_Phone`（API 36），最後一次使用 2026-12-02（第 8 節） |
 
-## 1. 建置與靜態檢查（2026-12-01）
+## 1. 建置與靜態檢查（2026-12-05）
 
 | 檢查 | 命令 | 結果 |
 |---|---|---|
-| 完整建置 | `.\gradlew.bat clean build --warning-mode all` | ✅ BUILD SUCCESSFUL（4 分 19 秒） |
-| Kotlin 編譯警告 | 同上（搜尋 build log 中的 `w:`） | ✅ 0 個警告 |
-| Gradle 棄用警告 | 同上（`--warning-mode all`） | ✅ 0 個警告 |
-| Android Lint | 同上（`lint-results-debug.txt`；`checkReleaseBuilds = true`、`abortOnError = true`） | ✅ No issues found |
-| Unit Test | 同上（`testDebugUnitTest`） | ✅ 155 項通過、0 失敗 |
-| 合併後 Manifest 權限 | 檢查 `app/build/intermediates/merged_manifest*/{debug,release}` | ✅ 沒有 `INTERNET`，也沒有第三方函式庫加入的權限（見下方） |
-| 依賴 | `.\gradlew.bat :app:dependencies --configuration releaseRuntimeClasspath` | ✅ 沒有 Google Play Services、Firebase、分析或網路函式庫（見下方） |
-| R8 與 kotlinx.serialization | 檢查 `app/build/outputs/mapping/release/mapping.txt` | ✅ 6 個 `@Serializable` 類別的 `$$serializer` 都還在；Release 版實際讀寫未測試（需要裝置） |
-| APK 大小 | `app/build/outputs/apk/` | Release（R8＋資源縮減，未簽署）2,081,489 bytes（約 2.0 MB）；Debug 15,208,951 bytes（約 14.5 MB） |
+| 建置、Unit Test、Lint | `.\gradlew.bat assembleDebug assembleRelease test lint --continue` | ✅ BUILD SUCCESSFUL（增量建置）；`testDebugUnitTest` 230 項通過、0 失敗；Lint No issues found |
+| 合併後 Manifest 權限（Release） | 檢查 `app/build/intermediates/merged_manifest/release/` | ✅ 沒有 `INTERNET`；與 0.1.0 相同（見下表） |
+| APK 大小 | `app/build/outputs/apk/` | Release（未簽章）2,226,173 bytes（約 2.1 MB）；Debug 16,311,998 bytes |
+| 無警告的完整建置（`clean build --warning-mode all`） | — | 本次未執行；最後一次 2026-12-01（0.1.0） |
+| 依賴清單與授權檢查（`checkLicense`） | — | 本次未在本機執行；0.2.0 沒有新增依賴 |
 
 ### Release 版合併後 Manifest 的權限
 
@@ -36,16 +39,96 @@
 | `POST_NOTIFICATIONS` | 控制通知（Android 13+） |
 | `SYSTEM_ALERT_WINDOW` | 浮動面板 |
 | `RECEIVE_BOOT_COMPLETED` | 開機自動啟動 |
-| `com.soniclibre.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX Core 自動加入的 App 內部簽章權限，用於未匯出的動態 receiver，不是使用者權限 |
+| `com.soniclibre.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX Core 自動加入的 App 內部簽章權限，不是使用者權限 |
 
-### Release runtime 依賴
+## 2. 實機測試（2026-12-05，Xiaomi 14T Pro）
 
-- 直接依賴：kotlin-stdlib、core-ktx、activity-compose、lifecycle-runtime-compose、lifecycle-viewmodel-compose、navigation-compose、datastore-preferences、kotlinx-serialization-json、Compose BOM（ui、ui-graphics、ui-tooling-preview、material3）。
-- 遞移依賴共 129 個 artifact，group 只有 `androidx.*`、`org.jetbrains.*`、`org.jspecify`、`com.squareup.okio`（DataStore 使用）、`com.google.guava:listenablefuture:1.0`（AndroidX 使用的空介面 artifact）。
-- `ui-tooling-preview` 在 release classpath 中：只有 `@Preview` 註解，R8 會移除未使用的類別，影響很小，維持現狀。
-- 授權記錄：Okio、listenablefuture 都是 Apache 2.0，已列入 NOTICE。
+以 ADB 操作，用畫面內容、`dumpsys` 與匯出檔確認；**本次沒有任何聆聽確認**。
 
-## 2. Unit Test 覆蓋率（2026-12-01）
+### R8 版（Release 建置設定）
+
+方法：以同一 commit 的原始碼副本加上 `applicationIdSuffix = ".r8test"` 建置 Release，用 debug 金鑰簽章後安裝，測完解除安裝。R8 與資源縮減設定和正式版相同；簽章與套件名稱不同。
+
+| 項目 | 結果 |
+|---|---|
+| 首次啟動 | ✅ 前景服務與通知出現，顯示「已套用到所有音訊 · 未確認」（通知權限以 ADB 授予） |
+| 調整頻段、儲存自訂音效（中英混合名稱） | ✅ |
+| 匯出自訂音效到「下載」 | ✅ JSON 內容正確（`schemaVersion` 1、Hz／dB 點、名稱保留） |
+| 匯入剛匯出的檔案（名稱衝突，保留兩者） | ✅ 新增 1 |
+| 耳機校正：開啟功能、從檔案選擇器匯入 `ParametricEQ.txt` | ✅ 濾波器數、前級增益、匯入日期、檔案日期正確顯示 |
+| 耳機校正：匯入內容不同的同名檔 | ✅ 日文、繁中的「已更新」訊息正確，兩句之間沒有多餘空格 |
+| 強制停止後重開 | ✅ 淺色主題、EQ 曲線、自訂音效、耳機校正、輸出裝置保留；session 0 重新掛上 DynamicsProcessing、Bass Boost、Virtualizer |
+| 浮動面板（顯示在上層權限以 ADB 授予） | ✅ 按鈕出現、展開、「調整（dB）」顯示前級增益與頻段、拖到移除區關閉，通知按鈕變為「顯示面板」 |
+| 「已連線的 App 與相容性」頁 | ✅ 內容正常 |
+| 快速設定開關 | ✅ 服務停止時點擊可啟動前景服務；測後移除，原有快速設定排列不變 |
+| 系統端切換 App 語言（zh-TW、ja、ko、de） | 介面文字 ✅；設定頁語言列修正前 ❌，修正後 ✅（第 3 節問題 1） |
+| 當機紀錄 | ✅ logcat crash buffer 沒有本 App 的紀錄 |
+| 聆聽測試、桌面小工具、About 頁、App 內語言選單 | 未測試（R8 版本次沒有執行） |
+
+### Debug 版（0.2.0-debug）
+
+測前備份 `files/datastore`，測後還原並比對雜湊值一致。
+
+| 項目 | 結果 |
+|---|---|
+| 以 `run-as … kill -9` 終止程序（模擬系統終止） | ❌ 超過 2 分鐘沒有重建服務，session 0 的 SonicLibre 效果消失；沒有當機。重開 App 後恢復（第 3 節問題 2） |
+| Settings 關閉「在背景執行」→ 強制停止 → 重開 | ✅ 沒有自動啟動，主畫面顯示「已停止」與「啟動」 |
+| 重新開啟開關 | ✅ 服務啟動 |
+| 匯入超過 1 MB 的檔案、非音效設定的 JSON | ✅ 各顯示原因，不崩潰 |
+| 匯入有效檔案；名稱衝突選「略過」「取代」 | ✅ 摘要分別為新增 1、略過 1、取代 1 |
+
+## 3. 本次發現的問題
+
+| # | 嚴重度 | 問題 | 狀態 |
+|---|---|---|---|
+| 1 | Minor | 從系統端（以 `cmd locale set-app-locales` 模擬系統「應用程式語言」）切換語言時，介面已更新，但 Settings「應用程式語言」列偶爾仍顯示前一個語言，重啟程序才正確。原因：Android 16 上 `Application.onConfigurationChanged` 執行當下，`LocaleManager.applicationLocales` 偶爾仍回傳舊值（以暫時的記錄在實機重現），App 只讀一次便保留舊值 | ✅ 已修正：callback 結束後再讀一次，設定頁恢復時也重讀。修正後實機驗證語言列全部正確：R8 版前景切換 16 次；Debug 版前景 10 次、背景 2 次、App 內選單 1 次 |
+| 2 | 待確認（可能 Major） | 程序以 `kill -9` 終止後，`START_STICKY` 服務在 HyperOS 上超過 2 分鐘沒有重建，EQ 失效且沒有通知。這是人為終止，不等同系統回收；未確認是否與「自啟動」權限有關 | 未修正；需以允許自啟動、系統自然回收的情況再測 |
+
+另外，系統的程序結束紀錄（`dumpsys activity exit-info`）顯示 HyperOS 曾在 2026-12-04 23:08 以「一鍵清理」（`OneKeyClean`）終止當時重要性為 125（有前景服務等級）的 Debug 版程序；之後服務是否重建沒有紀錄。
+
+## 4. 各功能測試狀態總表
+
+「✅ 實機」都是在 Xiaomi 14T Pro 上，附日期；除非註明「聽」，不代表聲音效果已確認。2026-12-04 以前的結果是當時版本（Debug），之後沒有全部重測。
+
+### 0.2.0 新功能
+
+| 功能 | 已測 | 未測試 |
+|---|---|---|
+| 耳機校正（AutoEq） | ✅ 實機 12-04：功能開關、從分享匯入並自動開啟、檔案日期、沒有更新／已更新／換耳機、錯誤檔案（空白、不支援濾波器、超過 64 KB）、移除、`file://` 忽略、開關時效果不重建、開啟 autoeq.app、喇叭提示。✅ 12-05 R8：匯入、已更新、保存 | **聽**：是否改變聲音、開關／取代／移除、EQ 總開關旁路；聆聽測試期間停用與恢復；Equalizer 引擎的近似校正；Google Drive；下載通知「開啟」、檔案管理器「開啟方式」、分享選單；重開機後保留 |
+| 依輸出裝置記住 EQ | ✅ 實機 12-04、12-05：開啟後顯示「目前：內建喇叭」與「輸出：」行 | 藍牙／有線／USB 切換與自動載入（**聽**）、切換後全域效果、藍牙名稱、新裝置沿用設定、通話不切換、「忘記其他裝置」 |
+| 快速設定開關 | ✅ 實機 12-04（Debug）：圖示（深色）、開關與 App／通知同步、副標題、停止時啟動服務、長按開啟 App。✅ 12-05 R8：停止時啟動服務 | 鎖定畫面點擊、淺色主題圖示、重開機後 |
+
+### 0.1.0 起的功能
+
+| 類別 | 狀態 | 已測 | 未測試 |
+|---|---|---|---|
+| 儀器測試 | ✅ | 12-02 實機 11 項全過（AudioEffect 能力查詢 6 項、DataStore、Compose 對話框） | 0.2.0 程式未重跑 |
+| 全域優先 | ✅ | 12-01 實機：啟動即掛 session 0、不需暫停再播放、App session 不重複處理、「套用到」切換、模擬不支援時退回、通知文字與浮動按鈕顏色 | 全域 `NotEnabled`／`NoControl`／`Failed`（無法觸發） |
+| 聆聽測試 | 部分 | 12-01 實機（聽，Spotify）：聽得出差異、答「有」後狀態更新；「Check」按鈕開啟對話框 | 結束／取消後還原、答「沒有」、重新測試、重開後保留答案 |
+| EQ 引擎 | 部分 | 11-29～30 實機：兩引擎切換、5／10 段、釋放與重建 | **聽**：前級增益、限幅器、Bass Boost／Virtualizer、內建預設微調 |
+| 廣播後備 | 部分 | 11-29 聽（Spotify）；12-01 session 掛載與切換 | 目前版本的多 App 同時播放、切歌、暫停、關閉 |
+| 背景服務 | 部分 | 前景服務、通知按鈕、背景接收廣播（11-30、12-01）；停止狀態保存（12-05） | 鎖屏／切換 App 30 分鐘、2 小時長時間；系統自然回收後重建（問題 2） |
+| 浮動面板 | 部分 | 授權、拖曳、吸附、展開、進階頻段（11-30）；拖曳移除與還原位置（12-01、12-05） | 旋轉、橫式、手勢導覽、撤銷權限、移除時震動 |
+| 桌面小工具 | 部分 | 11-30 HyperOS：放置、同步、停止時啟動、App 更新後 | 重開機後、Android 11 以下、平板與車機桌面 |
+| 開機自動啟動、省電引導 | ⏳ | — | 全部（需重開機） |
+| 資料保存與匯入匯出 | 部分 | 12-05：重開後保存、匯出、匯入（保留兩者／略過／取代）、超大與錯誤檔案 | 重開機後保存；Google Drive；跨裝置（不同頻段數）；自訂音效重新命名／更新／刪除復原；200% 字體對話框 |
+| R8 版 | 部分 | 12-05（第 2 節） | **正式簽章的 APK**；從已安裝的 0.1.0 Release 升級後資料保留（手機上有 0.1.0，憑證指紋與 README 一致，本次未更動） |
+| 多語言 | 部分 | 11-30 九種語言主要頁面、通知、小工具；12-05 部分頁面（zh-TW、ja） | 對話框與浮動面板逐語言、0.2.0 新字串九種語言排版、Android 8–12 切換（母語校對不安排） |
+| UI 版面 | ✅ 模擬器 | 12-02（第 8 節，0.2.0 新卡片之前） | 真正的分割畫面、顯示大小、0.2.0 新卡片在橫式／平板／車機 |
+| 無障礙 | ⏳ | — | TalkBack |
+| App 相容性 | 部分 | Spotify（11-29、12-01）、YouTube（11-29） | YouTube Music、KKBOX（09 要求至少三個串流 App） |
+
+## 5. 裝置矩陣
+
+| 裝置 | Android | EQ 引擎 | 頻段 | BassBoost／Virtualizer | 全域音效 | 狀態 |
+|---|---|---|---|---|---|---|
+| Xiaomi 14T Pro（HyperOS 3.0） | 16（API 36） | DynamicsProcessing（Equalizer 也可用） | DynamicsProcessing 5／10 段；Equalizer 5 段（60／230／910／3600／14000 Hz，±15 dB，以 1 dB 儲存） | 皆支援 | ✅ Supported（11-29、12-01 聆聽確認） | 已測（喇叭；藍牙、有線未測） |
+| Pixel、Samsung 等其他廠牌 | — | — | — | — | — | **未測試**：沒有裝置 |
+| 平板 | — | — | — | — | — | **未測試**：沒有裝置 |
+| 一般 Android 車機 | — | — | — | — | — | **未測試**：沒有裝置 |
+| Android 8–11（含沒有 DynamicsProcessing 的 8.x） | — | — | — | — | — | **未測試**：沒有裝置 |
+
+## 6. Unit Test 覆蓋率（2026-12-01，之後未重算）
 
 命令：`.\gradlew.bat createDebugUnitTestCoverageReport`（AGP 內建 JaCoCo，debug buildType 設 `enableUnitTestCoverage = true`，不需要新增 plugin）。報告：`app/build/reports/coverage/test/debug/index.html`。
 
@@ -86,9 +169,9 @@
 | DataStore Repository／Store | 需要 Android 檔案系統與 DataStore 執行環境；序列化模型已由 `StoredModelsTest` 測試 | 儀器測試（09 列為 Instrumented Test） |
 | Compose 畫面、服務、通知、小工具、浮動面板 | Android UI 與系統服務 | Compose UI Test（儀器測試）與實機手動測試 |
 
-## 3. 例外處理與資源釋放（2026-12-01，程式碼審查）
+## 7. 例外處理與資源釋放（2026-12-01，程式碼審查）
 
-方法：逐一閱讀 `audio/`、`service/`、`overlay/`、`widget/`、`data/`、`locale/`、`debug/` 的程式碼，檢查例外處理、資源釋放與生命週期。修正後執行 `.\gradlew.bat assembleDebug assembleRelease test lint`：✅ 成功，Unit Test 182 項通過，Lint 0 問題。修正的路徑**未實機測試**（見「未測試」）。
+方法：逐一閱讀 `audio/`、`service/`、`overlay/`、`widget/`、`data/`、`locale/`、`debug/` 的程式碼，檢查例外處理、資源釋放與生命週期。修正後執行 `.\gradlew.bat assembleDebug assembleRelease test lint`：✅ 成功，Unit Test 182 項通過，Lint 0 問題。當時修正的路徑沒有實機測試；之後的實機結果見第 2、4 節。
 
 ### 確認沒有問題的部分
 
@@ -113,7 +196,7 @@
 | Minor（只有 debug） | 測試訊號 `AudioTrack.write` 失敗時寫入執行緒結束，但狀態仍是「播放中」，要先按停止才能重新播放 | Release 版不包含，不修正 |
 | — | `DataStoreSettingsRepository` 在主執行緒用 `runBlocking` 讀第一筆設定 | 刻意的設計（避免第一個畫面閃出預設主題，檔案很小），維持現狀 |
 
-## 4. UI（模擬器）
+## 8. UI（模擬器）
 
 2026-12-02 在模擬器 `SonicLibre_Phone`（API 36）以 Debug 版檢查，尺寸以 `wm size`／`wm density` 切換（只在模擬器），測後已還原。截圖只留在本機，沒有加入版本控制。
 
@@ -156,67 +239,23 @@
 
 2026-11-30 以前在實機確認過的 UI 項目：四頁導覽、EQ 拖曳、深淺色、字體 200%、九種語言主要頁面截圖。2026-11-30 在實機上用 `wm size` 看過平板 2560×1600／1600×2560 與車機 1920×720／1280×720 的 Navigation Rail 和雙欄版面，之後才發現會打亂 HyperOS 桌面，所以不再使用這個方法。
 
-## 5. 各類別測試狀態總表
-
-「✅ 實機」是 2026-11-29～30 在 Xiaomi 14T Pro 上確認過的；「⏳」是還沒測，原因寫在備註。
-
-| 類別 | 項目 | 狀態 | 備註 |
-|---|---|---|---|
-| Build | 完整建置、Release（R8）、Lint、Kotlin 警告 | ✅ | 第 1 節 |
-| Build | 權限、依賴、APK 大小 | ✅ | 第 1 節 |
-| Unit Test | 純邏輯、Repository、ViewModel | ✅ | 第 2 節，182 項 |
-| Instrumented Test | DataStore、Compose UI、AudioEffect 能力查詢 | ✅ 實機 | 2026-12-02 在 Xiaomi 14T Pro（Android 16）執行 11 項全過。AudioEffect 能力查詢 6 項（`AudioEffectCapabilitiesTest`）：queryEffects 列出 Equalizer／DynamicsProcessing／BassBoost／Virtualizer；Equalizer 5 段 60／230／910／3600／14000 Hz、−15～+15 dB，可建立、啟用、取得控制權；DynamicsProcessing 5 段與 10 段皆可建立並套用前級增益與限幅器；BassBoost、Virtualizer 皆 strengthSupported。發現：Equalizer 以 1 dB 為單位儲存增益（設 750 mB 讀回 800 mB）。其餘 5 項：DataStore 設定與自訂音效重開還原、毀損檔案回到內建、音效名稱對話框、About 授權對話框。第一次執行發現 `DataStoreRepositoriesTest.tearDown()` 回傳 `Unit?`（非 void）被 JUnit 拒絕，整個類別從未執行過，已修正 |
-| Release 版 | R8 後 kotlinx.serialization 實際讀寫 | ⏳ | mapping 已確認保留 serializer；要裝 Release 版實際驗證 |
-| AudioEffect | 初始化、釋放、頻段與增益範圍、啟用停用 | ✅ 實機 | audio_flinger 確認 ACTIVE 與釋放 |
-| AudioEffect | DynamicsProcessing／Equalizer 切換、5／10 段、前級增益、限幅器 | 部分 ✅ 實機 | 切換與重建已確認；前級增益、限幅器的聆聽確認 ⏳ |
-| AudioEffect | 全域優先（2026-11-30 改版後的程式） | ⏳ | 改版前的 session 0 實驗已聆聽確認；改版後的程式未實機測試 |
-| AudioEffect | 聆聽測試、四種全域支援狀態的文字 | ⏳ | 只有 Unit Test |
-| AudioEffect | 廣播後備（多個 App、切歌、暫停、關閉） | ✅ 實機（改版前） | Spotify＋測試訊號；改版後未重測 |
-| AudioEffect | 控制權被搶與恢復、不支援裝置、DynamicsProcessing 失敗時退回 | ⏳ | 測試機無法自然觸發 |
-| 背景服務 | 前景服務、通知按鈕、背景接收廣播 | ✅ 實機 | |
-| 背景服務 | 鎖定螢幕／切換 App 30 分鐘、長時間 2 小時 | ⏳ | |
-| 背景服務 | 被系統終止後重建；重建被拒絕時停止（2026-12-01 修正） | ⏳ | |
-| 浮動面板 | 授權、拖曳、吸附、展開、進階頻段 | ✅ 實機 | |
-| 浮動面板 | 拖曳到移除區關閉、旋轉後位置 | ⏳ | |
-| 桌面小工具 | 放置、同步、服務停止時啟動、App 更新後狀態 | ✅ 實機 | HyperOS |
-| 桌面小工具 | 重開機後、Android 11 以下、平板與車機桌面 | ⏳ | |
-| 開機自動啟動、省電引導 | | ⏳ | |
-| 多語言 | 九種語言主要頁面、語言切換、通知與小工具同步 | ✅ 實機 | 對話框、浮動面板逐語言截圖 ⏳；母語校對 ⏳ |
-| UI | 橫式、平板、車機、分割畫面、字體縮放 | ✅ 模擬器 | 2026-12-02（第 4 節）；分割畫面以窄視窗模擬 |
-| UI | TalkBack | ⏳ | 需要人工操作 |
-| 資料 | 狀態還原、自訂預設、JSON 匯入匯出 | ⏳ | 只有 Unit Test（錯誤 JSON、越界值、超大檔、版本不相容都有 Unit Test） |
-| 相容性 | Spotify、YouTube | ✅ 實機（改版前） | `docs/testing/COMPATIBILITY.md` |
-| 相容性 | YouTube Music、KKBOX、第三個串流 App | ⏳ | 09 要求至少三個 |
-
-## 6. 裝置矩陣
-
-| 裝置 | Android | EQ 引擎 | 頻段數 | BassBoost／Virtualizer | 全域音效支援 | 狀態 |
-|---|---|---|---|---|---|---|
-| Xiaomi 14T Pro（2407FPN8EG，HyperOS 3.0） | 16（API 36） | DynamicsProcessing（Equalizer 也可用） | DynamicsProcessing 5／10 段（App 定義）；Equalizer 的裝置頻段數未記錄 | 未記錄 | ✅ Supported（2026-11-29 實驗程式聆聽確認） | 已測（喇叭輸出；藍牙、有線耳機未測） |
-| Pixel、Samsung 等其他廠牌 | — | — | — | — | — | **未測試**：沒有裝置 |
-| 平板 | — | — | — | — | — | **未測試**：沒有裝置 |
-| 一般 Android 車機 | — | — | — | — | — | **未測試**：沒有裝置 |
-| API 26–27（沒有 DynamicsProcessing） | — | — | — | — | — | **未測試**：沒有裝置 |
-
-下次接上 Xiaomi 14T Pro 時補上 Equalizer 引擎的裝置頻段數與 BassBoost／Virtualizer 支援情況（Settings → Developer tools 或 `dumpsys media.audio_flinger`）。
-
-## 7. 未解決問題
+## 9. 未解決問題
 
 | 嚴重度 | 問題 | 來源 |
 |---|---|---|
-| Major | 2026-11-30 改版後的主要流程（全域優先、聆聽測試、開機自動啟動、拖曳移除）還沒有任何實機測試 | `docs/testing/MANUAL_TEST_CHECKLIST.md` |
-| Minor | 車機矮螢幕（約 1280×480 dp）上 EQ 滑桿要捲動才看得到 | 2026-12-01 已改程式（600 dp 短視窗門檻、狀態移到右欄），畫面待驗證 |
-| Minor | 浮動面板顯示「輕觸檢查」，但面板內沒有檢查按鈕 | 2026-12-01 已加入「Check」按鈕，未實機測試 |
-| Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | 待母語校對（`docs/translation/TRANSLATION_REVIEW.md`） |
-| Minor | 匯出用的 `"wt"` 模式在少數 DocumentsProvider 可能失敗（不會崩潰） | 第 3 節 |
-| Minor | 假的 session 廣播可以占用 session（Android 協定限制） | 第 3 節 |
+| 待確認 | 程序被 `kill -9` 終止後服務沒有重建 | 第 3 節問題 2 |
+| Minor | MainActivity 為 standard 啟動模式，其他 App 以 `VIEW`／`SEND` 開啟檔案時會疊加新實例（12-04 實機） | 是否改 `singleTop` 待決定 |
+| Minor | 車機矮螢幕版面（2026-12-01 已改，模擬器通過） | 待車機實機確認 |
+| Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | 待決定是否改用較短用詞 |
+| Minor | 匯出用的 `"wt"` 模式在少數 DocumentsProvider 可能失敗（不會崩潰） | 第 7 節 |
+| Minor | 假的 session 廣播可以占用 session（Android 協定限制） | 第 7 節 |
 
-## 8. 正式發布前風險
+## 10. 發布前風險
 
-1. **全域音效依裝置而異**：只在一台小米手機上確認過。其他廠牌可能完全無效或只部分生效；App 會偵測並請使用者聆聽確認，但不同裝置上的使用體驗還沒驗證過。
-2. **背景存活**：各廠商的省電限制（小米、華為、OPPO、vivo、三星）可能讓服務被終止。省電引導頁面只寫好程式，還沒有在任何一個廠牌上驗證。
-3. **Release 版**：R8 混淆後還沒有實際安裝執行，DataStore 讀寫與 Navigation 路由可能因混淆出錯（mapping 看起來正常）。
-4. **翻譯**：九種語言都是 AI 初稿，沒有母語者校對。
-5. **Virtualizer 已 deprecated（API 35+）**：保留與否還沒決定；未來 Android 版本可能移除。
-6. **商店政策**：`SYSTEM_ALERT_WINDOW` 與 `FOREGROUND_SERVICE_SPECIAL_USE` 上架時都需要說明用途。
-7. **沒有儀器測試**：DataStore、Compose UI 只能靠手動測試，日後修改容易造成回歸。
+1. **全域音效依裝置而異**：只在一台小米手機上確認過。
+2. **背景存活**：各廠商的省電限制可能讓服務被終止（見第 3 節問題 2）；省電引導頁面沒有在任何廠牌上驗證。
+3. **正式 APK 與升級**：R8 版已初步通過，但正式簽章的 0.2.0 APK 尚未安裝過，0.1.0 → 0.2.0 升級也未測。
+4. **0.2.0 新功能未聆聽**：校正與依輸出裝置切換是否真的改變聲音沒有確認。
+5. **翻譯**：英文以外由 AI 翻譯；因預算考量不安排母語校對（2026-12-05 決定），可能有用詞不自然之處。
+6. **Virtualizer 已 deprecated（API 35+）**：決定保留；未來 Android 版本可能移除。
+7. **商店政策**：`SYSTEM_ALERT_WINDOW` 與 `FOREGROUND_SERVICE_SPECIAL_USE` 上架時需要說明用途。
