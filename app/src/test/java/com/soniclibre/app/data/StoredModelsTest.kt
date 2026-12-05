@@ -165,4 +165,14 @@ class StoredModelsTest {
         assertTrue(restored.enabled)
         assertTrue(restored.saved.isEmpty())
     }
+
+    @Test
+    fun outputProfiles_namesSavedWithASystemMarkerMatchTheDevice() {
+        val json = """{"schemaVersion":1,"enabled":true,"current":{"kind":"Bluetooth","name":"dontapplycevolumeCar Kit"},""" +
+            """"devices":[{"device":{"kind":"Bluetooth","name":"dontapplycevolumeCar Kit"},"eq":{}}]}"""
+        val restored = StorageJson.decodeFromString(StoredOutputProfiles.serializer(), json).toDomain()
+        val car = OutputDevice(OutputKind.Bluetooth, "Car Kit")
+        assertEquals(car, restored.current)
+        assertEquals(setOf(car.key), restored.saved.keys)
+    }
 }

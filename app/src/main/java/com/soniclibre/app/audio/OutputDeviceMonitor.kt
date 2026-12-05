@@ -12,6 +12,7 @@ import android.os.Looper
 import android.util.Log
 import com.soniclibre.app.domain.model.OutputDevice
 import com.soniclibre.app.domain.model.OutputKind
+import com.soniclibre.app.domain.model.cleanOutputName
 import com.soniclibre.app.domain.model.selectActiveOutput
 
 /**
@@ -47,7 +48,7 @@ internal class OutputDeviceMonitor(
 
     private fun toOutputDevice(info: AudioDeviceInfo): OutputDevice? {
         val kind = outputKind(info.type) ?: return null
-        return OutputDevice(kind, info.productName?.toString()?.trim()?.takeIf { it.isNotEmpty() })
+        return OutputDevice(kind, cleanOutputName(info.productName?.toString()))
     }
 
     private fun outputKind(type: Int): OutputKind? = when (type) {

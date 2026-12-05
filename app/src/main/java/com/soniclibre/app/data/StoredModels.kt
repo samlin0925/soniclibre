@@ -16,6 +16,7 @@ import com.soniclibre.app.domain.model.ParametricFilter
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
 import com.soniclibre.app.domain.model.SavedOutput
+import com.soniclibre.app.domain.model.cleanOutputName
 import com.soniclibre.app.domain.model.deviceEq
 import com.soniclibre.app.domain.model.withDeviceEq
 import kotlinx.serialization.Serializable
@@ -186,7 +187,9 @@ internal data class StoredOutputProfiles(
 
 @Serializable
 internal data class StoredOutputDevice(val kind: String, val name: String? = null) {
-    fun toDomain(): OutputDevice? = OutputKind.entries.firstOrNull { it.name == kind }?.let { OutputDevice(it, name) }
+    /** Names are cleaned again so entries saved with a system marker match the device. */
+    fun toDomain(): OutputDevice? =
+        OutputKind.entries.firstOrNull { it.name == kind }?.let { OutputDevice(it, cleanOutputName(name)) }
 
     companion object {
         fun fromDomain(device: OutputDevice) = StoredOutputDevice(device.kind.name, device.name)

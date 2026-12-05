@@ -27,6 +27,21 @@ data class OutputDevice(val kind: OutputKind, val name: String?) {
 }
 
 /**
+ * The product name as worth keeping: trimmed, without markers some systems put in front of it
+ * (HyperOS reports a Bluetooth device "Name" as "dontapplycevolumeName"), and null when empty.
+ * Applied to stored names too, so devices saved before the marker was removed keep their EQ.
+ */
+fun cleanOutputName(raw: String?): String? {
+    var name = raw?.trim() ?: return null
+    for (marker in NAME_MARKERS) {
+        if (name.startsWith(marker, ignoreCase = true)) name = name.substring(marker.length).trim()
+    }
+    return name.takeIf { it.isNotEmpty() }
+}
+
+private val NAME_MARKERS = listOf("dontapplycevolume")
+
+/**
  * The output media most likely plays on, from the outputs currently connected. Android routes media
  * to an external device over the built-in speaker; when several are connected, Bluetooth and USB
  * are the ones a user connected most deliberately. Null when no supported output is present.

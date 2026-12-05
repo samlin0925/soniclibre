@@ -49,6 +49,17 @@ class OutputDevicesTest {
     }
 
     @Test
+    fun cleanOutputName_removesSystemMarkersAndBlanks() {
+        assertEquals("ApplePie Rocket-3636", cleanOutputName("dontapplycevolumeApplePie Rocket-3636"))
+        assertEquals("Buds", cleanOutputName("  DontApplyCeVolume Buds "))
+        assertEquals("Buds", cleanOutputName(" Buds "))
+        assertEquals("dontapply", cleanOutputName("dontapply"))
+        assertNull(cleanOutputName("dontapplycevolume"))
+        assertNull(cleanOutputName("  "))
+        assertNull(cleanOutputName(null))
+    }
+
+    @Test
     fun disabled_onlyFollowsTheDevice() {
         val change = OutputProfiles().onOutputChanged(buds, budsSettings)
         assertSame(budsSettings, change.settings)
