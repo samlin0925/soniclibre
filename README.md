@@ -8,7 +8,7 @@ A free, open-source system-wide equalizer for Android phones, tablets and Androi
 
 SonicLibre runs in the background and shapes the sound of whatever you are listening to. You don't need to pick a player first: open the app and adjust the EQ. No ads, no in-app purchases, no account, no internet permission, and it does not collect any data.
 
-> **Status:** in development, not released yet. There are no downloadable builds; you can [build it from source](#build-from-source).
+> **Status:** early release. Tested on one device so far (Xiaomi 14T Pro, Android 16). [Download the APK](#download-and-verify) or [build it from source](#build-from-source). Not on F-Droid or Google Play yet.
 
 ## Features
 
@@ -26,7 +26,7 @@ SonicLibre runs in the background and shapes the sound of whatever you are liste
 
 - Android 8.0 (API 26) or later. No Google Play Services needed.
 - **Whether all-audio EQ works depends on the device.** Android lets apps request it, but some manufacturers ignore or limit it. SonicLibre checks what it can and asks you to confirm once by listening; it never records audio to check.
-- In fallback mode, only players that announce their audio session are covered (Spotify and YouTube do). Start SonicLibre before playing, or pause and play again.
+- In fallback mode, only players that announce their audio session are covered (Spotify does, YouTube does not). Start SonicLibre before playing, or pause and play again.
 - Android Auto and Android Automotive OS are not supported. SonicLibre works on head units that run regular Android.
 - Battery savers from some manufacturers can stop background apps. The app links to the relevant settings.
 
@@ -34,7 +34,7 @@ See [PRIVACY.md](PRIVACY.md) for permissions and data handling (in Traditional C
 
 ## Download and verify
 
-When released, signed APKs will be on the [GitHub Releases](https://github.com/samlin0925/soniclibre/releases) page, each with a `.sha256` checksum file. Debug builds you make yourself cannot be updated to a release build (or the reverse) without uninstalling first, because they are signed differently.
+Signed APKs are on the [GitHub Releases](https://github.com/samlin0925/soniclibre/releases) page, each with a `.sha256` checksum file. Debug builds you make yourself cannot be updated to a release build (or the reverse) without uninstalling first, because they are signed differently.
 
 To check a download:
 

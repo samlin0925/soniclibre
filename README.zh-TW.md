@@ -8,7 +8,7 @@
 
 SonicLibre 在背景運作，調整你正在聽的聲音。不需要先選擇播放器：打開 App 就能調整 EQ。沒有廣告、沒有內購、不需要帳號、沒有網路權限，也不收集任何資料。
 
-> **狀態：**開發中，尚未發布，目前沒有可下載的版本。可以[從原始碼建置](#從原始碼建置)。
+> **狀態：**早期版本，目前只在一台裝置上測試過（Xiaomi 14T Pro，Android 16）。可以[下載 APK](#下載與驗證)或[從原始碼建置](#從原始碼建置)。尚未上架 F-Droid 或 Google Play。
 
 ## 功能
 
@@ -26,7 +26,7 @@ SonicLibre 在背景運作，調整你正在聽的聲音。不需要先選擇播
 
 - Android 8.0（API 26）以上，不需要 Google Play 服務。
 - **「所有音訊」能否生效取決於裝置。**Android 允許 App 提出要求，但部分廠商會忽略或限制。SonicLibre 會盡可能檢查，並請你親自聆聽確認一次；不會為了檢查而錄音。
-- 後備模式只涵蓋會通知音訊 session 的播放器（Spotify、YouTube 會）。請先啟動 SonicLibre 再播放，或暫停後重新播放。
+- 後備模式只涵蓋會通知音訊 session 的播放器（Spotify 會，YouTube 不會）。請先啟動 SonicLibre 再播放，或暫停後重新播放。
 - 不支援 Android Auto 與 Android Automotive OS；可在執行一般 Android 的車機上使用。
 - 部分廠商的省電功能會關閉背景 App，App 內提供相關設定的捷徑。
 
@@ -34,7 +34,7 @@ SonicLibre 在背景運作，調整你正在聽的聲音。不需要先選擇播
 
 ## 下載與驗證
 
-正式發布後，已簽章的 APK 會放在 [GitHub Releases](https://github.com/samlin0925/soniclibre/releases)，每個 APK 附有 `.sha256` 校驗檔。自行建置的 Debug 版與正式版簽章不同，彼此切換時需要先解除安裝。
+已簽章的 APK 放在 [GitHub Releases](https://github.com/samlin0925/soniclibre/releases)，每個 APK 附有 `.sha256` 校驗檔。自行建置的 Debug 版與正式版簽章不同，彼此切換時需要先解除安裝。
 
 驗證下載的檔案：
 

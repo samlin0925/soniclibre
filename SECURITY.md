@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release receives security fixes. SonicLibre is not released yet; this applies from the first release.
+Only the latest release receives security fixes.
 
 ## Reporting a vulnerability
 
