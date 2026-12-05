@@ -25,10 +25,17 @@ Planned:
 
 - F-Droid listing (metadata, and checking whether builds can be made reproducible)
 - A list of imported headphone corrections to switch between by hand, so several wired headphones (which Android cannot tell apart) or two headphones of the same model can each keep their own correction
+- Left/right channel balance
+- Bass and treble controls on top of the current curve
+- Parametric EQ (your own frequencies and Q values), and 15 and 31 band graphic layouts
+- Dynamic range compressor, for noisy places and for content with large volume differences
 - Android Auto, as far as the platform allows: first test whether the EQ on the phone changes the sound while it is connected to Android Auto, then see what can be offered. Android Auto only admits certain kinds of apps on the car screen, and equalizers are currently not one of them, so a SonicLibre screen in the car may not be possible
 
 Being considered; not decided yet:
 
+- Loudness compensation that adds bass and treble at low media volume
+- A listening test that builds a personal EQ curve (not a medical hearing test)
+- Sharing presets through the Android share sheet
 - Export of selected custom presets (currently all are exported)
 - Larger touch targets for head units, after testing in cars
 - Fine-tuning the built-in preset curves by listening
