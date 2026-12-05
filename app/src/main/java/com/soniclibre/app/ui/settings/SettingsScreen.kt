@@ -92,6 +92,7 @@ fun SettingsScreen(
         notificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
         ignoringBatteryOptimizations = viewModel.isIgnoringBatteryOptimizations()
         viewModel.refreshOverlayPermission()
+        viewModel.refreshLanguage()
         onPauseOrDispose { }
     }
 

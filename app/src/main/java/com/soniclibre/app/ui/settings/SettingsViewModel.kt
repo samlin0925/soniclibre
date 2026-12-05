@@ -47,6 +47,9 @@ class SettingsViewModel(
     /** Null when following the system language. */
     val language: StateFlow<AppLanguage?> = appLocales.selected
 
+    /** Re-read when Settings resumes, in case a system-side change was read too early. */
+    fun refreshLanguage() = appLocales.refreshSelected()
+
     /** Returns true when the caller must recreate the activity (Android 8–12). */
     fun setLanguage(language: AppLanguage?): Boolean {
         if (language == appLocales.selected.value) return false

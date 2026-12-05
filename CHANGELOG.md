@@ -17,6 +17,10 @@ The release workflow copies the section for each version into the GitHub Release
 - Optional "Remember EQ for each output device": Bluetooth and wired headphones, USB audio and the speaker each keep their own EQ, preset and headphone correction, and SonicLibre switches when the output changes.
 - Quick Settings tile to turn the equalizer on and off; a long press opens the app.
 
+### Fixed
+
+- Changing the app language in Android's system settings could leave the language row in SonicLibre's settings showing the previous language.
+
 ### Known limitations
 
 - Whether all-audio EQ works depends on the device and its system version. SonicLibre detects what it can and tells you; on devices without it, only players that announce their audio session are covered. Results for tested devices and apps: [docs/testing/COMPATIBILITY.md](docs/testing/COMPATIBILITY.md).

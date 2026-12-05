@@ -7,7 +7,9 @@ import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import android.os.Handler
 import android.os.LocaleList
+import android.os.Looper
 import androidx.annotation.RequiresApi
 import androidx.core.content.edit
 import com.soniclibre.app.domain.model.AppLanguage
@@ -51,6 +53,7 @@ class AppLocales(private val context: Context) {
     }
 
     private var lastLocales: LocaleList = context.resources.configuration.locales
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     /**
      * From Application.onConfigurationChanged: ticks only when the locales changed (the system
@@ -59,8 +62,16 @@ class AppLocales(private val context: Context) {
     fun onConfigurationChanged(newConfig: Configuration) {
         if (newConfig.locales == lastLocales) return
         lastLocales = newConfig.locales
-        _selected.value = read()
+        refreshSelected()
+        // On Android 13+ LocaleManager can still report the previous language while this
+        // callback runs, so read it again once the callback has returned.
+        mainHandler.post(::refreshSelected)
         _changes.update { it + 1 }
+    }
+
+    /** Re-reads the stored choice, which system settings can change behind the app's back. */
+    fun refreshSelected() {
+        _selected.value = read()
     }
 
     private fun read(): AppLanguage? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
