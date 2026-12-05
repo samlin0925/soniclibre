@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- Português (Brasil). Rascunho de tradução gerado por IA (2026-11-30), aguardando revisão de um falante nativo. Termos em docs/translation/GLOSSARY.md. -->
+<!-- Português (Brasil). Tradução gerada por IA, sem revisão de um falante nativo. Termos em docs/translation/GLOSSARY.md. -->
 <resources>
     <!-- Navigation -->
     <string name="nav_equalizer">Equalizador</string>

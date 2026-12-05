@@ -8,7 +8,6 @@ The features in [CHANGELOG.md](CHANGELOG.md) under "0.1.0", plus:
 
 - [ ] Testing on more devices and streaming apps, recorded in [docs/testing/COMPATIBILITY.md](docs/testing/COMPATIBILITY.md)
 - [x] Final app icon
-- [ ] Native-speaker review of the translations ([docs/translation/TRANSLATION_REVIEW.md](docs/translation/TRANSLATION_REVIEW.md))
 - [ ] Signed APK on GitHub Releases with SHA-256 checksums
 
 ## 0.2.0

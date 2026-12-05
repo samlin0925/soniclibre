@@ -2,7 +2,7 @@
 
 翻譯時請依此表用詞，全 App（主畫面、通知、浮動面板、桌面小工具、說明文字）保持一致。修改用詞時，請同時更新此表與所有出現該詞的字串。
 
-- 所有翻譯目前都是 **AI 產生的初稿（2026-11-30）**，待母語者校對，見 [TRANSLATION_REVIEW.md](TRANSLATION_REVIEW.md)。
+- 所有翻譯都由 **AI 產生**，未經母語者校對，也不安排付費校對（2026-12-05 決定），見 [TRANSLATION_REVIEW.md](TRANSLATION_REVIEW.md)。
 - 單位符號 Hz、kHz、dB 在所有語言中保持不變；數字的小數點符號依語系格式化（例如德文 `1,5 kHz`）。
 - `SonicLibre`、`Dolby`、`Android`、`Apache License 2.0`、`GNU General Public License` 及品牌名稱（Xiaomi、Huawei）不翻譯。
 

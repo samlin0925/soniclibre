@@ -181,7 +181,7 @@ apksigner verify --print-certs SonicLibre-v0.1.0.apk
 | `images/icon.png` | 512×512；沒有時使用 APK 內的圖示 |
 | `images/phoneScreenshots/1.png`… | 手機截圖；另有 `sevenInchScreenshots`、`tenInchScreenshots`（平板）、`featureGraphic.png`（1024×500） |
 
-目前有 `en-US`（沒有對應語言時的預設）與 `zh-TW`。其他七種語言等翻譯校對後再加入（目錄名稱 `zh-CN`、`ja-JP`、`ko-KR`、`es-ES`、`fr-FR`、`de-DE`、`pt-BR`）。內容與 README 的功能、限制一致，修改時兩邊一起改。
+目前有九種語言：`en-US`（沒有對應語言時的預設）、`zh-TW`、`zh-CN`、`ja-JP`、`ko-KR`、`es-ES`、`fr-FR`、`de-DE`、`pt-BR`。英文以外為 AI 翻譯。內容與 README 的功能、限制一致，修改時兩邊一起改。
 
 **尚缺**：截圖（待模擬器 UI 檢查或實機）與正式圖示。
 

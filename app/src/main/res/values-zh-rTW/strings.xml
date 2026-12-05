@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: 2026 Sam Lin -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- 繁體中文（台灣）。AI 產生的翻譯初稿（2026-11-30），待母語者校對；術語見 docs/translation/GLOSSARY.md。 -->
+<!-- 繁體中文（台灣）。AI 產生的翻譯，未經母語者校對；術語見 docs/translation/GLOSSARY.md。 -->
 <resources>
     <!-- Navigation -->
     <string name="nav_equalizer">等化器</string>

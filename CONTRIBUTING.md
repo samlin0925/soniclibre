@@ -89,7 +89,7 @@ Audio effect behavior differs between manufacturers, so unit tests are not enoug
 
 ## Translations
 
-SonicLibre ships in nine languages: English (source), Traditional Chinese, Simplified Chinese, Japanese, Korean, Spanish, French, German and Brazilian Portuguese. Most translations are machine-generated drafts waiting for a native speaker's review, so corrections are the most useful contribution.
+SonicLibre ships in nine languages: English (source), Traditional Chinese, Simplified Chinese, Japanese, Korean, Spanish, French, German and Brazilian Portuguese. All translations other than English are machine-generated and no paid native-speaker review is planned, so corrections from native speakers are very welcome.
 
 - Strings are in `app/src/main/res/values-<lang>/strings.xml` (English in `values/`).
 - [docs/translation/GLOSSARY.md](docs/translation/GLOSSARY.md) fixes how key terms are translated. Please follow it, or propose a change to it.

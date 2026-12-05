@@ -1,6 +1,6 @@
 # 翻譯校對清單
 
-所有非英文字串都是 **AI 產生的初稿（2026-11-30）**，尚未經母語者校對。每個 `values-*/strings.xml` 開頭都有相同標示；校對完成後請移除該標示，並在下表記錄。
+所有非英文字串都由 **AI 翻譯**，未經母語者校對。因預算考量不安排付費校對（2026-12-05 決定），直接以 AI 翻譯發布；歡迎母語者提供修正。每個 `values-*/strings.xml` 開頭都有相同標示；某語言經母語者校對後請移除該標示，並在下表記錄。
 
 用詞依 [GLOSSARY.md](GLOSSARY.md)。英文原文在 `app/src/main/res/values/strings.xml`。
 
@@ -8,14 +8,14 @@
 
 | 語言 | 檔案 | 狀態 | 校對者 | 日期 |
 |---|---|---|---|---|
-| 繁體中文 | `values-zh-rTW` | AI 初稿，待校對 | | |
-| 简体中文 | `values-zh-rCN` | AI 初稿，待校對 | | |
-| 日本語 | `values-ja` | AI 初稿，待校對 | | |
-| 한국어 | `values-ko` | AI 初稿，待校對 | | |
-| Español | `values-es` | AI 初稿，待校對 | | |
-| Français | `values-fr` | AI 初稿，待校對 | | |
-| Deutsch | `values-de` | AI 初稿，待校對 | | |
-| Português (BR) | `values-pt-rBR` | AI 初稿，待校對 | | |
+| 繁體中文 | `values-zh-rTW` | AI 翻譯，未校對 | | |
+| 简体中文 | `values-zh-rCN` | AI 翻譯，未校對 | | |
+| 日本語 | `values-ja` | AI 翻譯，未校對 | | |
+| 한국어 | `values-ko` | AI 翻譯，未校對 | | |
+| Español | `values-es` | AI 翻譯，未校對 | | |
+| Français | `values-fr` | AI 翻譯，未校對 | | |
+| Deutsch | `values-de` | AI 翻譯，未校對 | | |
+| Português (BR) | `values-pt-rBR` | AI 翻譯，未校對 | | |
 
 ## F-Droid 商店文字
 
@@ -23,18 +23,18 @@
 
 | 語系 | 狀態 | 校對者 | 日期 |
 |---|---|---|---|
-| `zh-TW` | AI 初稿（2026-12-01），待校對 | | |
-| `zh-CN` | AI 初稿（2026-12-03），待校對 | | |
-| `ja-JP` | AI 初稿（2026-12-03），待校對 | | |
-| `ko-KR` | AI 初稿（2026-12-03），待校對 | | |
-| `es-ES` | AI 初稿（2026-12-03），待校對 | | |
-| `fr-FR` | AI 初稿（2026-12-03），待校對 | | |
-| `de-DE` | AI 初稿（2026-12-03），待校對 | | |
-| `pt-BR` | AI 初稿（2026-12-03），待校對 | | |
+| `zh-TW` | AI 初稿（2026-12-01），未校對 | | |
+| `zh-CN` | AI 初稿（2026-12-03），未校對 | | |
+| `ja-JP` | AI 初稿（2026-12-03），未校對 | | |
+| `ko-KR` | AI 初稿（2026-12-03），未校對 | | |
+| `es-ES` | AI 初稿（2026-12-03），未校對 | | |
+| `fr-FR` | AI 初稿（2026-12-03），未校對 | | |
+| `de-DE` | AI 初稿（2026-12-03），未校對 | | |
+| `pt-BR` | AI 初稿（2026-12-03），未校對 | | |
 
 用詞同樣依 [GLOSSARY.md](GLOSSARY.md)；修改 App 功能說明時，九種語言要一起更新。
 
-## 請校對者特別確認
+## 母語者校對時請特別確認
 
 1. **核心用語**：Equalizer、Preset、Preamp、Virtualizer 的譯法是否為當地 Android 使用者熟悉的說法（見 GLOSSARY.md）。
 2. **「All audio」／「Apps that connect」兩種模式名稱**：要短、能一眼分辨，且出現在說明文字中時也自然。

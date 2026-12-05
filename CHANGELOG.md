@@ -27,7 +27,7 @@ The release workflow copies the section for each version into the GitHub Release
 - Android does not tell apps which device is playing media, so per-device EQ follows the connected output that normally takes over (Bluetooth, then USB, then wired headphones, then HDMI, then the speaker). Calls are not covered.
 - On Android 14 and later the system may not let the Quick Settings tile start SonicLibre in the background; the tile then opens the app instead.
 - Android Auto and Android Automotive OS are not supported.
-- All translations other than English are machine-generated drafts awaiting native review.
+- All translations other than English are machine-generated and have not been reviewed by native speakers. Corrections are welcome.
 
 ## [0.1.0] - 2026-12-02
 
