@@ -8,6 +8,18 @@ The release workflow copies the section for each version into the GitHub Release
 
 ## [Unreleased]
 
+### Added
+
+- Choose which custom presets to export, and save them to a file or send them through the share sheet. A single custom preset can also be shared from its menu on the Presets screen.
+
+### Changed
+
+- The floating panel shows the current preset, marked "(modified)" after manual changes, and opens a list of presets inside the panel. It replaces the sideways-scrolling row of preset buttons, which always started at the first preset.
+
+### Fixed
+
+- Opening or sharing a file into SonicLibre while it was already open could stack another copy of the screen.
+
 ## [0.2.0] - 2026-12-05
 
 ### Added

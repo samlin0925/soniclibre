@@ -265,7 +265,7 @@
 | 嚴重度 | 問題 | 來源 |
 |---|---|---|
 | 待確認 | 程序被 `kill -9` 終止後服務沒有重建 | 第 3 節問題 2 |
-| Minor | MainActivity 為 standard 啟動模式，其他 App 以 `VIEW`／`SEND` 開啟檔案時會疊加新實例（12-04 實機） | 是否改 `singleTop` 待決定 |
+| 已修正 | MainActivity 原為 standard 啟動模式，其他 App 以 `VIEW`／`SEND` 開啟檔案時會疊加新實例；2026-12-12 改為 `singleTop`（`d044a97`），實機連送 3 次分享，task 只有 1 個實例 | 12-04 實機 |
 | Minor | 車機矮螢幕版面（2026-12-01 已改，模擬器通過） | 待車機實機確認 |
 | Minor | 德文 Navigation Rail「Einstellungen」貼齊左緣，可能被裁切 | 待決定是否改用較短用詞 |
 | Minor | 匯出用的 `"wt"` 模式在少數 DocumentsProvider 可能失敗（不會崩潰） | 第 7 節 |

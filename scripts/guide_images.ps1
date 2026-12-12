@@ -15,10 +15,18 @@ btn-unconfirmed.png and btn-off.png (home screen with the floating button at 995
 
 .EXAMPLE
 powershell -File scripts\guide_images.ps1 -RawDir C:\temp\guide-raw
+
+.EXAMPLE
+powershell -File scripts\guide_images.ps1 -RawDir C:\temp\guide-raw -Only */overlay-quick,*/overlay-adjust
+
+Rebuilds only the matching pictures, so the other raw screenshots are not needed. With -Only the
+floating button color strip is left as it is. From an already open PowerShell, call the script
+directly (& scripts\guide_images.ps1) to pass several patterns.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$RawDir,
-    [string]$OutDir
+    [string]$OutDir,
+    [string[]]$Only
 )
 $ErrorActionPreference = 'Stop'
 # Windows PowerShell 5.1 does not set $PSScriptRoot while evaluating parameter defaults.
@@ -38,8 +46,8 @@ $Crops = [ordered]@{
     'zh-TW/presets-list'      = 0, 132, 1080, 2400
     'zh-TW/backup-conflict'   = 100, 718, 980, 1754
     'zh-TW/overlay-collapsed' = 560, 880, 1080, 1160
-    'zh-TW/overlay-quick'     = 142, 842, 938, 1628
-    'zh-TW/overlay-adjust'    = 166, 210, 914, 2232
+    'zh-TW/overlay-quick'     = 142, 522, 938, 1951
+    'zh-TW/overlay-adjust'    = 162, 216, 918, 2256
     'zh-TW/widgets'           = 50, 530, 1030, 1150
     'zh-TW/keep-running'      = 100, 355, 980, 2117
     'zh-TW/car'               = 0, 40, 1280, 720
@@ -54,8 +62,8 @@ $Crops = [ordered]@{
     'en/presets-list'         = 0, 132, 1080, 2400
     'en/backup-conflict'      = 100, 696, 980, 1776
     'en/overlay-collapsed'    = 0, 530, 1080, 1150
-    'en/overlay-quick'        = 142, 842, 938, 1628
-    'en/overlay-adjust'       = 166, 210, 914, 2232
+    'en/overlay-quick'        = 142, 522, 938, 1951
+    'en/overlay-adjust'       = 162, 216, 918, 2256
     'en/widgets'              = 50, 530, 1030, 1150
     'en/keep-running'         = 100, 308, 980, 2164
     'en/car'                  = 0, 40, 1280, 720
@@ -78,10 +86,10 @@ $Keep = @{
     'en/overlay-collapsed'    = @($Widget, $Button)
     'zh-TW/widgets'           = @(, $Widget)
     'en/widgets'              = @(, $Widget)
-    'zh-TW/overlay-quick'     = @(, @(166, 866, 748, 739, 60))
-    'en/overlay-quick'        = @(, @(166, 866, 748, 739, 60))
-    'zh-TW/overlay-adjust'    = @(, @(166, 220, 748, 2032, 60))
-    'en/overlay-adjust'       = @(, @(166, 220, 748, 2032, 60))
+    'zh-TW/overlay-quick'     = @(, @(162, 542, 756, 1389, 72))
+    'en/overlay-quick'        = @(, @(162, 542, 756, 1389, 72))
+    'zh-TW/overlay-adjust'    = @(, @(162, 216, 756, 2040, 72))
+    'en/overlay-adjust'       = @(, @(162, 216, 756, 2040, 72))
 }
 $Backdrop = [System.Drawing.Color]::FromArgb(255, 17, 19, 24)
 
@@ -124,6 +132,7 @@ function Open-Image([string]$path) {
 }
 
 foreach ($id in $Crops.Keys) {
+    if ($Only -and -not ($Only | Where-Object { $id -like $_ })) { continue }
     $left, $top, $right, $bottom = $Crops[$id]
     $w = $right - $left
     $h = $bottom - $top
@@ -159,6 +168,8 @@ foreach ($id in $Crops.Keys) {
     $out.Dispose()
     Write-Output ("{0} -> {1}x{2}" -f $id, $ow, $oh)
 }
+
+if ($Only) { return }
 
 # Floating button colors side by side: confirmed, not confirmed, off (language independent).
 $d = 150

@@ -9,6 +9,8 @@
 - 外觀：**深色主題**（系統深色模式，App 主題「系統預設」），Dynamic Color 關閉；App 語言與說明語言一致。
 - 示範資料：以匯入音效設定檔建立兩個自訂音效（繁中「開車」「耳機」、英文「Driving」「Headphones」）。
 
+**2026-12-12 重拍**：`overlay-quick`（展開音效清單）、`overlay-adjust`（兩種語言），來源是 0.2.0 之後的 Release 版（含音效下拉按鈕）；其餘圖片仍是上列 2026-12-03 版本。只重做部分圖片時用腳本的 `-Only` 參數。
+
 ## 拍攝方式
 
 1. 安裝 Release 版，`adb shell cmd uimode night yes`（只在模擬器）。
@@ -39,7 +41,7 @@
 | eq-drag | 調整等化器 | 拖曳推桿頭後出現的變更內容與「復原」 |
 | presets-list | 使用音效 | 音效頁，選取自訂音效 |
 | backup-conflict | 使用音效 | 匯入時名稱重複的選擇 |
-| overlay-collapsed、overlay-quick、overlay-adjust | 浮動面板 | 浮動按鈕、快速面板、展開「調整（dB）」 |
+| overlay-collapsed、overlay-quick、overlay-adjust | 浮動面板 | 浮動按鈕、快速面板（展開音效清單）、展開「調整（dB）」 |
 | widgets | 通知與小工具 | 4×2 小工具 |
 | keep-running | 持續執行 | 「讓 SonicLibre 持續執行」對話框 |
 | overlay-colors | 看懂狀態 | 三種顏色的浮動按鈕（不分語言） |

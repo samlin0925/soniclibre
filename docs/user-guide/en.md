@@ -107,7 +107,7 @@ Custom presets keep the band curve and preamp only, not Bass Boost, Virtualizer 
 
 In **Settings → Preset backup**:
 
-- **Export custom presets** saves a `.json` preset file you can keep in cloud storage or send to a friend.
+- **Export custom presets**: tick the presets you want, then **Save to file** (a `.json` preset file you can keep in cloud storage) or **Share** (send the file to another app). To share just one, use **Share** in its menu (⋮) on the Presets screen. The person receiving it saves the file and imports it as below.
 - **Import custom presets** opens a preset file. If a name matches one you already have, choose **Keep both**, **Skip them** or **Replace mine with the imported ones**.
 
 Preset files work across devices. If the two devices have a different number of bands, the curve is converted automatically.
@@ -185,12 +185,13 @@ The floating button stays on top of other apps, so you can change presets or fin
 
 ### Use it
 
-- **Tap** the button to open the quick panel: the equalizer switch and your presets.
+- **Tap** the button to open the quick panel: the equalizer switch and the current preset.
+- **To change preset**, tap the button that shows the current preset name. A list opens inside the panel with the current preset ticked, and closes after you choose. The name ends with "(modified)" after you adjust bands by hand. Presets cannot be changed while the equalizer is off.
 - Tap **Adjust (dB)** for the preamp, bands, Bass Boost and Virtualizer.
 - Tap outside the panel or press Back to close it.
 - **Drag** the button to move it anywhere along the left or right edge. It remembers the position.
 
-<p><img src="images/en/overlay-collapsed.png" width="300" alt="Floating button at the edge of the screen"> <img src="images/en/overlay-quick.png" width="240" alt="Quick panel"> <img src="images/en/overlay-adjust.png" width="200" alt="Panel with Adjust (dB) expanded"></p>
+<p><img src="images/en/overlay-collapsed.png" width="300" alt="Floating button at the edge of the screen"> <img src="images/en/overlay-quick.png" width="240" alt="Quick panel with the preset list open"> <img src="images/en/overlay-adjust.png" width="200" alt="Panel with Adjust (dB) expanded"></p>
 
 ### Hide it
 

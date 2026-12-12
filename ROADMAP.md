@@ -2,26 +2,14 @@
 
 This is a plan, not a promise. SonicLibre is a volunteer project, and order and timing may change. Ideas are welcome as issues.
 
-## 0.1.0: first public release
+Released features are listed in [CHANGELOG.md](CHANGELOG.md).
 
-The features in [CHANGELOG.md](CHANGELOG.md) under "0.1.0", plus:
+## Testing still needed
 
-- [ ] Testing on more devices and streaming apps, recorded in [docs/testing/COMPATIBILITY.md](docs/testing/COMPATIBILITY.md)
-- [x] Final app icon
-- [ ] Signed APK on GitHub Releases with SHA-256 checksums
+- More devices and streaming apps, recorded in [docs/testing/COMPATIBILITY.md](docs/testing/COMPATIBILITY.md)
+- Per-output-device EQ with Bluetooth, USB and wired outputs (so far tested only with the built-in speaker)
 
-## 0.2.0
-
-See [CHANGELOG.md](CHANGELOG.md) under "0.2.0":
-
-- [x] Quick Settings tile to turn the equalizer on and off
-- [x] Per-output-device EQ
-- [x] Optional headphone correction from AutoEq files the user imports
-- [ ] Testing these on real devices
-
-## After 0.2.0
-
-Planned:
+## Planned
 
 - F-Droid listing (metadata, and checking whether builds can be made reproducible)
 - A list of imported headphone corrections to switch between by hand, so several wired headphones (which Android cannot tell apart) or two headphones of the same model can each keep their own correction
@@ -35,8 +23,6 @@ Being considered; not decided yet:
 
 - Loudness compensation that adds bass and treble at low media volume
 - A listening test that builds a personal EQ curve (not a medical hearing test)
-- Sharing presets through the Android share sheet
-- Export of selected custom presets (currently all are exported)
 - Larger touch targets for head units, after testing in cars
 - Fine-tuning the built-in preset curves by listening
 
