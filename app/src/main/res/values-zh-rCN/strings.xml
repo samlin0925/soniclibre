@@ -202,10 +202,14 @@
 
     <!-- Preset backup (JSON) -->
     <plurals name="backup_export_summary">
-        <item quantity="other">将全部 %1$d 个自定义预设保存为文件</item>
+        <item quantity="other">选择要保存或分享的预设（共 %1$d 个自定义预设）</item>
     </plurals>
     <string name="backup_export_none">还没有可导出的自定义预设</string>
     <string name="backup_import_summary">从 SonicLibre 预设文件（.json）添加预设</string>
+    <string name="action_share">分享</string>
+    <string name="backup_select_all">全选</string>
+    <string name="backup_save_file">保存为文件</string>
+    <string name="backup_share_failed">无法分享预设。</string>
     <string name="backup_export_title">导出预设</string>
     <string name="backup_import_title">导入预设</string>
     <plurals name="backup_exported">

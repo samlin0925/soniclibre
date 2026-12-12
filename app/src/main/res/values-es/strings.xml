@@ -208,12 +208,16 @@
 
     <!-- Preset backup (JSON) -->
     <plurals name="backup_export_summary">
-        <item quantity="one">Guardar %1$d preajuste personalizado en un archivo</item>
-        <item quantity="many">Guardar los %1$d preajustes personalizados en un archivo</item>
-        <item quantity="other">Guardar los %1$d preajustes personalizados en un archivo</item>
+        <item quantity="one">Elige qué guardar o compartir (%1$d preajuste personalizado)</item>
+        <item quantity="many">Elige qué guardar o compartir (%1$d preajustes personalizados)</item>
+        <item quantity="other">Elige qué guardar o compartir (%1$d preajustes personalizados)</item>
     </plurals>
     <string name="backup_export_none">Aún no hay preajustes personalizados para exportar</string>
     <string name="backup_import_summary">Añadir preajustes desde un archivo de preajustes de SonicLibre (.json)</string>
+    <string name="action_share">Compartir</string>
+    <string name="backup_select_all">Seleccionar todo</string>
+    <string name="backup_save_file">Guardar en archivo</string>
+    <string name="backup_share_failed">No se pudieron compartir los preajustes.</string>
     <string name="backup_export_title">Exportar preajustes</string>
     <string name="backup_import_title">Importar preajustes</string>
     <plurals name="backup_exported">

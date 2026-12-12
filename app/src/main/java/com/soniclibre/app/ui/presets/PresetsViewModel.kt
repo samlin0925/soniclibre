@@ -10,11 +10,15 @@ import com.soniclibre.app.domain.model.toPresetCurve
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.DeletedPreset
 import com.soniclibre.app.domain.repository.PresetRepository
+import com.soniclibre.app.domain.repository.PresetSharer
 import com.soniclibre.app.ui.common.containerViewModelFactory
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 data class PresetsUiState(
     val builtIn: List<Preset.BuiltIn>,
@@ -23,10 +27,20 @@ data class PresetsUiState(
     val canSave: Boolean,
 )
 
+/** A preset file waiting to be shared, or the failure to prepare or share it. */
+sealed interface PresetShareState {
+    data class Ready(val uri: String) : PresetShareState
+    data object Failed : PresetShareState
+}
+
 class PresetsViewModel(
     private val presetRepository: PresetRepository,
     private val effects: AudioEffectsRepository,
+    private val sharer: PresetSharer,
 ) : ViewModel() {
+
+    private val _share = MutableStateFlow<PresetShareState?>(null)
+    val share: StateFlow<PresetShareState?> = _share.asStateFlow()
 
     val uiState: StateFlow<PresetsUiState> =
         combine(presetRepository.presets, effects.state) { presets, effectsState ->
@@ -40,6 +54,19 @@ class PresetsViewModel(
                 effects.state.value.bands.isNotEmpty(),
             ),
         )
+
+    fun share(presetId: String) {
+        val preset = presetRepository.presets.value.filterIsInstance<Preset.Custom>().firstOrNull { it.id == presetId }
+            ?: return
+        viewModelScope.launch {
+            _share.value = sharer.prepare(listOf(preset))?.let(PresetShareState::Ready) ?: PresetShareState.Failed
+        }
+    }
+
+    /** Called once the share sheet was opened or the failure was shown. */
+    fun shareHandled(opened: Boolean = true) {
+        _share.value = if (opened) null else PresetShareState.Failed
+    }
 
     fun select(presetId: String) {
         presetRepository.presets.value.firstOrNull { it.id == presetId }?.let(effects::selectPreset)
@@ -74,6 +101,6 @@ class PresetsViewModel(
     )
 
     companion object {
-        val Factory = containerViewModelFactory { PresetsViewModel(it.presetRepository, it.audioEffectsRepository) }
+        val Factory = containerViewModelFactory { PresetsViewModel(it.presetRepository, it.audioEffectsRepository, it.presetSharer) }
     }
 }

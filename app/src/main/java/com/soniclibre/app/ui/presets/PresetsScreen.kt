@@ -28,6 +28,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,6 +48,7 @@ import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.ui.adaptive.LocalWindowSize
 import com.soniclibre.app.ui.adaptive.SizeClass
 import com.soniclibre.app.ui.common.PresetNameDialog
+import com.soniclibre.app.ui.common.SharePresetFile
 import com.soniclibre.app.ui.common.presetName
 import kotlinx.coroutines.launch
 
@@ -63,6 +65,16 @@ fun PresetsScreen(
     val customNames = state.custom.map { it.name }
     val deletedMessageTemplate = stringResource(R.string.preset_deleted)
     val undoLabel = stringResource(R.string.action_undo)
+    val share by viewModel.share.collectAsStateWithLifecycle()
+    val shareFailedMessage = stringResource(R.string.backup_share_failed)
+
+    SharePresetFile((share as? PresetShareState.Ready)?.uri, onHandled = viewModel::shareHandled)
+    LaunchedEffect(share) {
+        if (share == PresetShareState.Failed) {
+            snackbarHostState.showSnackbar(shareFailedMessage)
+            viewModel.shareHandled()
+        }
+    }
 
     Scaffold(
         modifier = modifier,
@@ -119,6 +131,7 @@ fun PresetsScreen(
                     onClick = { viewModel.select(preset.id) },
                     onRename = { renameTargetId = preset.id },
                     onUpdate = { viewModel.updateWithCurrent(preset.id) },
+                    onShare = { viewModel.share(preset.id) },
                     onDelete = {
                         val deleted = viewModel.delete(preset.id) ?: return@PresetRow
                         scope.launch {
@@ -183,6 +196,7 @@ private fun PresetRow(
     onClick: () -> Unit,
     onRename: (() -> Unit)? = null,
     onUpdate: (() -> Unit)? = null,
+    onShare: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null,
 ) {
     ListItem(
@@ -200,8 +214,8 @@ private fun PresetRow(
                 }
             }
         },
-        trailingContent = if (onRename != null && onUpdate != null && onDelete != null) {
-            { PresetMenu(presetName = name, onRename = onRename, onUpdate = onUpdate, onDelete = onDelete) }
+        trailingContent = if (onRename != null && onUpdate != null && onShare != null && onDelete != null) {
+            { PresetMenu(name, onRename = onRename, onUpdate = onUpdate, onShare = onShare, onDelete = onDelete) }
         } else {
             null
         },
@@ -211,7 +225,13 @@ private fun PresetRow(
 }
 
 @Composable
-private fun PresetMenu(presetName: String, onRename: () -> Unit, onUpdate: () -> Unit, onDelete: () -> Unit) {
+private fun PresetMenu(
+    presetName: String,
+    onRename: () -> Unit,
+    onUpdate: () -> Unit,
+    onShare: () -> Unit,
+    onDelete: () -> Unit,
+) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
@@ -230,6 +250,13 @@ private fun PresetMenu(presetName: String, onRename: () -> Unit, onUpdate: () ->
                 onClick = {
                     expanded = false
                     onUpdate()
+                },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.action_share)) },
+                onClick = {
+                    expanded = false
+                    onShare()
                 },
             )
             DropdownMenuItem(

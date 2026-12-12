@@ -13,11 +13,13 @@ import com.soniclibre.app.data.DataStoreEffectSettingsStore
 import com.soniclibre.app.data.DataStoreOutputProfilesStore
 import com.soniclibre.app.data.DataStorePresetRepository
 import com.soniclibre.app.data.DataStoreSettingsRepository
+import com.soniclibre.app.data.FilePresetSharer
 import com.soniclibre.app.data.PresetFiles
 import com.soniclibre.app.domain.repository.AudioEffectsRepository
 import com.soniclibre.app.domain.repository.AudioSessionBinder
 import com.soniclibre.app.domain.repository.EffectEngineLifecycle
 import com.soniclibre.app.domain.repository.PresetRepository
+import com.soniclibre.app.domain.repository.PresetSharer
 import com.soniclibre.app.domain.repository.ServicePreferencesStore
 import com.soniclibre.app.domain.repository.TestSignalPlayer
 import com.soniclibre.app.domain.repository.SettingsRepository
@@ -58,6 +60,7 @@ class AppContainer(context: Context) {
     val overlayPermission = OverlayPermission(appContext)
     val powerSettings = PowerSettings(appContext)
     val presetFiles = PresetFiles(appContext)
+    val presetSharer: PresetSharer = FilePresetSharer(appContext)
     val appLocales = AppLocales(appContext)
     val homeWidgetUpdater = HomeWidgetUpdater(
         context = appContext,

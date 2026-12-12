@@ -205,11 +205,15 @@
 
     <!-- Preset backup (JSON) -->
     <plurals name="backup_export_summary">
-        <item quantity="one">%1$d eigenes Preset in einer Datei speichern</item>
-        <item quantity="other">Alle %1$d eigenen Presets in einer Datei speichern</item>
+        <item quantity="one">Presets zum Speichern oder Teilen auswählen (%1$d eigenes Preset)</item>
+        <item quantity="other">Presets zum Speichern oder Teilen auswählen (%1$d eigene Presets)</item>
     </plurals>
     <string name="backup_export_none">Noch keine eigenen Presets zum Exportieren</string>
     <string name="backup_import_summary">Presets aus einer SonicLibre-Preset-Datei (.json) hinzufügen</string>
+    <string name="action_share">Teilen</string>
+    <string name="backup_select_all">Alle auswählen</string>
+    <string name="backup_save_file">In Datei speichern</string>
+    <string name="backup_share_failed">Die Presets konnten nicht geteilt werden.</string>
     <string name="backup_export_title">Presets exportieren</string>
     <string name="backup_import_title">Presets importieren</string>
     <plurals name="backup_exported">

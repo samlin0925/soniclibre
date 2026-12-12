@@ -8,6 +8,7 @@ import com.soniclibre.app.domain.model.AudioEffectsState
 import com.soniclibre.app.domain.model.BuiltInPreset
 import com.soniclibre.app.domain.model.Preset
 import com.soniclibre.app.domain.model.PresetCurve
+import com.soniclibre.app.domain.repository.PresetSharer
 import com.soniclibre.app.ui.FakeAudioEffectsRepository
 import com.soniclibre.app.ui.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,7 +31,15 @@ class PresetsViewModelTest {
     private var nextId = 0
     private val presets = InMemoryPresetRepository(newId = { "custom.${++nextId}" })
     private val effects = FakeAudioEffectsRepository(FakeAudioEffectsRepository.Active)
-    private val viewModel by lazy { PresetsViewModel(presets, effects) }
+    private var shareUri: String? = "content://presets/1"
+    private val shared = mutableListOf<List<String>>()
+    private val sharer = object : PresetSharer {
+        override suspend fun prepare(presets: List<Preset.Custom>): String? {
+            shared += presets.map { it.name }
+            return shareUri
+        }
+    }
+    private val viewModel by lazy { PresetsViewModel(presets, effects, sharer) }
 
     private val activeCurve = PresetCurve(listOf(60, 1_000, 10_000), listOf(0, 300, -200), preampMillibel = -100)
 
@@ -48,7 +57,7 @@ class PresetsViewModelTest {
 
     @Test
     fun canSave_isFalseWithoutBands() {
-        val viewModel = PresetsViewModel(presets, FakeAudioEffectsRepository(AudioEffectsState.Disconnected))
+        val viewModel = PresetsViewModel(presets, FakeAudioEffectsRepository(AudioEffectsState.Disconnected), sharer)
         assertFalse(viewModel.uiState.value.canSave)
     }
 
@@ -73,6 +82,38 @@ class PresetsViewModelTest {
     fun updateWithCurrent_unknownId_selectsNothing() {
         viewModel.updateWithCurrent("custom.missing")
         assertTrue(effects.selectedPresets.isEmpty())
+    }
+
+    @Test
+    fun share_preparesOnlyThatPreset() = runTest(main.dispatcher) {
+        val preset = presets.createCustom("A", activeCurve)
+        presets.createCustom("B", activeCurve)
+        viewModel.share(preset.id)
+        runCurrent()
+        assertEquals(listOf(listOf("A")), shared)
+        assertEquals(PresetShareState.Ready("content://presets/1"), viewModel.share.value)
+
+        viewModel.shareHandled()
+        assertNull(viewModel.share.value)
+    }
+
+    @Test
+    fun share_reportsFailures() = runTest(main.dispatcher) {
+        val preset = presets.createCustom("A", activeCurve)
+        viewModel.share("custom.missing")
+        runCurrent()
+        assertTrue(shared.isEmpty())
+
+        shareUri = null
+        viewModel.share(preset.id)
+        runCurrent()
+        assertEquals(PresetShareState.Failed, viewModel.share.value)
+
+        // No app could open the file.
+        viewModel.shareHandled(opened = false)
+        assertEquals(PresetShareState.Failed, viewModel.share.value)
+        viewModel.shareHandled()
+        assertNull(viewModel.share.value)
     }
 
     @Test

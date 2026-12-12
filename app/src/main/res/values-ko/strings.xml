@@ -202,10 +202,14 @@
 
     <!-- Preset backup (JSON) -->
     <plurals name="backup_export_summary">
-        <item quantity="other">사용자 지정 프리셋 %1$d개를 모두 파일로 저장</item>
+        <item quantity="other">저장하거나 공유할 프리셋 선택(사용자 지정 프리셋 %1$d개)</item>
     </plurals>
     <string name="backup_export_none">아직 내보낼 사용자 지정 프리셋이 없습니다</string>
     <string name="backup_import_summary">SonicLibre 프리셋 파일(.json)에서 프리셋 추가</string>
+    <string name="action_share">공유</string>
+    <string name="backup_select_all">모두 선택</string>
+    <string name="backup_save_file">파일로 저장</string>
+    <string name="backup_share_failed">프리셋을 공유할 수 없습니다.</string>
     <string name="backup_export_title">프리셋 내보내기</string>
     <string name="backup_import_title">프리셋 가져오기</string>
     <plurals name="backup_exported">

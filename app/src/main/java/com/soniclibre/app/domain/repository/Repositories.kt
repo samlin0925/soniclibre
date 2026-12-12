@@ -20,6 +20,12 @@ import com.soniclibre.app.domain.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
+/** Hands custom presets to the system share sheet as a preset file. */
+interface PresetSharer {
+    /** Writes [presets] to a temporary file and returns its content URI, or null when that failed. */
+    suspend fun prepare(presets: List<Preset.Custom>): String?
+}
+
 /** Single entry point for UI code to read and change audio effects. UI never touches AudioEffect directly. */
 interface AudioEffectsRepository {
     val state: StateFlow<AudioEffectsState>

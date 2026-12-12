@@ -241,11 +241,15 @@
     <!-- Developer tools (debug builds only, not translated) -->
     <!-- Preset backup (JSON) -->
     <plurals name="backup_export_summary">
-        <item quantity="one">Save %1$d custom preset to a file</item>
-        <item quantity="other">Save all %1$d custom presets to a file</item>
+        <item quantity="one">Choose presets to save or share (%1$d custom preset)</item>
+        <item quantity="other">Choose presets to save or share (%1$d custom presets)</item>
     </plurals>
     <string name="backup_export_none">No custom presets to export yet</string>
     <string name="backup_import_summary">Add presets from a SonicLibre preset file (.json)</string>
+    <string name="action_share">Share</string>
+    <string name="backup_select_all">Select all</string>
+    <string name="backup_save_file">Save to file</string>
+    <string name="backup_share_failed">The presets could not be shared.</string>
     <string name="backup_export_title">Export presets</string>
     <string name="backup_import_title">Import presets</string>
     <plurals name="backup_exported">

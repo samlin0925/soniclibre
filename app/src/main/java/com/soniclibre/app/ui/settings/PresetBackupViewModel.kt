@@ -14,8 +14,10 @@ import com.soniclibre.app.data.PresetJson
 import com.soniclibre.app.data.RejectedPreset
 import com.soniclibre.app.domain.model.ImportConflict
 import com.soniclibre.app.domain.model.Preset
+import com.soniclibre.app.domain.model.PresetFileName
 import com.soniclibre.app.domain.model.PresetImport
 import com.soniclibre.app.domain.repository.PresetRepository
+import com.soniclibre.app.domain.repository.PresetSharer
 import com.soniclibre.app.ui.common.containerViewModelFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,6 +35,7 @@ import java.util.UUID
 sealed interface PresetBackupDialog {
     data class Exported(val count: Int) : PresetBackupDialog
     data object ExportFailed : PresetBackupDialog
+    data object ShareFailed : PresetBackupDialog
 
     /** The file was read; the user confirms before anything is written. */
     data class Review(
@@ -49,26 +52,49 @@ sealed interface PresetBackupDialog {
 }
 
 /**
- * Exports custom presets to, and imports them from, a JSON file chosen with the system file
- * picker. An import is validated and summarized first and only written after confirmation.
+ * Exports the chosen custom presets to a JSON file (system file picker or share sheet) and
+ * imports presets from such a file. An import is validated and summarized first and only written after confirmation.
  */
 class PresetBackupViewModel(
     private val presetRepository: PresetRepository,
     private val files: PresetFiles,
+    private val sharer: PresetSharer,
 ) : ViewModel() {
 
-    val customCount: StateFlow<Int> = presetRepository.presets
-        .map { list -> list.count { it is Preset.Custom } }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+    val customPresets: StateFlow<List<Preset.Custom>> = presetRepository.presets
+        .map { list -> list.filterIsInstance<Preset.Custom>() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private val _shareUri = MutableStateFlow<String?>(null)
+
+    /** A prepared file waiting for the share sheet. */
+    val shareUri: StateFlow<String?> = _shareUri.asStateFlow()
 
     private val _dialog = MutableStateFlow<PresetBackupDialog?>(null)
     val dialog: StateFlow<PresetBackupDialog?> = _dialog.asStateFlow()
 
     /** Suggested file name for the system "create document" screen. */
-    fun suggestedFileName(): String = "soniclibre-presets-${LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)}.json"
+    fun suggestedFileName(): String = PresetFileName.dated(LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE))
 
-    fun export(uri: Uri) {
-        val presets = presetRepository.presets.value.filterIsInstance<Preset.Custom>()
+    private fun chosen(ids: Set<String>): List<Preset.Custom> =
+        presetRepository.presets.value.filterIsInstance<Preset.Custom>().filter { it.id in ids }
+
+    fun share(ids: Set<String>) {
+        val presets = chosen(ids)
+        if (presets.isEmpty()) return
+        viewModelScope.launch {
+            val uri = sharer.prepare(presets)
+            if (uri == null) _dialog.value = PresetBackupDialog.ShareFailed else _shareUri.value = uri
+        }
+    }
+
+    fun shareHandled(opened: Boolean) {
+        _shareUri.value = null
+        if (!opened) _dialog.value = PresetBackupDialog.ShareFailed
+    }
+
+    fun export(uri: Uri, ids: Set<String>) {
+        val presets = chosen(ids)
         viewModelScope.launch {
             val text = PresetJson.encode(presets, BuildConfig.VERSION_NAME, Instant.now().toString())
             _dialog.value = if (files.write(uri, text)) {
@@ -127,6 +153,6 @@ class PresetBackupViewModel(
     }
 
     companion object {
-        val Factory = containerViewModelFactory { PresetBackupViewModel(it.presetRepository, it.presetFiles) }
+        val Factory = containerViewModelFactory { PresetBackupViewModel(it.presetRepository, it.presetFiles, it.presetSharer) }
     }
 }

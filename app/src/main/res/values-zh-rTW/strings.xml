@@ -202,10 +202,14 @@
 
     <!-- Preset backup (JSON) -->
     <plurals name="backup_export_summary">
-        <item quantity="other">將全部 %1$d 個自訂音效儲存為檔案</item>
+        <item quantity="other">選擇要儲存或分享的音效（共 %1$d 個自訂音效）</item>
     </plurals>
     <string name="backup_export_none">還沒有可匯出的自訂音效</string>
     <string name="backup_import_summary">從 SonicLibre 音效設定檔（.json）加入音效</string>
+    <string name="action_share">分享</string>
+    <string name="backup_select_all">全選</string>
+    <string name="backup_save_file">儲存成檔案</string>
+    <string name="backup_share_failed">無法分享音效。</string>
     <string name="backup_export_title">匯出音效</string>
     <string name="backup_import_title">匯入音效</string>
     <plurals name="backup_exported">

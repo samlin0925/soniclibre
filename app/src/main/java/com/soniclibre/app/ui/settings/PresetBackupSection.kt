@@ -39,23 +39,31 @@ import com.soniclibre.app.data.PresetFileResult
 import com.soniclibre.app.data.PresetRejection
 import com.soniclibre.app.data.RejectedPreset
 import com.soniclibre.app.domain.model.ImportConflict
+import com.soniclibre.app.ui.common.SharePresetFile
 
 /** Settings rows for exporting and importing custom presets, with their dialogs. */
 @Composable
 internal fun PresetBackupSection(viewModel: PresetBackupViewModel = viewModel(factory = PresetBackupViewModel.Factory)) {
-    val customCount by viewModel.customCount.collectAsStateWithLifecycle()
+    val customPresets by viewModel.customPresets.collectAsStateWithLifecycle()
     val dialog by viewModel.dialog.collectAsStateWithLifecycle()
+    val shareUri by viewModel.shareUri.collectAsStateWithLifecycle()
+    val customCount = customPresets.size
+
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    // IDs to write once the file picker returns; saved because the activity may be recreated.
+    var pendingIds by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        uri?.let(viewModel::export)
+        uri?.let { viewModel.export(it, pendingIds.toSet()) }
     }
+    SharePresetFile(shareUri, onHandled = viewModel::shareHandled)
     // Many file managers label .json files as text or binary, so those are offered too.
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(viewModel::import)
     }
 
     ListItem(
-        onClick = { exportLauncher.launch(viewModel.suggestedFileName()) },
+        onClick = { choosing = true },
         enabled = customCount > 0,
         supportingContent = {
             Text(
@@ -72,6 +80,22 @@ internal fun PresetBackupSection(viewModel: PresetBackupViewModel = viewModel(fa
         supportingContent = { Text(stringResource(R.string.backup_import_summary)) },
     ) { Text(stringResource(R.string.settings_import_presets)) }
 
+    if (choosing) {
+        PresetExportDialog(
+            presets = customPresets,
+            onSave = { ids ->
+                choosing = false
+                pendingIds = ids.toList()
+                exportLauncher.launch(viewModel.suggestedFileName())
+            },
+            onShare = { ids ->
+                choosing = false
+                viewModel.share(ids)
+            },
+            onDismiss = { choosing = false },
+        )
+    }
+
     dialog?.let { current ->
         BackupDialog(current, onConfirmImport = viewModel::confirmImport, onDismiss = viewModel::dismiss)
     }
@@ -87,7 +111,10 @@ private fun BackupDialog(dialog: PresetBackupDialog, onConfirmImport: (ImportCon
             Text(
                 stringResource(
                     when (dialog) {
-                        is PresetBackupDialog.Exported, PresetBackupDialog.ExportFailed -> R.string.backup_export_title
+                        is PresetBackupDialog.Exported,
+                        PresetBackupDialog.ExportFailed,
+                        PresetBackupDialog.ShareFailed,
+                        -> R.string.backup_export_title
                         else -> R.string.backup_import_title
                     },
                 ),
@@ -102,6 +129,7 @@ private fun BackupDialog(dialog: PresetBackupDialog, onConfirmImport: (ImportCon
                     is PresetBackupDialog.Exported ->
                         Text(pluralStringResource(R.plurals.backup_exported, dialog.count, dialog.count))
                     PresetBackupDialog.ExportFailed -> Text(stringResource(R.string.backup_export_failed))
+                    PresetBackupDialog.ShareFailed -> Text(stringResource(R.string.backup_share_failed))
                     is PresetBackupDialog.Review -> {
                         Text(pluralStringResource(R.plurals.backup_review_count, dialog.presets.size, dialog.presets.size))
                         if (dialog.conflicts > 0) {
