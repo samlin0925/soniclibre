@@ -1,0 +1,3 @@
+- Choisissez les préréglages personnels à exporter, puis enregistrez-les ou partagez-les
+- Le panneau flottant affiche le préréglage actuel et ouvre une liste pour en changer
+- Ouvrir ou partager un fichier avec l’appli n’empile plus un second écran

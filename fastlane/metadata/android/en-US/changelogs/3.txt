@@ -1,0 +1,3 @@
+- Choose which custom presets to export, and save them or share them
+- Floating panel: shows the current preset and opens a list to change it
+- Opening or sharing a file into the app no longer stacks a second screen

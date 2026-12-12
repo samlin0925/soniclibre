@@ -1,0 +1,3 @@
+- Eigene Presets zum Export auswählen, speichern oder teilen
+- Das schwebende Bedienfeld zeigt das aktuelle Preset und öffnet eine Liste zum Wechseln
+- Beim Öffnen oder Teilen einer Datei wird kein zweiter Bildschirm mehr gestapelt

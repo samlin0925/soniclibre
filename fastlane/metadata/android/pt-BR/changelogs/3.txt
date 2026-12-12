@@ -1,0 +1,3 @@
+- Escolha quais predefinições exportar e salve ou compartilhe
+- O painel flutuante mostra a predefinição atual e abre uma lista para trocar
+- Abrir ou compartilhar um arquivo com o app não empilha mais outra tela

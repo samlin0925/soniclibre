@@ -1,0 +1,3 @@
+- Elige qué ajustes propios exportar y guárdalos o compártelos
+- El panel flotante muestra el ajuste actual y abre una lista para cambiarlo
+- Abrir o compartir un archivo con la app ya no apila otra pantalla

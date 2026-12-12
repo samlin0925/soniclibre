@@ -8,6 +8,8 @@ The release workflow copies the section for each version into the GitHub Release
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-12
+
 ### Added
 
 - Choose which custom presets to export, and save them to a file or send them through the share sheet. A single custom preset can also be shared from its menu on the Presets screen.
@@ -19,6 +21,14 @@ The release workflow copies the section for each version into the GitHub Release
 ### Fixed
 
 - Opening or sharing a file into SonicLibre while it was already open could stack another copy of the screen.
+
+### Known limitations
+
+- Whether all-audio EQ works depends on the device and its system version. On devices without it, only players that announce their audio session are covered. Results for tested devices and apps: [docs/testing/COMPATIBILITY.md](docs/testing/COMPATIBILITY.md).
+- Sharing presets has been checked up to the Android share sheet; sending to a particular app and importing the received file has not been tested.
+- "Remember EQ for each output device" has been tested only with the built-in speaker.
+- Android Auto and Android Automotive OS are not supported.
+- All translations other than English are machine-generated and have not been reviewed by native speakers. Corrections are welcome.
 
 ## [0.2.0] - 2026-12-05
 
