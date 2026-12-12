@@ -4,6 +4,11 @@
 package com.soniclibre.app.overlay
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -15,15 +20,14 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,10 +35,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -43,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -226,9 +233,10 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
             val controllable = state.canAdjust && effects.equalizerEnabled
 
             // Quick panel: pick any preset, built-in or custom.
-            PresetChips(
+            PresetPicker(
                 presets = state.presets,
-                selectedId = effects.selectedPresetId.takeUnless { effects.isModified },
+                selected = state.selectedPreset,
+                isModified = effects.isModified,
                 enabled = controllable,
                 onSelect = viewModel::selectPreset,
             )
@@ -310,32 +318,99 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
 
 private const val UNDO_TIMEOUT_MS = 5_000L
 
-/** Presets as horizontally scrolling chips; none is selected after manual changes. */
+/**
+ * The current preset (with "(modified)" after manual changes) and a list that opens inside
+ * the panel. Not a DropdownMenu: its popup would be a second window on top of the overlay.
+ */
 @Composable
-private fun PresetChips(
+private fun PresetPicker(
     presets: List<Preset>,
-    selectedId: String?,
+    selected: Preset?,
+    isModified: Boolean,
     enabled: Boolean,
     onSelect: (String) -> Unit,
 ) {
+    // Closed each time the panel opens, so the current preset is what the user sees first.
+    var open by remember { mutableStateOf(false) }
+    val selectedName = selected?.let { presetName(it) } ?: stringResource(R.string.preset_none)
+
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
-            stringResource(R.string.nav_presets),
+            stringResource(R.string.preset_label),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        OutlinedButton(
+            onClick = { open = !open },
+            enabled = enabled,
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            presets.forEach { preset ->
-                FilterChip(
-                    selected = preset.id == selectedId,
-                    onClick = { onSelect(preset.id) },
-                    label = { Text(presetName(preset)) },
-                    enabled = enabled,
-                )
+            Text(
+                if (isModified) stringResource(R.string.preset_modified_suffix, selectedName) else selectedName,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                painterResource(R.drawable.ic_expand_more),
+                contentDescription = null,
+                modifier = Modifier.rotate(if (open) 180f else 0f),
+            )
+        }
+        // Hidden (not reset) while disabled, e.g. with the equalizer switched off.
+        if (open && enabled) {
+            val selectedIndex = presets.indexOfFirst { it.id == selected?.id }.coerceAtLeast(0)
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            ) {
+                // Bounded height: a lazy list may not grow without limit inside the scrolling panel.
+                LazyColumn(
+                    state = rememberLazyListState(initialFirstVisibleItemIndex = selectedIndex),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 240.dp)
+                        .selectableGroup(),
+                ) {
+                    items(presets, key = { it.id }) { preset ->
+                        PresetPickerRow(
+                            name = presetName(preset),
+                            selected = preset.id == selected?.id,
+                            onClick = {
+                                onSelect(preset.id)
+                                open = false
+                            },
+                        )
+                    }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun PresetPickerRow(name: String, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Text(
+            name,
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        if (selected) {
+            Icon(
+                painterResource(R.drawable.ic_check),
+                // selectable() already reports the selected state.
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
         }
     }
 }
