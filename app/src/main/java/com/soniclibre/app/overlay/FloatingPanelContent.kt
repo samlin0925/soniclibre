@@ -359,14 +359,15 @@ private fun PresetPicker(
         }
         // Hidden (not reset) while disabled, e.g. with the equalizer switched off.
         if (open && enabled) {
-            val selectedIndex = presets.indexOfFirst { it.id == selected?.id }.coerceAtLeast(0)
+            // Two rows above the selected one, so it is not mistaken for the start of the list.
+            val firstIndex = (presets.indexOfFirst { it.id == selected?.id } - 2).coerceAtLeast(0)
             Surface(
                 shape = RoundedCornerShape(12.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
             ) {
                 // Bounded height: a lazy list may not grow without limit inside the scrolling panel.
                 LazyColumn(
-                    state = rememberLazyListState(initialFirstVisibleItemIndex = selectedIndex),
+                    state = rememberLazyListState(initialFirstVisibleItemIndex = firstIndex),
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = 240.dp)
