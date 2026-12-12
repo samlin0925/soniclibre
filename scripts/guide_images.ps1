@@ -51,6 +51,10 @@ $Crops = [ordered]@{
     'zh-TW/widgets'           = 50, 530, 1030, 1150
     'zh-TW/keep-running'      = 100, 355, 980, 2117
     'zh-TW/car'               = 0, 40, 1280, 720
+    'zh-TW/correction'        = 20, 558, 1060, 1335
+    'zh-TW/output'            = 0, 132, 1080, 1115
+    'zh-TW/quicksettings'     = 22, 116, 549, 314
+    'zh-TW/export'            = 100, 801, 980, 1670
     'en/quickstart-1'         = 0, 132, 1080, 2400
     'en/quickstart-2'         = 30, 1105, 1050, 1545
     'en/listening-1'          = 100, 863, 980, 1610
@@ -67,6 +71,10 @@ $Crops = [ordered]@{
     'en/widgets'              = 50, 530, 1030, 1150
     'en/keep-running'         = 100, 308, 980, 2164
     'en/car'                  = 0, 40, 1280, 720
+    'en/correction'           = 20, 614, 1060, 1309
+    'en/output'               = 0, 132, 1080, 1115
+    'en/quicksettings'        = 22, 116, 549, 314
+    'en/export'               = 100, 805, 980, 1666
 }
 
 # Numbered callouts (x, y, label) in raw pixels; the tables in the guides refer to these numbers.
@@ -77,10 +85,11 @@ $Badges = @{
     'en/eq-bottom'    = @(@(710, 232, '5'), @(320, 452, '6'), @(350, 1434, '7'))
 }
 
-# Home screen pictures: keep only SonicLibre's own surfaces (x, y, width, height, corner radius;
+# Home screen and Quick Settings pictures: keep only SonicLibre's own surfaces (x, y, width, height, corner radius;
 # radius = width / 2 for the round button) and paint the rest, so no wallpaper or other apps show.
 $Widget = @(71, 550, 939, 580, 60)
 $Button = @(922, 947, 146, 146, 73)
+$Tile = @(42, 136, 487, 158, 79)
 $Keep = @{
     'zh-TW/overlay-collapsed' = @(, $Button)
     'en/overlay-collapsed'    = @($Widget, $Button)
@@ -90,6 +99,8 @@ $Keep = @{
     'en/overlay-quick'        = @(, @(162, 542, 756, 1389, 72))
     'zh-TW/overlay-adjust'    = @(, @(162, 216, 756, 2040, 72))
     'en/overlay-adjust'       = @(, @(162, 216, 756, 2040, 72))
+    'zh-TW/quicksettings'     = @(, $Tile)
+    'en/quicksettings'        = @(, $Tile)
 }
 $Backdrop = [System.Drawing.Color]::FromArgb(255, 17, 19, 24)
 

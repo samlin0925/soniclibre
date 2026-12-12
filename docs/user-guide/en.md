@@ -112,7 +112,7 @@ In **Settings → Preset backup**:
 
 Preset files work across devices. If the two devices have a different number of bands, the curve is converted automatically.
 
-<p><img src="images/en/backup-conflict.png" width="280" alt="Choice shown when imported names already exist"></p>
+<p><img src="images/en/export.png" width="280" alt="Export presets dialog: tick presets, then save to a file or share"> <img src="images/en/backup-conflict.png" width="280" alt="Choice shown when imported names already exist"></p>
 
 ## Headphones and output devices
 
@@ -130,6 +130,8 @@ This is an **optional feature** and is off by default. You don't need it if you 
    - **Share** the file to SonicLibre from another app.
    When the file comes from another app, SonicLibre first asks "Import headphone correction?". The sound changes only after you tap **Import**.
 4. The card then shows the headphone name, the number of filters, the preamp, the **import date** and the **file date** (when the file's source provides one), with a switch to turn the correction off for a while.
+
+<p><img src="images/en/correction.png" width="360" alt="Headphone correction card: the imported correction, its switch, Replace, Remove and Check for updates"></p>
 
 ### Check whether AutoEq has an update
 
@@ -172,6 +174,8 @@ The equalizer switch, limiter, number of bands and "Apply to" are shared by all 
 - Bluetooth devices are told apart by name, so two different Bluetooth headphones can have their own settings. All wired headphones share one setting, and so does the built-in speaker.
 - To delete devices you no longer use, tap **Settings → Forget other devices**. The current device keeps its settings.
 - Phone calls (earpiece and Bluetooth calls) are not included; only media output is.
+
+<p><img src="images/en/output.png" width="300" alt="The current output device at the top of the Equalizer screen"></p>
 
 ## Floating button and panel
 
@@ -222,6 +226,8 @@ Swipe down from the top of the screen to open Quick Settings, tap edit (the penc
 - **Tap** to turn the equalizer on or off. The small text below shows where it applies (for example "All audio" or "Not confirmed").
 - When SonicLibre is stopped, a tap starts it with the equalizer on. If Android does not allow starting it from Quick Settings, SonicLibre opens instead.
 - **Long-press** to open SonicLibre.
+
+<p><img src="images/en/quicksettings.png" width="240" alt="The Equalizer tile in Quick Settings"></p>
 
 ### Home screen widgets
 

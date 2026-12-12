@@ -9,7 +9,9 @@
 - 外觀：**深色主題**（系統深色模式，App 主題「系統預設」），Dynamic Color 關閉；App 語言與說明語言一致。
 - 示範資料：以匯入音效設定檔建立兩個自訂音效（繁中「開車」「耳機」、英文「Driving」「Headphones」）。
 
-**2026-12-12 重拍**：`overlay-quick`（展開音效清單）、`overlay-adjust`（兩種語言），來源是 0.2.0 之後的 Release 版（含音效下拉按鈕）；其餘圖片仍是上列 2026-12-03 版本。只重做部分圖片時用腳本的 `-Only` 參數。
+**2026-12-12**：重拍 `overlay-quick`（展開音效清單）、`overlay-adjust`，新增 `correction`、`output`、`quicksettings`、`export`（兩種語言），並重拍 F-Droid 第 4 張（設定頁與聆聽檢查）；來源是 0.3.0 的 Release 版。其餘圖片仍是上列 2026-12-03 版本。只重做部分圖片時用腳本的 `-Only` 參數。
+
+示範用的耳機校正檔是自製的「Demo Headphones」，不使用 AutoEq 的資料。快速設定截圖只保留 SonicLibre 的磚塊，其他磚塊與通知由腳本塗掉。
 
 ## 拍攝方式
 
@@ -41,6 +43,10 @@
 | eq-drag | 調整等化器 | 拖曳推桿頭後出現的變更內容與「復原」 |
 | presets-list | 使用音效 | 音效頁，選取自訂音效 |
 | backup-conflict | 使用音效 | 匯入時名稱重複的選擇 |
+| export | 使用音效 | 匯出前勾選音效的對話框 |
+| correction | 耳機與輸出裝置 | 耳機校正卡片（已匯入） |
+| output | 耳機與輸出裝置 | 主畫面上方的目前輸出裝置 |
+| quicksettings | 通知、快速設定與小工具 | 快速設定的「等化器」磚塊 |
 | overlay-collapsed、overlay-quick、overlay-adjust | 浮動面板 | 浮動按鈕、快速面板（展開音效清單）、展開「調整（dB）」 |
 | widgets | 通知與小工具 | 4×2 小工具 |
 | keep-running | 持續執行 | 「讓 SonicLibre 持續執行」對話框 |
