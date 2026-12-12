@@ -53,7 +53,10 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.SonicLibre">
+            <!-- singleTop: "Open with" and "Share" from other apps reach the running screen
+                 through onNewIntent instead of stacking another copy of it. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
