@@ -197,10 +197,17 @@ apksigner verify --print-certs SonicLibre-v0.1.0.apk
 - 同一台電腦（Windows、Temurin 21）`clean` 後建置兩次，未簽章 Release APK 的 SHA-256 完全相同。
 - 不使用 NDK（沒有原生程式碼）、沒有專有依賴、沒有追蹤或網路功能，不會被標 Anti-Features。
 
+跨環境比對（2026-12-14）：
+
+- GitHub Release 的 `SonicLibre-v0.3.0.apk`（GitHub Actions，Ubuntu 24.04、Temurin 21）去掉 APK Signing Block 並修正 central directory 位移後，與本機（Windows 10、Temurin 21）`git clone --branch v0.3.0` 建置的 `app-release-unsigned.apk` **逐位元組相同**（2,246,745 位元組，133 個項目，含 `baseline.prof`）。這正是 F-Droid 驗證的方式（把上游簽章複製到自己的建置結果）。
+- 必須從完整的 git clone 建置：用 `git worktree` 取出時，AGP 找不到 `.git` 目錄，`META-INF/version-control-info.textproto` 會變成 `NO_VALID_GIT_FOUND`，結果就不同。F-Droid 以 clone 取得原始碼，不受影響。
+- 簽章：只有 v2（minSdk 26，無 v1）；憑證 SHA-256 `b1e37d4be95a371ce26e6443eacc552823ee750cf1dee5b4f82fe518aeeab54e`。
+
 尚未確認（**未測試**）：
 
-- **跨環境**是否一致：需要比對 F-Droid 建置伺服器（Debian、OpenJDK）與 GitHub Actions 的輸出。可先下載兩次 CI 產物或與本機建置比較；不一致時用 `diffoscope` 找差異。已知風險：`assets/dexopt/baseline.prof`（ART 設定檔）在部分 AGP 版本曾有不穩定的排序。
-- F-Droid 建置環境是否已支援 Gradle 9.9.3、JDK 21 與 `platforms;android-37.2`；不支援時要在 build recipe 中安裝或等候更新。
+- F-Droid 建置伺服器（Debian trixie）本身的輸出：要等實際建置，或以 fdroidserver 的 Docker 映像在本機試建。
+- **`platforms;android-37.2` 是風險**（2026-12-14 查證）：fdroidserver master 的 buildserver 映像預設只裝到 `platforms;android-33`，但 `platforms/` 目錄可寫入，意在讓 Gradle 自行下載。社群回報（2026-11）compileSdk 37 在 F-Droid 上出現 `Failed to find target with hash string 'android-37'`，可行的做法是改為 `minorApiLevel = 0`（android-37.0）；沒有找到任何 37.1／37.2 在 F-Droid 建置成功的例子。SonicLibre 不能退回 37.0（Compose 1.13 要求 ≥ 37.1），而且改寫 compileSdk 可能讓結果與 GitHub 版不同。對策依序：先用 fdroidserver Docker 試建；失敗時在 recipe 的 `prebuild` 以 `sdkmanager 'platforms;android-37.2'` 安裝（未驗證 F-Droid 是否允許）；再不行就在 Merge Request 詢問維護者。來源：fdroidserver `buildserver/provision-android-sdk`、Heliopsy/tix-mobile PR #144、Suzora/Karasu PR #129。
+- JDK：映像安裝 Debian trixie 的 `default-jdk-headless`（版本未從原始碼確認）。
 
 ### 提交到 fdroiddata（第一次發布後）
 
@@ -208,7 +215,8 @@ F-Droid 的 build recipe 放在 [fdroiddata](https://gitlab.com/fdroid/fdroiddat
 
 ```yaml
 Categories:
-  - Multimedia  # 依 fdroiddata 目前的分類清單確認
+  - Multimedia
+  - Volume  # fdroiddata config/categories.yml 沒有音訊／等化器分類；Volume 是「Manage volume setting」，最接近
 License: GPL-3.0-or-later
 AuthorName: Sam Lin
 SourceCode: https://github.com/samlin0925/soniclibre
@@ -222,23 +230,24 @@ Repo: https://github.com/samlin0925/soniclibre.git
 Binaries: https://github.com/samlin0925/soniclibre/releases/download/v%v/SonicLibre-v%v.apk
 
 Builds:
-  - versionName: 0.1.0
-    versionCode: 1
-    commit: v0.1.0
+  - versionName: 0.3.0
+    versionCode: 3
+    commit: bde6f48b66bc0517fcb5095001d66c788ee6f8f1  # 文件要求完整 commit hash，不用 tag 名稱
     subdir: app
     gradle:
       - yes
 
-AllowedAPKSigningKeys: <簽章憑證 SHA-256，小寫、不含冒號>
+AllowedAPKSigningKeys: b1e37d4be95a371ce26e6443eacc552823ee750cf1dee5b4f82fe518aeeab54e
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.0
-CurrentVersionCode: 1
+CurrentVersion: 0.3.0
+CurrentVersionCode: 3
 ```
 
 - 提交前用 `fdroid lint` 與 `fdroid build -v -l com.soniclibre.app`（[fdroidserver](https://gitlab.com/fdroid/fdroidserver)）在本機或 Docker 試建。
-- 有 `Binaries` 與 `AllowedAPKSigningKeys` 時，F-Droid 會比對建置結果，不一致就不發布該版本。
+- `Binaries` 讓 F-Droid 比對建置結果，一致時發布上游簽章的 APK，不一致就不發布該版本；`AllowedAPKSigningKeys` 是 `fdroid update` 檢查簽章憑證用，非必要但建議保留。
+- `AutoUpdateMode: Version` 搭配 `UpdateCheckMode: Tags` 時不需要 pattern，直接使用找到的 tag（`v0.3.0` 這種名稱可以）。
 - `UpdateCheckMode: Tags` 讓 F-Droid 在新 tag 出現時自動加入新版本。
 
 ## Google Play
