@@ -4,28 +4,28 @@
 
 [English](README.md)
 
-**第一次使用？**請看[使用說明](docs/user-guide/zh-TW.md)。
+**第一次使用**？請看[使用說明](docs/user-guide/zh-TW.md)。
 
 SonicLibre 在背景運作，調整你正在聽的聲音。不需要先選擇播放器：打開 App 就能調整 EQ。沒有廣告、沒有內購、不需要帳號、沒有網路權限，也不收集任何資料。
 
-> **狀態：**早期版本，目前只在一台裝置上測試過（Xiaomi 14T Pro，Android 16）。可以[下載 APK](#下載與驗證)或[從原始碼建置](#從原始碼建置)。尚未上架 F-Droid 或 Google Play。
+> **狀態**：早期版本，目前只在一台裝置上測試過（Xiaomi 14T Pro，Android 16）。可以[下載 APK](#下載與驗證)或[從原始碼建置](#從原始碼建置)。尚未上架 F-Droid 或 Google Play。
 
 ## 功能
 
-- **優先套用到所有音訊。**裝置支援時，SonicLibre 把等化器套用到系統的全域輸出；不支援時，改為套用到會通知音訊 session 的 App，並且一律清楚顯示 EQ 實際套用到哪裡。
-- **等化器：**5 或 10 段（Android 9 以上使用 DynamicsProcessing，Android 8 使用裝置的 Equalizer）、前級增益、限幅器，以及裝置支援時的 Bass Boost 與 Virtualizer。
-- **音效：**內建曲線、自訂音效，以及 JSON 匯入匯出。
-- **耳機校正：**匯入 [AutoEq](https://autoeq.app) 為你的耳機提供的檔案，在你的 EQ 之後套用，切換音效時會保留。
+- **優先套用到所有音訊**。裝置支援時，SonicLibre 把等化器套用到系統的全域輸出；不支援時，改為套用到會通知音訊 session 的 App，並且一律清楚顯示 EQ 實際套用到哪裡。
+- **等化器**：5 或 10 段（Android 9 以上使用 DynamicsProcessing，Android 8 使用裝置的 Equalizer）、前級增益、限幅器，以及裝置支援時的 Bass Boost 與 Virtualizer。
+- **音效**：內建曲線、自訂音效，以及 JSON 匯入匯出。
+- **耳機校正**：匯入 [AutoEq](https://autoeq.app) 為你的耳機提供的檔案，在你的 EQ 之後套用，切換音效時會保留。
 - **依輸出裝置記住 EQ**（選用）：藍牙耳機、有線耳機、USB 音訊與喇叭各自保留 EQ，SonicLibre 會自動切換。
-- **快速控制：**通知、快速設定開關、顯示在其他 App 上層的浮動面板，以及兩種桌面小工具。
+- **快速控制**：通知、快速設定開關、顯示在其他 App 上層的浮動面板，以及兩種桌面小工具。
 - **開機時自動啟動**（選用），適合隨車子發動而開機的車機。
 - **自適應版面**：手機、平板，以及又寬又矮的車機螢幕。
-- **九種語言：**English、繁體中文、简体中文、日本語、한국어、Español、Français、Deutsch、Português (Brasil)。
+- **九種語言**：English、繁體中文、简体中文、日本語、한국어、Español、Français、Deutsch、Português (Brasil)。
 
 ## 需求與限制
 
 - Android 8.0（API 26）以上，不需要 Google Play 服務。
-- **「所有音訊」能否生效取決於裝置。**Android 允許 App 提出要求，但部分廠商會忽略或限制。SonicLibre 會盡可能檢查，並請你親自聆聽確認一次；不會為了檢查而錄音。
+- **「所有音訊」能否生效取決於裝置**。Android 允許 App 提出要求，但部分廠商會忽略或限制。SonicLibre 會盡可能檢查，並請你親自聆聽確認一次；不會為了檢查而錄音。
 - 後備模式只涵蓋會通知音訊 session 的播放器（Spotify 會，YouTube 不會）。請先啟動 SonicLibre 再播放，或暫停後重新播放。
 - 不支援 Android Auto 與 Android Automotive OS；可在執行一般 Android 的車機上使用。
 - 部分廠商的省電功能會關閉背景 App，App 內提供相關設定的捷徑。
