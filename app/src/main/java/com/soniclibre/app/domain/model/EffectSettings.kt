@@ -41,10 +41,23 @@ data class EffectSettings(
      * every saved correction without deleting it.
      */
     val correctionFeatureEnabled: Boolean = false,
+    /** Tone controls (see [ToneControls]); not part of presets. */
+    val bassMillibel: Int = 0,
+    val trebleMillibel: Int = 0,
+    /** Left / right balance, [ToneControls.BALANCE_RANGE]; not part of presets. */
+    val balance: Int = 0,
 ) {
     /** The correction to apply now, or null when there is none or it is switched off. */
     val activeCorrection: HeadphoneCorrection?
         get() = correction?.takeIf { correctionEnabled && correctionFeatureEnabled }
+
+    /** What runs after the user's EQ: the active correction and the tone controls. */
+    val postEq: PostEq
+        get() = PostEq(activeCorrection, bassMillibel, trebleMillibel)
+
+    /** True when tone and balance are all at their neutral position. */
+    val isToneNeutral: Boolean
+        get() = bassMillibel == 0 && trebleMillibel == 0 && balance == 0
 
     /**
      * Adapts the band curve to [capabilities]: remaps it when the band layout differs, then clamps
@@ -92,6 +105,15 @@ data class EffectSettings(
     fun withBassBoostStrength(strength: Int): EffectSettings = copy(bassBoostStrength = clampStrength(strength))
 
     fun withVirtualizerStrength(strength: Int): EffectSettings = copy(virtualizerStrength = clampStrength(strength))
+
+    fun withBass(millibel: Int): EffectSettings = copy(bassMillibel = ToneControls.clampLevel(millibel))
+
+    fun withTreble(millibel: Int): EffectSettings = copy(trebleMillibel = ToneControls.clampLevel(millibel))
+
+    fun withBalance(balance: Int): EffectSettings = copy(balance = ToneControls.clampBalance(balance))
+
+    /** Bass, treble and balance back to neutral; the EQ curve and preset stay. */
+    fun withToneReset(): EffectSettings = copy(bassMillibel = 0, trebleMillibel = 0, balance = 0)
 
     /**
      * Selects a preset. Built-in presets replace the band curve with theirs, remapped and clamped

@@ -59,6 +59,9 @@ internal data class StoredEqState(
     val correctionEnabled: Boolean = true,
     /** Null in files written before the setting existed: on when a correction was imported. */
     val correctionFeatureEnabled: Boolean? = null,
+    val bassMillibel: Int = 0,
+    val trebleMillibel: Int = 0,
+    val balance: Int = 0,
 ) {
     /** Values are only trusted as far as the domain allows; the controller fits them to the engine. */
     fun toDomain(): EffectSettings {
@@ -80,6 +83,7 @@ internal data class StoredEqState(
             correctionEnabled = correctionEnabled,
             correctionFeatureEnabled = correctionFeatureEnabled ?: (correction != null),
         ).withBassBoostStrength(bassBoostStrength).withVirtualizerStrength(virtualizerStrength)
+            .withBass(bassMillibel).withTreble(trebleMillibel).withBalance(balance)
     }
 
     companion object {
@@ -102,6 +106,9 @@ internal data class StoredEqState(
             correction = settings.correction?.let(StoredCorrection::fromDomain),
             correctionEnabled = settings.correctionEnabled,
             correctionFeatureEnabled = settings.correctionFeatureEnabled,
+            bassMillibel = settings.bassMillibel,
+            trebleMillibel = settings.trebleMillibel,
+            balance = settings.balance,
         )
     }
 }

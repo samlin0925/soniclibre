@@ -73,6 +73,18 @@
     <string name="effect_virtualizer">Virtualizador</string>
     <string name="effect_virtualizer_unsupported">No compatible con este dispositivo</string>
     <string name="effect_virtualizer_hint">Funciona mejor con auriculares</string>
+    <string name="tone_title">Tono y balance</string>
+    <string name="tone_hint">No cambia al cambiar de preajuste</string>
+    <string name="tone_bass">Graves</string>
+    <string name="tone_treble">Agudos</string>
+    <string name="balance">Balance</string>
+    <string name="balance_center">Centro</string>
+    <string name="balance_left">Izquierda %1$d</string>
+    <string name="balance_right">Derecha %1$d</string>
+    <string name="balance_left_short">I %1$d</string>
+    <string name="balance_right_short">D %1$d</string>
+    <string name="balance_unsupported">No disponible con este motor de ecualizador o con salida mono</string>
+    <string name="tone_reset">Restablecer</string>
 
     <!-- Presets -->
     <string name="preset_label">Preajuste</string>

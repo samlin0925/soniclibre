@@ -105,6 +105,22 @@ class FakeAudioEffectsRepository(
         state.value = state.value.copy(correctionEnabled = enabled)
     }
 
+    override fun setBass(millibel: Int) {
+        state.value = state.value.copy(bassMillibel = millibel)
+    }
+
+    override fun setTreble(millibel: Int) {
+        state.value = state.value.copy(trebleMillibel = millibel)
+    }
+
+    override fun setBalance(balance: Int) {
+        state.value = state.value.copy(balance = balance)
+    }
+
+    override fun resetToneAndBalance() {
+        state.value = state.value.copy(bassMillibel = 0, trebleMillibel = 0, balance = 0)
+    }
+
     override fun setOutputProfilesEnabled(enabled: Boolean) {
         state.value = state.value.copy(outputProfilesEnabled = enabled)
     }

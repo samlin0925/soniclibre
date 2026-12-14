@@ -73,6 +73,7 @@ import com.soniclibre.app.ui.equalizer.PreampSlider
 import com.soniclibre.app.ui.equalizer.bandEditMessage
 import kotlinx.coroutines.delay
 import com.soniclibre.app.ui.equalizer.StrengthEffectCard
+import com.soniclibre.app.ui.equalizer.ToneBalanceCard
 import com.soniclibre.app.ui.theme.SonicLibreTheme
 
 /**
@@ -278,6 +279,14 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
                     enabled = controllable,
                     modifier = Modifier.align(Alignment.End),
                 ) { Text(stringResource(R.string.eq_reset)) }
+                ToneBalanceCard(
+                    effects = effects,
+                    controllable = controllable,
+                    onBassChange = viewModel::setBass,
+                    onTrebleChange = viewModel::setTreble,
+                    onBalanceChange = viewModel::setBalance,
+                    onReset = viewModel::resetToneAndBalance,
+                )
                 StrengthEffectCard(
                     title = stringResource(R.string.effect_bass_boost),
                     unsupportedText = stringResource(R.string.effect_bass_boost_unsupported),

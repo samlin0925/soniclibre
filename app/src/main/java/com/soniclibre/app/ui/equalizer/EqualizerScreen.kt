@@ -246,7 +246,7 @@ private fun BandsCard(state: EqualizerUiState, viewModel: EqualizerViewModel, sh
     }
 }
 
-/** Advanced values, Bass Boost and Virtualizer. */
+/** Advanced values, tone and balance, headphone correction, Bass Boost and Virtualizer. */
 @Composable
 private fun EffectCards(state: EqualizerUiState, viewModel: EqualizerViewModel) {
     val effects = state.effects
@@ -257,6 +257,16 @@ private fun EffectCards(state: EqualizerUiState, viewModel: EqualizerViewModel) 
             onBandCountChange = viewModel::setBandCount,
             onPreampChange = viewModel::setPreamp,
             onLimiterChange = viewModel::setLimiterEnabled,
+        )
+    }
+    if (effects.engine != null && effects.bands.isNotEmpty()) {
+        ToneBalanceCard(
+            effects = effects,
+            controllable = state.canAdjust && effects.equalizerEnabled,
+            onBassChange = viewModel::setBass,
+            onTrebleChange = viewModel::setTreble,
+            onBalanceChange = viewModel::setBalance,
+            onReset = viewModel::resetToneAndBalance,
         )
     }
     // Optional: only when turned on in Settings (many people play on a speaker, no headphones).

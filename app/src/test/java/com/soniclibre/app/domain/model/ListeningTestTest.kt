@@ -35,6 +35,9 @@ class ListeningTestTest {
         bassBoostEnabled = true,
         bassBoostStrength = 500,
         virtualizerEnabled = true,
+        bassMillibel = 600,
+        trebleMillibel = -300,
+        balance = 50,
     )
 
     @Test
@@ -54,6 +57,7 @@ class ListeningTestTest {
         assertTrue(s.limiterEnabled)
         assertFalse(s.bassBoostEnabled)
         assertFalse(s.virtualizerEnabled)
+        assertTrue(s.isToneNeutral)
     }
 
     @Test

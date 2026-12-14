@@ -5,15 +5,16 @@ package com.soniclibre.app.audio
 
 import android.media.audiofx.Equalizer
 import com.soniclibre.app.domain.model.EffectSettings
-import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.EqualizerCapabilities
+import com.soniclibre.app.domain.model.PostEq
 
 /**
  * Fallback engine on the legacy [Equalizer] effect (API 26-27, or when `DynamicsProcessing` is
  * unavailable). Band count, center frequencies and gain range come entirely from the device.
- * No preamp or limiter. A headphone correction is folded into the device bands (sampled at their
- * centers, shifted by its preamp), which follows it only roughly with few bands.
+ * No preamp, limiter or balance. The headphone correction and the bass / treble shelves are folded
+ * into the device bands (sampled at their centers, shifted by the correction preamp), which follows
+ * them only roughly with few bands.
  */
 internal class EqualizerEngine(private val newAudioSessionId: () -> Int) : EqEngine {
     override val type = EqEngineType.Equalizer
@@ -48,11 +49,11 @@ internal class EqualizerEngine(private val newAudioSessionId: () -> Int) : EqEng
         /** User levels as last set; the effect holds them plus [offsets]. */
         private val levels = IntArray(capabilities.bandCount)
 
-        /** Correction per band (millibels, preamp included); null without a correction. */
+        /** Correction and tone per band (millibels, preamp included); null when there is none. */
         private var offsets: List<Int>? = null
 
         override fun applyAll(settings: EffectSettings) {
-            offsets = correctionOffsets(settings.activeCorrection)
+            offsets = postEqOffsets(settings.postEq)
             settings.bandLevels.forEachIndexed { band, level -> setBandLevel(band, level) }
             eq.enabled = settings.equalizerEnabled
         }
@@ -66,20 +67,28 @@ internal class EqualizerEngine(private val newAudioSessionId: () -> Int) : EqEng
         }
 
         // Some devices round to their own step (the Xiaomi 14T Pro stores whole dB). With a
-        // correction the effect holds the sum, so the user's levels are shown as set.
+        // correction or tone the effect holds the sum, so the user's levels are shown as set.
         override fun readBandLevels(): List<Int>? = if (offsets != null) {
             null
         } else {
             (0 until capabilities.bandCount).map { eq.getBandLevel(it.toShort()).toInt() }
         }
 
-        override fun setCorrection(correction: HeadphoneCorrection?) {
-            offsets = correctionOffsets(correction)
+        override fun setPostEq(postEq: PostEq) {
+            offsets = postEqOffsets(postEq)
             levels.forEachIndexed { band, level -> setBandLevel(band, level) }
         }
 
-        private fun correctionOffsets(correction: HeadphoneCorrection?): List<Int>? =
-            correction?.levelsMillibel(capabilities.centerFrequenciesHz)?.map { it + correction.preampMillibel }
+        private fun postEqOffsets(postEq: PostEq): List<Int>? = if (postEq.isFlat) {
+            null
+        } else {
+            postEq.levelsMillibel(capabilities.centerFrequenciesHz).map { it + postEq.preampMillibel }
+        }
+
+        // One gain for all channels only.
+        override val supportsBalance = false
+
+        override fun setBalance(balance: Int) = Unit
 
         override fun setPreamp(millibel: Int) = Unit
 

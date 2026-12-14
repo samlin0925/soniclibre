@@ -5,9 +5,9 @@ package com.soniclibre.app.audio
 
 import android.media.audiofx.AudioEffect
 import com.soniclibre.app.domain.model.EffectSettings
-import com.soniclibre.app.domain.model.HeadphoneCorrection
 import com.soniclibre.app.domain.model.EqEngineType
 import com.soniclibre.app.domain.model.EqualizerCapabilities
+import com.soniclibre.app.domain.model.PostEq
 
 /**
  * An equalizer implementation. [AudioEffectController] only talks to this interface, so it does
@@ -61,10 +61,19 @@ internal interface EqEffect {
     fun setPreamp(millibel: Int)
 
     /**
-     * Headphone correction after the user's EQ, with its preamp; null removes it. Engines without
-     * a correction stage fold it into their bands.
+     * The stage after the user's EQ (headphone correction with its preamp, bass and treble).
+     * Engines without a separate stage fold it into their bands.
      */
-    fun setCorrection(correction: HeadphoneCorrection?)
+    fun setPostEq(postEq: PostEq)
+
+    /**
+     * True when this instance can set the left and right levels separately: the engine supports
+     * it and the effect has at least two channels.
+     */
+    val supportsBalance: Boolean
+
+    /** Left / right balance ([com.soniclibre.app.domain.model.ToneControls.BALANCE_RANGE]); no-op when unsupported. */
+    fun setBalance(balance: Int)
 
     /** No-op on engines without a limiter. */
     fun setLimiterEnabled(enabled: Boolean)

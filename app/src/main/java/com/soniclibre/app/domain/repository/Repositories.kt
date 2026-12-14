@@ -103,6 +103,17 @@ interface AudioEffectsRepository {
     /** Replaces only the current correction's [CorrectionSource] (e.g. a re-import found no change); the sound is untouched. */
     fun setCorrectionSource(source: CorrectionSource)
 
+    /** Bass / treble shelf levels, clamped to [com.soniclibre.app.domain.model.ToneControls.LEVEL_RANGE_MILLIBEL]. */
+    fun setBass(millibel: Int)
+
+    fun setTreble(millibel: Int)
+
+    /** Left / right balance, clamped to [com.soniclibre.app.domain.model.ToneControls.BALANCE_RANGE]. */
+    fun setBalance(balance: Int)
+
+    /** Bass, treble and balance back to neutral. */
+    fun resetToneAndBalance()
+
     /** "Remember the EQ for each output device"; see OutputProfiles. */
     fun setOutputProfilesEnabled(enabled: Boolean)
 

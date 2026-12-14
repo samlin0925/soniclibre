@@ -73,6 +73,18 @@
     <string name="effect_virtualizer">Virtualizador</string>
     <string name="effect_virtualizer_unsupported">Não compatível com este dispositivo</string>
     <string name="effect_virtualizer_hint">Funciona melhor com fones de ouvido</string>
+    <string name="tone_title">Tom e balanço</string>
+    <string name="tone_hint">Não muda ao trocar de predefinição</string>
+    <string name="tone_bass">Graves</string>
+    <string name="tone_treble">Agudos</string>
+    <string name="balance">Balanço</string>
+    <string name="balance_center">Centro</string>
+    <string name="balance_left">Esquerda %1$d</string>
+    <string name="balance_right">Direita %1$d</string>
+    <string name="balance_left_short">E %1$d</string>
+    <string name="balance_right_short">D %1$d</string>
+    <string name="balance_unsupported">Indisponível com este mecanismo de equalizador ou saída mono</string>
+    <string name="tone_reset">Redefinir</string>
 
     <!-- Presets -->
     <string name="preset_label">Predefinição</string>

@@ -6,7 +6,7 @@ Pas de publicité, pas d’achats intégrés, pas de compte, pas d’autorisatio
 
 <ul>
 <li><b>Tout l’audio d’abord.</b> Si l’appareil le permet, SonicLibre applique l’égaliseur à la sortie audio globale ; sinon, il l’applique aux applis qui signalent leur session audio. Il indique toujours où l’EQ est réellement appliqué.</li>
-<li><b>Égaliseur :</b> 5 ou 10 bandes (DynamicsProcessing sous Android 9 et versions ultérieures, l’Equalizer de l’appareil sous Android 8), préampli, limiteur et, si l’appareil les prend en charge, amplification des basses et virtualiseur.</li>
+<li><b>Égaliseur :</b> 5 ou 10 bandes (DynamicsProcessing sous Android 9 et versions ultérieures, l’Equalizer de l’appareil sous Android 8), préampli, limiteur, graves et aigus, balance gauche/droite et, si l’appareil les prend en charge, amplification des basses et virtualiseur.</li>
 <li><b>Préréglages :</b> courbes intégrées, préréglages personnalisés, import et export au format JSON.</li>
 <li><b>Correction du casque</b> (facultatif) : importez le fichier AutoEq de votre casque ; il est appliqué après votre égaliseur. SonicLibre n’intègre aucune donnée AutoEq et ne télécharge rien.</li>
 <li><b>EQ pour chaque sortie audio</b> (facultatif) : casques Bluetooth et filaires, audio USB et haut-parleur gardent chacun leur propre EQ.</li>

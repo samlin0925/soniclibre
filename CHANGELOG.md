@@ -8,6 +8,10 @@ The release workflow copies the section for each version into the GitHub Release
 
 ## [Unreleased]
 
+### Added
+
+- Bass and treble controls (±12 dB shelves) and left/right balance, in a new "Tone and balance" card on the Equalizer screen and under "Adjust (dB)" in the floating panel. They work on top of the band curve, so switching presets leaves them as they are, and with "Remember EQ for each output device" each device keeps its own. Balance needs the dynamics processing engine (Android 9 and later) and a stereo output; with the device's own equalizer, bass and treble are folded into its bands, which follows them only roughly.
+
 ### Changed
 
 - The floating panel no longer has a "Hide button" action, which was easy to tap by accident and then had to be turned back on in Settings. Closing the panel always keeps the floating button. To hide the button, drag it onto the ✕ at the bottom of the screen, or use the notification or Settings.

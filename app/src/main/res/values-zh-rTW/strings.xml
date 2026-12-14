@@ -69,6 +69,18 @@
     <string name="effect_virtualizer">虛擬環繞</string>
     <string name="effect_virtualizer_unsupported">這部裝置不支援</string>
     <string name="effect_virtualizer_hint">搭配耳機效果最佳</string>
+    <string name="tone_title">音調與平衡</string>
+    <string name="tone_hint">切換音效時維持不變</string>
+    <string name="tone_bass">低音</string>
+    <string name="tone_treble">高音</string>
+    <string name="balance">左右平衡</string>
+    <string name="balance_center">置中</string>
+    <string name="balance_left">左 %1$d</string>
+    <string name="balance_right">右 %1$d</string>
+    <string name="balance_left_short">左 %1$d</string>
+    <string name="balance_right_short">右 %1$d</string>
+    <string name="balance_unsupported">目前的等化器引擎或單聲道輸出無法使用</string>
+    <string name="tone_reset">重設</string>
 
     <!-- Presets -->
     <string name="preset_label">音效</string>

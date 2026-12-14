@@ -407,18 +407,35 @@ class AudioEffectController(
     override fun setHeadphoneCorrection(correction: HeadphoneCorrection?) =
         // Importing a file means the user wants the feature, e.g. a file opened from the browser.
         update({ copy(correction = correction, correctionEnabled = true, correctionFeatureEnabled = correctionFeatureEnabled || correction != null) }) {
-            it.eq?.setCorrection(settings.activeCorrection)
+            it.eq?.setPostEq(settings.postEq)
         }
 
     override fun setCorrectionFeatureEnabled(enabled: Boolean) = update({ copy(correctionFeatureEnabled = enabled) }) {
-        it.eq?.setCorrection(settings.activeCorrection)
+        it.eq?.setPostEq(settings.postEq)
     }
 
     override fun setCorrectionSource(source: CorrectionSource) =
         update({ copy(correction = correction?.copy(source = source)) }) {}
 
     override fun setCorrectionEnabled(enabled: Boolean) = update({ copy(correctionEnabled = enabled) }) {
-        it.eq?.setCorrection(settings.activeCorrection)
+        it.eq?.setPostEq(settings.postEq)
+    }
+
+    override fun setBass(millibel: Int) = update({ withBass(millibel) }) {
+        it.eq?.setPostEq(settings.postEq)
+    }
+
+    override fun setTreble(millibel: Int) = update({ withTreble(millibel) }) {
+        it.eq?.setPostEq(settings.postEq)
+    }
+
+    override fun setBalance(balance: Int) = update({ withBalance(balance) }) {
+        it.eq?.setBalance(settings.balance)
+    }
+
+    override fun resetToneAndBalance() = update({ withToneReset() }) {
+        it.eq?.setPostEq(settings.postEq)
+        it.eq?.setBalance(settings.balance)
     }
 
     override fun setOutputProfilesEnabled(enabled: Boolean) {
@@ -877,6 +894,11 @@ class AudioEffectController(
             preampRangeMillibel = caps?.preampRangeMillibel,
             limiterSupported = caps?.supportsLimiter == true,
             limiterEnabled = settings.limiterEnabled,
+            bassMillibel = settings.bassMillibel,
+            trebleMillibel = settings.trebleMillibel,
+            balance = settings.balance,
+            // Like Bass Boost: the live effects decide once attached (a mono output has no balance).
+            balanceSupported = if (attached) targets.any { it.eq?.supportsBalance == true } else caps?.supportsBalance == true,
             sessions = connected,
             connectionMode = settings.connectionMode,
             effectTarget = target,

@@ -82,6 +82,16 @@ class StoredModelsTest {
     }
 
     @Test
+    fun eqState_toneMissingInOldFilesIsNeutral_andOutOfRangeIsClamped() {
+        val old = StorageJson.decodeFromString(StoredEqState.serializer(), """{"schemaVersion":1}""").toDomain()
+        assertTrue(old.isToneNeutral)
+        val wild = StoredEqState(bassMillibel = 5_000, trebleMillibel = -5_000, balance = 400).toDomain()
+        assertEquals(1_200, wild.bassMillibel)
+        assertEquals(-1_200, wild.trebleMillibel)
+        assertEquals(100, wild.balance)
+    }
+
+    @Test
     fun presets_roundTripInOrder() {
         val presets = listOf(
             Preset.Custom("custom.a", "A", PresetCurve(listOf(60, 1_000), listOf(300, -200), -100)),

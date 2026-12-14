@@ -35,6 +35,8 @@ data class EqualizerCapabilities(
     /** Null when the engine has no preamp. */
     val preampRangeMillibel: IntRange? = null,
     val supportsLimiter: Boolean = false,
+    /** True when the engine can set each channel's level (left / right balance). */
+    val supportsBalance: Boolean = false,
 ) {
     val bandCount: Int get() = centerFrequenciesHz.size
 
@@ -88,6 +90,7 @@ object DynamicsProcessingLayout {
         bandCountOptions = BAND_COUNT_OPTIONS,
         preampRangeMillibel = PREAMP_RANGE_MILLIBEL,
         supportsLimiter = true,
+        supportsBalance = true,
     )
 
     /**

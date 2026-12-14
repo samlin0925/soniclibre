@@ -90,6 +90,17 @@ The numbers in the pictures match this table:
 - **Virtualizer** makes the sound feel wider and **works best with headphones**.
 - When the device does not support them, they show "Not supported on this device". They are not part of presets, so switching presets leaves them as they are.
 
+### Tone and balance
+
+The **Tone and balance** card works like the knobs on an amplifier, on top of the band curve:
+
+- **Bass** and **Treble** raise or lower the low and high end by up to 12 dB, in 0.5 dB steps. Bass mostly acts below about 150 Hz, treble above about 6 kHz, so voices stay as they are.
+- **Balance** turns the other side down: drag towards **L** or **R**. All the way to one side silences the other.
+- **Reset** puts all three back to the middle.
+- They are not part of presets, so switching presets leaves them as they are.
+- Balance needs a stereo output and the dynamics processing engine (Android 9 and later). Otherwise the card says it is not available. With the device's own equalizer, bass and treble are folded into its few bands, so they follow less precisely.
+- Large boosts can distort; lower the **preamp** or keep the **limiter** on.
+
 ## Presets
 
 Tap **Presets** in the bottom (or side) navigation.
@@ -165,6 +176,7 @@ Good to know:
 
 - Band curve, preamp and selected preset
 - Bass Boost and Virtualizer
+- Bass, treble and balance
 - Headphone correction
 
 SonicLibre switches automatically when the output changes, and the Equalizer screen shows **Output:** with the current device. The first time you use a device, it starts with the settings you had before the switch; from then on, changes you make on that device belong to it.
@@ -191,7 +203,7 @@ The floating button stays on top of other apps, so you can change presets or fin
 
 - **Tap** the button to open the quick panel: the equalizer switch and the current preset.
 - **To change preset**, tap the button that shows the current preset name. A list opens inside the panel with the current preset ticked, and closes after you choose. The name ends with "(modified)" after you adjust bands by hand. Presets cannot be changed while the equalizer is off.
-- Tap **Adjust (dB)** for the preamp, bands, Bass Boost and Virtualizer.
+- Tap **Adjust (dB)** for the preamp, bands, tone and balance, Bass Boost and Virtualizer.
 - Tap ✕, tap outside the panel or press Back to close it. The floating button stays on screen.
 - **Drag** the button to move it anywhere along the left or right edge. It remembers the position.
 

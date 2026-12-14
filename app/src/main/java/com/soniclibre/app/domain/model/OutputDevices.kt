@@ -59,7 +59,7 @@ private val OUTPUT_PRIORITY = listOf(
 
 /**
  * The part of [EffectSettings] each output device keeps for itself: the curve, preamp, preset,
- * Bass Boost / Virtualizer and headphone correction. The EQ switch, limiter, band count, engine and
+ * Bass Boost / Virtualizer, headphone correction, tone controls and balance. The EQ switch, limiter, band count, engine and
  * connection mode stay global.
  */
 data class DeviceEq(
@@ -74,6 +74,9 @@ data class DeviceEq(
     val virtualizerStrength: Int,
     val correction: HeadphoneCorrection?,
     val correctionEnabled: Boolean,
+    val bassMillibel: Int = 0,
+    val trebleMillibel: Int = 0,
+    val balance: Int = 0,
 )
 
 fun EffectSettings.deviceEq() = DeviceEq(
@@ -88,6 +91,9 @@ fun EffectSettings.deviceEq() = DeviceEq(
     virtualizerStrength = virtualizerStrength,
     correction = correction,
     correctionEnabled = correctionEnabled,
+    bassMillibel = bassMillibel,
+    trebleMillibel = trebleMillibel,
+    balance = balance,
 )
 
 /** Takes over [eq]; the caller fits the curve to the active engine. */
@@ -102,6 +108,7 @@ fun EffectSettings.withDeviceEq(eq: DeviceEq): EffectSettings = copy(
     correction = eq.correction,
     correctionEnabled = eq.correctionEnabled,
 ).withBassBoostStrength(eq.bassBoostStrength).withVirtualizerStrength(eq.virtualizerStrength)
+    .withBass(eq.bassMillibel).withTreble(eq.trebleMillibel).withBalance(eq.balance)
 
 data class SavedOutput(val device: OutputDevice, val eq: DeviceEq)
 

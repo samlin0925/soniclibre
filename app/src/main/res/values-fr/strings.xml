@@ -73,6 +73,18 @@
     <string name="effect_virtualizer">Virtualiseur</string>
     <string name="effect_virtualizer_unsupported">Non pris en charge sur cet appareil</string>
     <string name="effect_virtualizer_hint">Fonctionne mieux avec un casque</string>
+    <string name="tone_title">Tonalité et balance</string>
+    <string name="tone_hint">Ne change pas quand vous changez de préréglage</string>
+    <string name="tone_bass">Graves</string>
+    <string name="tone_treble">Aigus</string>
+    <string name="balance">Balance</string>
+    <string name="balance_center">Centre</string>
+    <string name="balance_left">Gauche %1$d</string>
+    <string name="balance_right">Droite %1$d</string>
+    <string name="balance_left_short">G %1$d</string>
+    <string name="balance_right_short">D %1$d</string>
+    <string name="balance_unsupported">Indisponible avec ce moteur d\'égaliseur ou une sortie mono</string>
+    <string name="tone_reset">Réinitialiser</string>
 
     <!-- Presets -->
     <string name="preset_label">Préréglage</string>

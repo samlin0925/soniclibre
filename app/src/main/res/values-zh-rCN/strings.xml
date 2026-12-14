@@ -69,6 +69,18 @@
     <string name="effect_virtualizer">虚拟环绕</string>
     <string name="effect_virtualizer_unsupported">此设备不支持</string>
     <string name="effect_virtualizer_hint">佩戴耳机时效果最佳</string>
+    <string name="tone_title">音调与平衡</string>
+    <string name="tone_hint">切换预设时保持不变</string>
+    <string name="tone_bass">低音</string>
+    <string name="tone_treble">高音</string>
+    <string name="balance">左右平衡</string>
+    <string name="balance_center">居中</string>
+    <string name="balance_left">左 %1$d</string>
+    <string name="balance_right">右 %1$d</string>
+    <string name="balance_left_short">左 %1$d</string>
+    <string name="balance_right_short">右 %1$d</string>
+    <string name="balance_unsupported">当前的均衡器引擎或单声道输出无法使用</string>
+    <string name="tone_reset">重置</string>
 
     <!-- Presets -->
     <string name="preset_label">预设</string>

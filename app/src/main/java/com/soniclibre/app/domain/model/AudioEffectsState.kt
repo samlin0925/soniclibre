@@ -100,7 +100,15 @@ data class AudioEffectsState(
     val outputProfilesEnabled: Boolean = false,
     /** Output devices with saved EQ, not counting the current one. */
     val otherSavedOutputs: Int = 0,
+    /** Tone controls; available whenever the band layout is known (see [ToneControls]). */
+    val bassMillibel: Int = 0,
+    val trebleMillibel: Int = 0,
+    val balance: Int = 0,
+    /** False with the legacy Equalizer engine or a mono output. */
+    val balanceSupported: Boolean = false,
 ) {
+    val isToneNeutral: Boolean get() = bassMillibel == 0 && trebleMillibel == 0 && balance == 0
+
     companion object {
         val Disconnected = AudioEffectsState(
             status = EffectStatus.Stopped,

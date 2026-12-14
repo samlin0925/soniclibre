@@ -28,6 +28,9 @@ class OutputDevicesTest {
         bassBoostEnabled = true,
         bassBoostStrength = 500,
         correction = correction,
+        bassMillibel = 600,
+        trebleMillibel = -150,
+        balance = 30,
     )
 
     @Test
@@ -83,6 +86,8 @@ class OutputDevicesTest {
         change = profiles.onOutputChanged(buds, change.settings)
         assertEquals(budsSettings.deviceEq(), change.settings.deviceEq())
         assertEquals(correction, change.settings.correction)
+        assertEquals(600, change.settings.bassMillibel)
+        assertEquals(30, change.settings.balance)
         assertEquals(1, change.profiles.otherSavedCount)
     }
 

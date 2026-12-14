@@ -6,7 +6,7 @@ No ads, no in-app purchases, no account, no internet permission, and it does not
 
 <ul>
 <li><b>All audio first.</b> SonicLibre applies the equalizer to the device's global output when the device supports it, and falls back to apps that announce their audio session when it does not. It always shows where the EQ is actually applied.</li>
-<li><b>Equalizer:</b> 5 or 10 bands (DynamicsProcessing on Android 9 and later, the device's Equalizer on Android 8), preamp, limiter, Bass Boost and Virtualizer where the device supports them.</li>
+<li><b>Equalizer:</b> 5 or 10 bands (DynamicsProcessing on Android 9 and later, the device's Equalizer on Android 8), preamp, limiter, bass and treble, left/right balance, Bass Boost and Virtualizer where the device supports them.</li>
 <li><b>Presets:</b> built-in curves, your own presets, and JSON import and export.</li>
 <li><b>Headphone correction</b> (optional): import the AutoEq file for your headphones; it is applied after your EQ. SonicLibre bundles no AutoEq data and downloads nothing.</li>
 <li><b>EQ for each output device</b> (optional): Bluetooth and wired headphones, USB audio and the speaker each keep their own EQ.</li>

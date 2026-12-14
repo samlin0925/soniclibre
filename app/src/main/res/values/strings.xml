@@ -72,6 +72,18 @@
     <string name="effect_virtualizer">Virtualizer</string>
     <string name="effect_virtualizer_unsupported">Not supported on this device</string>
     <string name="effect_virtualizer_hint">Works best with headphones</string>
+    <string name="tone_title">Tone and balance</string>
+    <string name="tone_hint">Stays the same when you switch presets</string>
+    <string name="tone_bass">Bass</string>
+    <string name="tone_treble">Treble</string>
+    <string name="balance">Balance</string>
+    <string name="balance_center">Center</string>
+    <string name="balance_left">Left %1$d</string>
+    <string name="balance_right">Right %1$d</string>
+    <string name="balance_left_short">L %1$d</string>
+    <string name="balance_right_short">R %1$d</string>
+    <string name="balance_unsupported">Not available with this equalizer engine or a mono output</string>
+    <string name="tone_reset">Reset</string>
 
     <!-- Presets -->
     <string name="preset_label">Preset</string>

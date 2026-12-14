@@ -20,6 +20,9 @@
 | Bass Boost (effect) | 低音增強 | 低音增强 | 低音ブースト | 베이스 부스트 | Refuerzo de graves | Amplification des basses | Bassverstärkung | Reforço de graves |
 | Virtualizer | 虛擬環繞 | 虚拟环绕 | バーチャライザー | 버추얼라이저 | Virtualizador | Virtualiseur | Virtualizer | Virtualizador |
 | Dynamics processing | 動態處理 | 动态处理 | ダイナミクス処理 | 다이내믹스 프로세싱 | Procesamiento dinámico | Traitement dynamique | Dynamikverarbeitung | Processamento dinâmico |
+| Bass (tone control) | 低音 | 低音 | 低音 | 저음 | Graves | Graves | Bass | Graves |
+| Treble (tone control) | 高音 | 高音 | 高音 | 고음 | Agudos | Aigus | Höhen | Agudos |
+| Balance (left/right) | 左右平衡 | 左右平衡 | 左右バランス | 좌우 밸런스 | Balance | Balance | Balance | Balanço |
 | Engine | 引擎 | 引擎 | エンジン | 엔진 | Motor | Moteur | Engine | Mecanismo |
 | Gain | 增益 | 增益 | ゲイン | 게인 | Ganancia | Gain | Verstärkung | Ganho |
 | Floating panel | 浮動面板 | 悬浮面板 | フローティングパネル | 플로팅 패널 | Panel flotante | Panneau flottant | Schwebendes Bedienfeld | Painel flutuante |

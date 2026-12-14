@@ -69,6 +69,18 @@
     <string name="effect_virtualizer">버추얼라이저</string>
     <string name="effect_virtualizer_unsupported">이 기기에서 지원되지 않음</string>
     <string name="effect_virtualizer_hint">헤드폰에서 가장 효과적입니다</string>
+    <string name="tone_title">톤 및 밸런스</string>
+    <string name="tone_hint">프리셋을 바꿔도 그대로 유지됩니다</string>
+    <string name="tone_bass">저음</string>
+    <string name="tone_treble">고음</string>
+    <string name="balance">좌우 밸런스</string>
+    <string name="balance_center">가운데</string>
+    <string name="balance_left">왼쪽 %1$d</string>
+    <string name="balance_right">오른쪽 %1$d</string>
+    <string name="balance_left_short">L %1$d</string>
+    <string name="balance_right_short">R %1$d</string>
+    <string name="balance_unsupported">현재 이퀄라이저 엔진 또는 모노 출력에서는 사용할 수 없음</string>
+    <string name="tone_reset">초기화</string>
 
     <!-- Presets -->
     <string name="preset_label">프리셋</string>

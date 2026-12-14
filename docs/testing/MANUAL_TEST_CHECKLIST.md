@@ -51,6 +51,10 @@ adb logcat -s SonicLibre                        # App 記錄（debug 版有詳�
 - [ ] DynamicsProcessing：5 段與 10 段切換後曲線大致保持；前級增益改變整體音量；限幅器開啟時大幅提升不會破音
 - [ ] Developer tools 強制切換 Equalizer 引擎 → `audio_flinger` 中 DynamicsProcessing 釋放、Equalizer ACTIVE，聲音仍正確；切回自動
 - [ ] Bass Boost、Virtualizer 開關與強度（裝置支援時）；不支援時 UI 顯示不支援
+- [ ] 音調與平衡：低音 ±12 dB 時 60 Hz 測試訊號明顯變大／變小、1 kHz 幾乎不變；高音同理用 10 kHz；切換預設、重設頻段時三項不變；「重設」回到中間
+- [ ] 左右平衡（耳機）：往左拖右耳變小聲、拖到底右耳無聲；往右相反；置中兩耳相同；全域與廣播後備模式都要測；EQ 總開關關閉時平衡也旁路
+- [ ] Developer tools 強制 Equalizer 引擎 → 平衡顯示無法使用；低音／高音仍改變聲音（疊加到裝置頻段）
+- [ ] 聆聽測試期間低音／高音／平衡暫停，結束後恢復
 - [ ] 內建預設逐一切換，聲音符合名稱；記錄需要微調的曲線（06 要求）
 - [ ] 記錄裝置的 EQ 引擎、Equalizer 頻段數、增益範圍、BassBoost／Virtualizer 支援（填入 `TEST_REPORT.md` 裝置矩陣）
 
@@ -75,7 +79,7 @@ adb logcat -s SonicLibre                        # App 記錄（debug 版有詳�
 - [ ] 權限：未授權時開啟 → 前往系統設定；授權後面板出現；拒絕時說明原因
 - [ ] 拖曳、放開後吸附左右邊緣；點按展開，點面板外或返回鍵收合
 - [ ] 預設選擇器：按鈕顯示目前預設（手動調整後加「（已修改）」）；展開清單時目前預設打勾且看得到；選擇後收合並套用；重開面板時為收合；EQ 關閉時不可按；大字體、TalkBack、很多自訂預設時可捲動
-- [ ] 展開「Adjust (dB)」→ 前級增益、所有頻段、Bass Boost／Virtualizer 可調，與主畫面同步
+- [ ] 展開「Adjust (dB)」→ 前級增益、所有頻段、音調與平衡、Bass Boost／Virtualizer 可調，與主畫面同步
 - [ ] 拖曳時下方中央出現移除區 → 拖入時吸附、放大並有觸覺回饋；拖出後恢復；放開後關閉並顯示 Toast
 - [ ] 移除區顯示時，不會攔截下層 App 的觸控
 - [ ] 關閉後從通知或 Settings 再開啟 → 按鈕回到拖曳前的位置
@@ -103,7 +107,7 @@ adb logcat -s SonicLibre                        # App 記錄（debug 版有詳�
 
 ## 9. 資料保存與預設
 
-- [ ] 調整 EQ 開關、曲線、前級增益、限幅器、頻段數、Bass Boost、Virtualizer、選擇的預設、主題、Dynamic Color、浮動面板與按鈕位置 → 重開 App、強制停止、重開機後全部還原並實際套用（聽）
+- [ ] 調整 EQ 開關、曲線、前級增益、限幅器、頻段數、低音、高音、左右平衡、Bass Boost、Virtualizer、選擇的預設、主題、Dynamic Color、浮動面板與按鈕位置 → 重開 App、強制停止、重開機後全部還原並實際套用（聽）
 - [ ] 自訂預設：建立、重新命名、以目前 EQ 更新、刪除＋復原 → 重開後仍在
 - [ ] 匯出全部自訂預設到「下載」資料夾與 Google Drive → 檔案可開啟、內容為 JSON
 - [ ] 匯出清單：預設全選、全選／全不選、部分勾選 → 檔案只含勾選的預設；沒有勾選時兩個按鈕不可按
@@ -181,7 +185,7 @@ adb logcat -s SonicLibre                        # App 記錄（debug 版有詳�
 ### 依輸出裝置記住 EQ
 
 - [ ] Settings → Audio 開啟「Remember EQ for each output device」→ 摘要顯示「目前：」裝置；主畫面出現「輸出：」行；關閉後兩者消失
-- [ ] 喇叭、有線耳機、USB 音訊、兩副不同藍牙耳機之間切換 → 各自的曲線、前級增益、音效、Bass Boost／Virtualizer、校正自動載入（聽）
+- [ ] 喇叭、有線耳機、USB 音訊、兩副不同藍牙耳機之間切換 → 各自的曲線、前級增益、音效、Bass Boost／Virtualizer、低音／高音／平衡、校正自動載入（聽）
 - [ ] 第一次連接的新裝置沿用切換前的設定；之後的修改只屬於該裝置
 - [ ] EQ 總開關、限幅器、頻段數、「Apply to」切換裝置後維持不變
 - [ ] 路由切換後全域 session 0 效果仍生效（聽，`audio_flinger` 確認 ACTIVE）

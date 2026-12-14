@@ -29,7 +29,8 @@ object ListeningTest {
 
     /**
      * Effect settings for one phase, based on [base] fitted to [capabilities]. Both phases enable
-     * the EQ and the limiter and turn Bass Boost / Virtualizer off, so only the EQ curve differs.
+     * the EQ and the limiter and turn Bass Boost / Virtualizer, the headphone correction and the tone
+     * controls off and center the balance, so only the EQ curve differs.
      * The boosted phase raises the low bands (at least the lowest band, if every band is above
      * [BOOST_MAX_HZ]); the flat phase is 0 dB everywhere.
      */
@@ -52,6 +53,9 @@ object ListeningTest {
             bassBoostEnabled = false,
             virtualizerEnabled = false,
             correctionEnabled = false,
+            bassMillibel = 0,
+            trebleMillibel = 0,
+            balance = 0,
         )
     }
 }

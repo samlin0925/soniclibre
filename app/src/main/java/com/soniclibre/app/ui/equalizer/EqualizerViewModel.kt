@@ -154,6 +154,14 @@ class EqualizerViewModel(
 
     fun setVirtualizerStrength(strength: Int) = effects.setVirtualizerStrength(strength)
 
+    fun setBass(millibel: Int) = effects.setBass(millibel)
+
+    fun setTreble(millibel: Int) = effects.setTreble(millibel)
+
+    fun setBalance(balance: Int) = effects.setBalance(balance)
+
+    fun resetToneAndBalance() = effects.resetToneAndBalance()
+
     fun selectPreset(presetId: String) {
         val preset = presetRepository.presets.value.firstOrNull { it.id == presetId } ?: return
         clearPendingEdits()

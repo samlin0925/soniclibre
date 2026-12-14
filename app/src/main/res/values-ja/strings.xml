@@ -69,6 +69,18 @@
     <string name="effect_virtualizer">バーチャライザー</string>
     <string name="effect_virtualizer_unsupported">このデバイスでは非対応</string>
     <string name="effect_virtualizer_hint">ヘッドホンで最も効果的です</string>
+    <string name="tone_title">トーンとバランス</string>
+    <string name="tone_hint">プリセットを切り替えても変わりません</string>
+    <string name="tone_bass">低音</string>
+    <string name="tone_treble">高音</string>
+    <string name="balance">左右バランス</string>
+    <string name="balance_center">中央</string>
+    <string name="balance_left">左 %1$d</string>
+    <string name="balance_right">右 %1$d</string>
+    <string name="balance_left_short">L %1$d</string>
+    <string name="balance_right_short">R %1$d</string>
+    <string name="balance_unsupported">現在のイコライザーエンジンまたはモノラル出力では使用できません</string>
+    <string name="tone_reset">リセット</string>
 
     <!-- Presets -->
     <string name="preset_label">プリセット</string>
