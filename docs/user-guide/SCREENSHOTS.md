@@ -33,6 +33,8 @@
 
 `fastlane/metadata/android/{en-US,zh-TW}/images/phoneScreenshots/1～5.png` 直接使用同一批原始截圖（不裁切、不標註）：1 `eq-top`、2 `eq-bottom`、3 `presets-list`、4 `listening-1`、5 `car`。桌面類截圖（浮動面板、小工具）背景有其他 App 的圖示，通知截圖是系統通知欄，都不放進商店。其他語系沒有截圖時，F-Droid 顯示英文截圖。
 
+**2026-12-14**：重拍第 2 張（兩種語言），畫面包含「音調與平衡」卡片。來源是實機 Xiaomi 14T Pro 的 0.3.0 Debug 版（等化器頁與 Release 版相同），低音 +3.0 dB、高音 +2.0 dB；縮成 1080×2400，頂端 122 px 的狀態列沿用原截圖，避免帶入手機的通知圖示。導覽列為實機的三鍵導覽。
+
 ## 清單
 
 | 圖片 | 章節 | 畫面 |
