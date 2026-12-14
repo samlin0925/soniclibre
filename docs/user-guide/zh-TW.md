@@ -4,7 +4,15 @@
 
 SonicLibre 是在背景運作的等化器：打開它、調好聲音，接著照常用你喜歡的 App 聽音樂就好。不需要帳號、沒有廣告，也不會連上網路。
 
-<p><img src="images/zh-TW/eq-drag.png" width="300" alt="等化器主畫面"> <img src="images/zh-TW/overlay-adjust.png" width="210" alt="浮動面板"></p>
+<p><img src="images/zh-TW/eq-drag.png" width="300" alt="等化器主畫面"> <img src="images/zh-TW/overlay-adjust.png" width="180" alt="浮動面板"></p>
+
+## 看 YouTube 時也能調整
+
+**浮動視窗（浮動面板）是 SonicLibre 很重要的功能。**畫面邊緣有一顆小按鈕，看 YouTube、用導航或滑其他 App 時，輕觸它就能直接開關等化器、換音效、調整頻段和低音高音，**不必離開正在播放的畫面**，邊聽邊調，馬上聽到差別。
+
+開啟方法：**設定 → 浮動面板**，打開開關，並依系統提示允許「顯示在其他應用程式上層」。詳細用法見[浮動按鈕與浮動面板](#浮動按鈕與浮動面板)。
+
+> YouTube 需要使用「所有音訊」才能套用等化器，請先完成[聆聽檢查](#確認所有音訊是否生效)。
 
 ## 目錄
 
@@ -28,6 +36,7 @@ SonicLibre 是在背景運作的等化器：打開它、調好聲音，接著照
 1. **安裝並開啟 SonicLibre。**Android 13 以上會詢問是否允許通知，建議允許，通知欄才會出現快速控制項（不允許也能正常使用等化器）。
 2. **在任何 App 播放音樂**，例如 Spotify、YouTube 或網頁。
 3. **回到 SonicLibre 調整頻段或選一個音效**，聲音會立即改變。
+4. **建議打開[浮動面板](#浮動按鈕與浮動面板)**，之後不用切回 SonicLibre，在 YouTube 或其他 App 上就能直接調整。
 
 <p><img src="images/zh-TW/quickstart-1.png" width="300" alt="第一次開啟的主畫面，上方提示輕觸「檢查」"></p>
 <p><img src="images/zh-TW/quickstart-2.png" width="360" alt="通知欄中的 SonicLibre 通知，有關閉、隱藏面板、停止三個按鈕"></p>
@@ -53,7 +62,7 @@ SonicLibre 預設把等化器套用到**所有音訊**，所以不管你用哪�
 
 ## 調整等化器
 
-<p><img src="images/zh-TW/eq-top.png" width="300" alt="主畫面標註 1～4"> <img src="images/zh-TW/eq-bottom.png" width="300" alt="主畫面下半部標註 5～7"></p>
+<p><img src="images/zh-TW/eq-top.png" width="300" alt="主畫面標註 1～4"> <img src="images/zh-TW/eq-bottom.png" width="270" alt="主畫面下半部標註 5～8"></p>
 
 圖中的編號對應下表：
 
@@ -65,7 +74,8 @@ SonicLibre 預設把等化器套用到**所有音訊**，所以不管你用哪�
 | ④ | 頻段推桿 | 上下拖曳**推桿頭**調整該頻率的音量，單位是 dB |
 | ⑤ | 重設為 0 dB | 把所有頻段拉回 0 |
 | ⑥ | 進階 | 頻段數（5 或 10 段）、前級增益、限幅器 |
-| ⑦ | 低音增強／虛擬環繞 | 只在裝置支援時出現 |
+| ⑦ | 音調與平衡 | 低音、高音、左右平衡，見[音調與平衡](#音調與平衡) |
+| ⑧ | 低音增強／虛擬環繞 | 只在裝置支援時出現 |
 
 ### 頻段推桿
 
@@ -191,7 +201,7 @@ SonicLibre 沒有網路權限，無法自己查詢 AutoEq 是否更新了你的�
 
 ## 浮動按鈕與浮動面板
 
-浮動按鈕會停留在其他 App 上方，不必切回 SonicLibre 就能換音效或微調。
+浮動按鈕會停留在其他 App 上方。看 YouTube、用導航時，不必切回 SonicLibre 就能換音效或微調。
 
 ### 開啟
 
@@ -207,7 +217,7 @@ SonicLibre 沒有網路權限，無法自己查詢 AutoEq 是否更新了你的�
 - 輕觸 ✕、面板外面，或按返回鍵即可收起，浮動按鈕會留在畫面上。
 - **拖曳**按鈕可以把它移到螢幕左右兩邊的任何高度，位置會被記住。
 
-<p><img src="images/zh-TW/overlay-collapsed.png" width="300" alt="停在畫面邊緣的浮動按鈕"> <img src="images/zh-TW/overlay-quick.png" width="240" alt="快速面板，展開音效清單"> <img src="images/zh-TW/overlay-adjust.png" width="200" alt="展開「調整（dB）」後的面板"></p>
+<p><img src="images/zh-TW/overlay-collapsed.png" width="300" alt="停在畫面邊緣的浮動按鈕"> <img src="images/zh-TW/overlay-quick.png" width="240" alt="快速面板，展開音效清單"> <img src="images/zh-TW/overlay-adjust.png" width="170" alt="展開「調整（dB）」後的面板"></p>
 
 ### 隱藏
 

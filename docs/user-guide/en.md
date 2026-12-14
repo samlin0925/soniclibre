@@ -4,7 +4,15 @@
 
 SonicLibre is an equalizer that runs in the background: open it, shape the sound, then listen in your favorite apps as usual. No account, no ads, and it never goes online.
 
-<p><img src="images/en/eq-drag.png" width="300" alt="Equalizer screen"> <img src="images/en/overlay-adjust.png" width="210" alt="Floating panel"></p>
+<p><img src="images/en/eq-drag.png" width="300" alt="Equalizer screen"> <img src="images/en/overlay-adjust.png" width="180" alt="Floating panel"></p>
+
+## Adjust while you watch YouTube
+
+**The floating window (floating panel) is one of the most important features of SonicLibre.** A small button stays at the edge of the screen. While you watch YouTube, follow navigation or use any other app, tap it to turn the equalizer on or off, change preset, or adjust bands, bass and treble **without leaving what is playing**, and hear the difference right away.
+
+To turn it on: **Settings → Floating panel**, then allow "Display over other apps" when the system asks. See [Floating button and panel](#floating-button-and-panel) for how to use it.
+
+> The equalizer reaches YouTube only through "All audio", so do the [listening check](#check-that-all-audio-works) first.
 
 ## Contents
 
@@ -28,6 +36,7 @@ SonicLibre is an equalizer that runs in the background: open it, shape the sound
 1. **Install and open SonicLibre.** On Android 13 and later you are asked to allow notifications. Allow them to get quick controls in the notification shade (the equalizer works either way).
 2. **Play music in any app**, such as Spotify, YouTube or a web page.
 3. **Go back to SonicLibre and move a band or pick a preset.** The sound changes right away.
+4. **Turn on the [floating panel](#floating-button-and-panel)** so you can adjust the sound on top of YouTube or any other app, without switching back to SonicLibre.
 
 <p><img src="images/en/quickstart-1.png" width="300" alt="Equalizer screen on first launch, with the Check banner"></p>
 <p><img src="images/en/quickstart-2.png" width="360" alt="SonicLibre notification with Turn off, Hide panel and Stop"></p>
@@ -53,7 +62,7 @@ The check changes the sound only for a moment; your settings are restored when i
 
 ## Adjust the equalizer
 
-<p><img src="images/en/eq-top.png" width="300" alt="Equalizer screen with callouts 1–4"> <img src="images/en/eq-bottom.png" width="300" alt="Lower part of the Equalizer screen with callouts 5–7"></p>
+<p><img src="images/en/eq-top.png" width="300" alt="Equalizer screen with callouts 1–4"> <img src="images/en/eq-bottom.png" width="270" alt="Lower part of the Equalizer screen with callouts 5–8"></p>
 
 The numbers in the pictures match this table:
 
@@ -65,7 +74,8 @@ The numbers in the pictures match this table:
 | 4 | Band sliders | Drag the **handle** up or down to change the level of that frequency, in dB |
 | 5 | Reset to 0 dB | Puts every band back to 0 |
 | 6 | Advanced | Band count (5 or 10), preamp, limiter |
-| 7 | Bass Boost / Virtualizer | Shown only when the device supports them |
+| 7 | Tone and balance | Bass, treble and left/right balance; see [Tone and balance](#tone-and-balance) |
+| 8 | Bass Boost / Virtualizer | Shown only when the device supports them |
 
 ### Band sliders
 
@@ -207,7 +217,7 @@ The floating button stays on top of other apps, so you can change presets or fin
 - Tap ✕, tap outside the panel or press Back to close it. The floating button stays on screen.
 - **Drag** the button to move it anywhere along the left or right edge. It remembers the position.
 
-<p><img src="images/en/overlay-collapsed.png" width="300" alt="Floating button at the edge of the screen"> <img src="images/en/overlay-quick.png" width="240" alt="Quick panel with the preset list open"> <img src="images/en/overlay-adjust.png" width="200" alt="Panel with Adjust (dB) expanded"></p>
+<p><img src="images/en/overlay-collapsed.png" width="300" alt="Floating button at the edge of the screen"> <img src="images/en/overlay-quick.png" width="240" alt="Quick panel with the preset list open"> <img src="images/en/overlay-adjust.png" width="170" alt="Panel with Adjust (dB) expanded"></p>
 
 ### Hide it
 

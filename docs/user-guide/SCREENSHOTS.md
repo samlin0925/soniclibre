@@ -11,6 +11,8 @@
 
 **2026-12-12**：重拍 `overlay-quick`（展開音效清單）、`overlay-adjust`，新增 `correction`、`output`、`quicksettings`、`export`（兩種語言），並重拍 F-Droid 第 4 張（設定頁與聆聽檢查）；來源是 0.3.0 的 Release 版。其餘圖片仍是上列 2026-12-03 版本。只重做部分圖片時用腳本的 `-Only` 參數。
 
+**2026-12-14**：重拍 `eq-bottom`、`overlay-quick`、`overlay-adjust`（兩種語言；新增「音調與平衡」、移除「隱藏按鈕」）。來源是實機 Xiaomi 14T Pro（1220×2712），裝本機以 debug 金鑰簽署的 Release 版。原始圖先縮成 1080 寬；`eq-bottom` 與 `overlay-adjust` 超過一個畫面，分次捲動拍攝後依重疊列接成一張再交給腳本。`eq-bottom` 拍攝時先關閉浮動面板，避免按鈕遮住內容。
+
 示範用的耳機校正檔是自製的「Demo Headphones」，不使用 AutoEq 的資料。快速設定截圖只保留 SonicLibre 的磚塊，其他磚塊與通知由腳本塗掉。
 
 ## 拍攝方式
@@ -39,7 +41,7 @@
 | quickstart-1 | 快速開始 | 第一次開啟的主畫面，含「未確認」提示與「檢查」 |
 | quickstart-2 | 快速開始 | 展開的常駐通知（三個按鈕） |
 | listening-1～3 | 聆聽檢查 | 說明與「開始」、進行中、結束後的問題 |
-| eq-top、eq-bottom | 調整等化器 | 主畫面上下兩半，標註 1～7 |
+| eq-top、eq-bottom | 調整等化器 | 主畫面上下兩半，標註 1～8 |
 | eq-drag | 調整等化器 | 拖曳推桿頭後出現的變更內容與「復原」 |
 | presets-list | 使用音效 | 音效頁，選取自訂音效 |
 | backup-conflict | 使用音效 | 匯入時名稱重複的選擇 |

@@ -10,6 +10,9 @@ Crops, scales and annotates full-screen screenshots taken with `adb exec-out scr
 are in raw screenshot pixels; re-shoot a picture and adjust its entry below when the UI changes.
 See docs/user-guide/SCREENSHOTS.md for how the raw screenshots are taken.
 
+eq-bottom, overlay-quick and overlay-adjust come from a 1220 x 2712 phone resized to 1080 wide;
+eq-bottom and overlay-adjust are several scroll positions stitched into one tall raw picture.
+
 RawDir layout: <RawDir>/<lang>/<id>.png for each entry in $Crops, plus btn-confirmed.png,
 btn-unconfirmed.png and btn-off.png (home screen with the floating button at 995,1020).
 
@@ -42,12 +45,12 @@ $Crops = [ordered]@{
     'zh-TW/listening-3'       = 100, 876, 980, 1596
     'zh-TW/eq-top'            = 0, 132, 1080, 2130
     'zh-TW/eq-drag'           = 0, 280, 1080, 2130
-    'zh-TW/eq-bottom'         = 0, 336, 1080, 2124
+    'zh-TW/eq-bottom'         = 0, 470, 1080, 3790
     'zh-TW/presets-list'      = 0, 132, 1080, 2400
     'zh-TW/backup-conflict'   = 100, 718, 980, 1754
     'zh-TW/overlay-collapsed' = 560, 880, 1080, 1160
-    'zh-TW/overlay-quick'     = 142, 522, 938, 1951
-    'zh-TW/overlay-adjust'    = 162, 216, 918, 2256
+    'zh-TW/overlay-quick'     = 126, 430, 954, 1956
+    'zh-TW/overlay-adjust'    = 126, 173, 954, 3196
     'zh-TW/widgets'           = 50, 530, 1030, 1150
     'zh-TW/keep-running'      = 100, 355, 980, 2117
     'zh-TW/car'               = 0, 40, 1280, 720
@@ -62,12 +65,12 @@ $Crops = [ordered]@{
     'en/listening-3'          = 100, 880, 980, 1593
     'en/eq-top'               = 0, 132, 1080, 2130
     'en/eq-drag'              = 0, 132, 1080, 2130
-    'en/eq-bottom'            = 0, 132, 1080, 2090
+    'en/eq-bottom'            = 0, 380, 1080, 3790
     'en/presets-list'         = 0, 132, 1080, 2400
     'en/backup-conflict'      = 100, 696, 980, 1776
     'en/overlay-collapsed'    = 0, 530, 1080, 1150
-    'en/overlay-quick'        = 142, 522, 938, 1951
-    'en/overlay-adjust'       = 162, 216, 918, 2256
+    'en/overlay-quick'        = 126, 430, 954, 1956
+    'en/overlay-adjust'       = 126, 173, 954, 3188
     'en/widgets'              = 50, 530, 1030, 1150
     'en/keep-running'         = 100, 308, 980, 2164
     'en/car'                  = 0, 40, 1280, 720
@@ -81,8 +84,8 @@ $Crops = [ordered]@{
 $Badges = @{
     'zh-TW/eq-top'    = @(@(830, 588, '1'), @(430, 378, '2'), @(52, 820, '3'), @(52, 1700, '4'))
     'en/eq-top'       = @(@(830, 588, '1'), @(430, 378, '2'), @(52, 820, '3'), @(52, 1700, '4'))
-    'zh-TW/eq-bottom' = @(@(735, 396, '5'), @(215, 617, '6'), @(300, 1602, '7'))
-    'en/eq-bottom'    = @(@(710, 232, '5'), @(320, 452, '6'), @(350, 1434, '7'))
+    'zh-TW/eq-bottom' = @(@(672, 538, '5'), @(240, 783, '6'), @(390, 1854, '7'), @(340, 3072, '8'))
+    'en/eq-bottom'    = @(@(645, 448, '5'), @(365, 691, '6'), @(540, 1850, '7'), @(398, 3066, '8'))
 }
 
 # Home screen and Quick Settings pictures: keep only SonicLibre's own surfaces (x, y, width, height, corner radius;
@@ -95,10 +98,10 @@ $Keep = @{
     'en/overlay-collapsed'    = @($Widget, $Button)
     'zh-TW/widgets'           = @(, $Widget)
     'en/widgets'              = @(, $Widget)
-    'zh-TW/overlay-quick'     = @(, @(162, 542, 756, 1389, 72))
-    'en/overlay-quick'        = @(, @(162, 542, 756, 1389, 72))
-    'zh-TW/overlay-adjust'    = @(, @(162, 216, 756, 2040, 72))
-    'en/overlay-adjust'       = @(, @(162, 216, 756, 2040, 72))
+    'zh-TW/overlay-quick'     = @(, @(126, 430, 828, 1526, 80))
+    'en/overlay-quick'        = @(, @(126, 430, 828, 1526, 80))
+    'zh-TW/overlay-adjust'    = @(, @(129, 175, 822, 3021, 78))
+    'en/overlay-adjust'       = @(, @(129, 175, 822, 3013, 78))
     'zh-TW/quicksettings'     = @(, $Tile)
     'en/quicksettings'        = @(, $Tile)
 }
