@@ -218,4 +218,6 @@ interface SettingsRepository {
     fun setFloatingPanelEnabled(enabled: Boolean)
 
     fun setFloatingButtonPosition(position: FloatingButtonPosition)
+
+    fun setDeveloperToolsEnabled(enabled: Boolean)
 }

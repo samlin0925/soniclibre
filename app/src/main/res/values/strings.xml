@@ -237,7 +237,7 @@
     <string name="overlay_less">Fewer controls</string>
     <string name="overlay_hidden_hint">Floating button hidden. Turn it back on from the notification or Settings.</string>
 
-    <!-- Developer tools (debug builds only, not translated) -->
+    <!-- Developer tools (debug builds, or release after seven taps on the version in About; not translated) -->
     <!-- Preset backup (JSON) -->
     <plurals name="backup_export_summary">
         <item quantity="one">Choose presets to save or share (%1$d custom preset)</item>
@@ -334,6 +334,8 @@
     <string name="settings_listening_test_summary">Listen for a short change to confirm that the equalizer reaches all audio</string>
 
     <string name="dev_section" translatable="false">Developer tools</string>
+    <string name="dev_tools_on" translatable="false">Developer tools on (Settings)</string>
+    <string name="dev_tools_off" translatable="false">Developer tools off</string>
     <string name="dev_engine" translatable="false">EQ engine</string>
     <string name="dev_engine_summary" translatable="false">%1$s (active: %2$s)</string>
     <string name="dev_engine_auto" translatable="false">Automatic</string>

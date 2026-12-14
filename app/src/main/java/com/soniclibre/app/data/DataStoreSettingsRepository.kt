@@ -79,6 +79,9 @@ class DataStoreSettingsRepository(
             it[BUTTON_Y_FRACTION] = position.yFraction.coerceIn(0f, 1f)
         }
 
+    override fun setDeveloperToolsEnabled(enabled: Boolean) =
+        change({ it.copy(developerToolsEnabled = enabled) }) { it[DEVELOPER_TOOLS] = enabled }
+
     private fun change(inMemory: (AppSettings) -> AppSettings, write: (MutablePreferences) -> Unit) {
         _settings.update(inMemory)
         scope.launch {
@@ -103,6 +106,7 @@ class DataStoreSettingsRepository(
             } else {
                 null
             },
+            developerToolsEnabled = this[DEVELOPER_TOOLS] ?: defaults.developerToolsEnabled,
         )
     }
 
@@ -114,5 +118,6 @@ class DataStoreSettingsRepository(
         val FLOATING_PANEL = booleanPreferencesKey("floating_panel")
         val BUTTON_ON_RIGHT = booleanPreferencesKey("floating_button_on_right")
         val BUTTON_Y_FRACTION = floatPreferencesKey("floating_button_y_fraction")
+        val DEVELOPER_TOOLS = booleanPreferencesKey("developer_tools")
     }
 }

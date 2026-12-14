@@ -32,4 +32,8 @@ class InMemorySettingsRepository : SettingsRepository {
     override fun setFloatingButtonPosition(position: FloatingButtonPosition) {
         _settings.update { it.copy(floatingButtonPosition = position) }
     }
+
+    override fun setDeveloperToolsEnabled(enabled: Boolean) {
+        _settings.update { it.copy(developerToolsEnabled = enabled) }
+    }
 }

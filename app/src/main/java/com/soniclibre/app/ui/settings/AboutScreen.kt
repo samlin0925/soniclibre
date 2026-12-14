@@ -12,6 +12,7 @@ import android.os.Build
 import android.widget.Toast
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
@@ -49,6 +51,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.soniclibre.app.BuildConfig
 import com.soniclibre.app.R
 
@@ -57,6 +60,7 @@ import com.soniclibre.app.R
 fun AboutScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: AboutViewModel = viewModel(factory = AboutViewModel.Factory),
 ) {
     val context = LocalContext.current
     var shownLicense by rememberSaveable { mutableStateOf<LicenseText?>(null) }
@@ -93,7 +97,18 @@ fun AboutScreen(
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.semantics { heading() },
                     )
-                    Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME))
+                    Text(
+                        stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
+                        // A bare tap detector, not clickable(): no ripple and no "button" for
+                        // TalkBack, so the hidden developer tools switch stays hidden.
+                        modifier = Modifier.pointerInput(Unit) {
+                            detectTapGestures {
+                                val enabled = viewModel.onVersionTapped() ?: return@detectTapGestures
+                                val message = if (enabled) R.string.dev_tools_on else R.string.dev_tools_off
+                                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                    )
                     Text(stringResource(R.string.about_original_author, author))
                     Text(
                         stringResource(R.string.about_copyright, author),

@@ -236,7 +236,8 @@ fun SettingsScreen(
                 onClick = onOpenAbout,
             )
 
-            if (BuildConfig.DEBUG) {
+            // Release builds show them only after seven taps on the version in About.
+            if (BuildConfig.DEBUG || settings.developerToolsEnabled) {
                 SectionHeader(R.string.dev_section)
                 SettingsItem(
                     title = stringResource(R.string.dev_engine),

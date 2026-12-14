@@ -13,6 +13,11 @@ data class AppSettings(
     val floatingPanelEnabled: Boolean = false,
     /** Where the floating button was last left; null until the user moves it. */
     val floatingButtonPosition: FloatingButtonPosition? = null,
+    /**
+     * Developer tools in release builds, toggled by tapping the version in About seven times.
+     * Debug builds always show them.
+     */
+    val developerToolsEnabled: Boolean = false,
 )
 
 /**

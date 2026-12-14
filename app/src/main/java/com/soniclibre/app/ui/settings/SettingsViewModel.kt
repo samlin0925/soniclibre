@@ -39,7 +39,7 @@ class SettingsViewModel(
 ) : ViewModel() {
     val uiState: StateFlow<AppSettings> = settings.settings
 
-    /** Connection mode, global support and the debug-only developer tools. */
+    /** Connection mode, global support and the developer tools. */
     val effectsState: StateFlow<AudioEffectsState> = effects.state
 
     fun setThemeMode(mode: ThemeMode) = settings.setThemeMode(mode)
