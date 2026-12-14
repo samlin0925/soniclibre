@@ -192,7 +192,7 @@ The floating button stays on top of other apps, so you can change presets or fin
 - **Tap** the button to open the quick panel: the equalizer switch and the current preset.
 - **To change preset**, tap the button that shows the current preset name. A list opens inside the panel with the current preset ticked, and closes after you choose. The name ends with "(modified)" after you adjust bands by hand. Presets cannot be changed while the equalizer is off.
 - Tap **Adjust (dB)** for the preamp, bands, Bass Boost and Virtualizer.
-- Tap outside the panel or press Back to close it.
+- Tap ✕, tap outside the panel or press Back to close it. The floating button stays on screen.
 - **Drag** the button to move it anywhere along the left or right edge. It remembers the position.
 
 <p><img src="images/en/overlay-collapsed.png" width="300" alt="Floating button at the edge of the screen"> <img src="images/en/overlay-quick.png" width="240" alt="Quick panel with the preset list open"> <img src="images/en/overlay-adjust.png" width="200" alt="Panel with Adjust (dB) expanded"></p>
@@ -200,7 +200,6 @@ The floating button stays on top of other apps, so you can change presets or fin
 ### Hide it
 
 - **Drag the button to the bottom center** of the screen. An ✕ appears there while you drag; when the button snaps onto it, let go. It works the same way as closing a picture-in-picture video.
-- Or tap **Hide button** in the panel.
 - To show it again, tap **Show panel** in the notification, or turn on **Settings → Floating panel** again.
 
 The button's color shows the current status; see [Understand the status](#understand-the-status).

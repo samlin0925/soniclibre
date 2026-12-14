@@ -13,7 +13,6 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -86,7 +85,6 @@ internal fun FloatingPanelContent(
     screenHeightPx: Int,
     onExpand: () -> Unit,
     onCollapse: () -> Unit,
-    onHide: () -> Unit,
     onDragStart: () -> Unit,
     onDrag: (dx: Float, dy: Float) -> Unit,
     onDragEnd: () -> Unit,
@@ -96,7 +94,7 @@ internal fun FloatingPanelContent(
     OverlayTheme {
         if (expanded) {
             val maxHeight = with(LocalDensity.current) { (screenHeightPx * 0.85f).toDp() }
-            QuickPanel(viewModel = viewModel, maxHeight = maxHeight, onCollapse = onCollapse, onHide = onHide)
+            QuickPanel(viewModel = viewModel, maxHeight = maxHeight, onCollapse = onCollapse)
         } else {
             FloatingButton(viewModel, onExpand, onDragStart, onDrag, onDragEnd)
         }
@@ -169,7 +167,7 @@ private fun FloatingButton(
 }
 
 @Composable
-private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse: () -> Unit, onHide: () -> Unit) {
+private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse: () -> Unit) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val effects = state.effects
     var advanced by rememberSaveable { mutableStateOf(false) }
@@ -300,17 +298,13 @@ private fun QuickPanel(viewModel: EqualizerViewModel, maxHeight: Dp, onCollapse:
                 )
             }
 
-            // Both labels at the ends when they fit; long translations wrap to a second line
-            // instead of squeezing one button into a letter-wide column.
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                itemVerticalAlignment = Alignment.CenterVertically,
+            // No "hide button" action here: it sat next to this one and a stray tap removed the
+            // button. Hiding is a drag onto the dismiss target, the notification or Settings.
+            TextButton(
+                onClick = { advanced = !advanced },
+                modifier = Modifier.align(Alignment.End),
             ) {
-                TextButton(onClick = onHide) { Text(stringResource(R.string.overlay_hide)) }
-                TextButton(onClick = { advanced = !advanced }) {
-                    Text(stringResource(if (advanced) R.string.overlay_less else R.string.overlay_advanced))
-                }
+                Text(stringResource(if (advanced) R.string.overlay_less else R.string.overlay_advanced))
             }
         }
     }

@@ -203,7 +203,6 @@
     <string name="overlay_collapse">Fechar painel rápido</string>
     <string name="overlay_advanced">Ajustar (dB)</string>
     <string name="overlay_less">Menos controles</string>
-    <string name="overlay_hide">Ocultar botão</string>
     <string name="overlay_hidden_hint">Botão flutuante oculto. Ative-o novamente pela notificação ou pelas Configurações.</string>
 
     <!-- Preset backup (JSON) -->

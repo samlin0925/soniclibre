@@ -197,7 +197,6 @@
     <string name="overlay_collapse">关闭快捷面板</string>
     <string name="overlay_advanced">调整（dB）</string>
     <string name="overlay_less">更少控件</string>
-    <string name="overlay_hide">隐藏按钮</string>
     <string name="overlay_hidden_hint">已隐藏悬浮按钮。可从通知或设置中重新开启。</string>
 
     <!-- Preset backup (JSON) -->

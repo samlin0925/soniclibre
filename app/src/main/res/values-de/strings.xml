@@ -200,7 +200,6 @@
     <string name="overlay_collapse">Schnellbedienfeld schließen</string>
     <string name="overlay_advanced">Anpassen (dB)</string>
     <string name="overlay_less">Weniger Regler</string>
-    <string name="overlay_hide">Schaltfläche ausblenden</string>
     <string name="overlay_hidden_hint">Schwebende Schaltfläche ausgeblendet. Über die Benachrichtigung oder die Einstellungen wieder einschalten.</string>
 
     <!-- Preset backup (JSON) -->

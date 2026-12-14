@@ -197,7 +197,6 @@
     <string name="overlay_collapse">クイックパネルを閉じる</string>
     <string name="overlay_advanced">調整（dB）</string>
     <string name="overlay_less">表示を減らす</string>
-    <string name="overlay_hide">ボタンを隠す</string>
     <string name="overlay_hidden_hint">フローティングボタンを隠しました。通知または設定から再びオンにできます。</string>
 
     <!-- Preset backup (JSON) -->

@@ -156,7 +156,7 @@ class EqualizerService : Service() {
             if (granted) settings.floatingPanelEnabled else null
         }
 
-    /** "Hide button" or a drop on the dismiss target: turn the panel off and say how to get it back. */
+    /** A drop on the dismiss target: turn the panel off and say how to get it back. */
     private fun dismissFloatingPanel() {
         container.settingsRepository.setFloatingPanelEnabled(false)
         Toast.makeText(this, R.string.overlay_hidden_hint, Toast.LENGTH_LONG).show()

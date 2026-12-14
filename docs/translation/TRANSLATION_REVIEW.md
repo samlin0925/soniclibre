@@ -42,7 +42,7 @@
 4. **長度**（版面空間有限，未實機截圖）：
    - 通知按鈕（最多 3 個並排）：`notification_action_*`。德文「Bedienfeld ausblenden」、法文「Masquer le panneau」可能被截斷。
    - 桌面小工具名稱與說明：`widget_*_label`、`widget_*_description`（小工具清單）。
-   - 浮動面板：`overlay_advanced`、`overlay_less`、`overlay_hide`（窄寬度面板）。
+   - 浮動面板：`overlay_advanced`、`overlay_less`（窄寬度面板）。
    - 底部導覽：`nav_*`（法文「Préréglages」、葡文「Predefinições」較長）。
    - 設定項目標題：`settings_floating_panel`（德文「Schwebendes Bedienfeld」）、`settings_start_on_boot`。
 5. **複數**：西文、法文、葡文的 `many` 目前與 `other` 相同；日、韓、中文只有 `other`，句子在數量為 1 時是否仍自然（例如 `backup_export_summary`）。

@@ -40,8 +40,9 @@ import kotlin.math.roundToInt
  *
  * Drag to dismiss: while the button is dragged, a target appears at the bottom centre. Inside its
  * capture radius the button snaps onto it (with a haptic tick); releasing there calls
- * [onDismissRequest], the same as "Hide button" in the panel. Releasing elsewhere snaps the button
- * to the nearest side edge as usual.
+ * [onDismissRequest]. Releasing elsewhere snaps the button to the nearest side edge as usual.
+ * The panel itself has no "hide" action: closing it (X, back, outside) always keeps the button, so
+ * a stray tap cannot remove the button and send the user back to Settings to turn it on again.
  */
 internal class FloatingPanel(
     private val service: Service,
@@ -83,7 +84,6 @@ internal class FloatingPanel(
                     screenHeightPx = screenHeightPx.intValue,
                     onExpand = { setExpanded(true) },
                     onCollapse = { setExpanded(false) },
-                    onHide = onDismissRequest,
                     onDragStart = ::startDrag,
                     onDrag = ::dragBy,
                     onDragEnd = ::endDrag,

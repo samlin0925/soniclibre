@@ -8,6 +8,10 @@ The release workflow copies the section for each version into the GitHub Release
 
 ## [Unreleased]
 
+### Changed
+
+- The floating panel no longer has a "Hide button" action, which was easy to tap by accident and then had to be turned back on in Settings. Closing the panel always keeps the floating button. To hide the button, drag it onto the ✕ at the bottom of the screen, or use the notification or Settings.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added

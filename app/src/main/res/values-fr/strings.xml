@@ -203,7 +203,6 @@
     <string name="overlay_collapse">Fermer le panneau rapide</string>
     <string name="overlay_advanced">Régler (dB)</string>
     <string name="overlay_less">Moins de commandes</string>
-    <string name="overlay_hide">Masquer le bouton</string>
     <string name="overlay_hidden_hint">Bouton flottant masqué. Réactivez-le depuis la notification ou les Paramètres.</string>
 
     <!-- Preset backup (JSON) -->

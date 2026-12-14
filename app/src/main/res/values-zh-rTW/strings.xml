@@ -197,7 +197,6 @@
     <string name="overlay_collapse">關閉快速面板</string>
     <string name="overlay_advanced">調整（dB）</string>
     <string name="overlay_less">收合控制項</string>
-    <string name="overlay_hide">隱藏按鈕</string>
     <string name="overlay_hidden_hint">已隱藏浮動按鈕。可從通知或設定重新開啟。</string>
 
     <!-- Preset backup (JSON) -->
